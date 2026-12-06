@@ -377,7 +377,15 @@
     .hero-media .frame{--p:1 !important}
   }
   /* AI ดูลายผ้า */
-  .finder{background:var(--bg-2)}
+  .finder{background:var(--bg-2);min-height:calc(100vh - 52px)}
+  body:not(.fd-mode) #finder{display:none}
+  body.fd-mode section:not(#finder){display:none}
+  .fd-back{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--ink-2);margin-bottom:14px}
+  .fd-back:hover{color:var(--ink)}
+  .fd-stat{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14.5px;color:var(--ink-2);margin:-6px 0 22px}
+  .fd-stat b{color:var(--ink)}
+  .fd-new{background:#fff4d6;color:#7a5200;border-radius:10px;padding:8px 12px;font-size:14px}
+  .nbadge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:8px;background:var(--brand);color:#fff;font-size:11px;font-weight:600;vertical-align:2px}
   .fd{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;align-items:start}
   @media (max-width:860px){.fd{grid-template-columns:1fr}}
   .fd-drop{background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
@@ -405,11 +413,11 @@
     <a class="brand" href="#"><img src="assets/logo.jpg" alt="">บ้านผ้าไหมชนบท</a>
     <nav aria-label="เมนูหลัก">
       <a href="#shop">ผ้าทั้งหมด</a>
-      <a href="#finder">AI ดูลายผ้า</a>
       <a href="#story">เรื่องของเรา</a>
       <a href="#history">ประวัติผ้าไหมชนบท</a>
       <a href="#how">วิธีซื้อ</a>
       <a href="#visit">ที่ตั้งร้าน</a>
+      <a href="#finder" id="navAi">AI ดูลายผ้า<b class="nbadge" id="aiBadge" hidden>ใหม่</b></a>
       <a href="#faq">คำถาม</a>
     </nav>
     <a class="pill js-chat" href="#" target="_blank" rel="noopener">แชทกับร้าน</a>
@@ -460,8 +468,10 @@
 
   <section id="finder" class="finder">
     <div class="wrap">
+      <a class="fd-back" href="#" id="fdBack">← กลับหน้าหลัก</a>
       <div class="head"><h2>AI ดูลายผ้า <span>ถ่ายหรือเลือกรูปผ้าไหม แล้วดูว่าน่าจะเป็นลายอะไร และร้านมีผืนไหนใกล้เคียง</span></h2></div>
       <div class="fd">
+        <div class="fd-stat" id="fdStat" style="grid-column:1/-1"></div>
         <div class="fd-drop">
           <label class="ph" id="fdPh" for="fdFile"><span>แตะเพื่อเลือกรูปผ้า<br><small>ถ่ายให้เห็นลายชัด ๆ เต็มกรอบ</small></span></label>
           <div class="btns">
@@ -473,7 +483,7 @@
           <p class="fd-note">รูปประมวลผลในเครื่องของคุณ ไม่ถูกส่งขึ้นระบบ ผลจาก AI เป็นการคาดเดา อาจไม่ตรง 100% ทักถามร้านเพื่อความแน่ใจ</p>
         </div>
         <div class="fd-res" id="fdRes">
-          <div class="fd-empty">เลือกรูปผ้าทางซ้าย ระบบจะทายลายจาก 15 ลายมัดหมี่ที่ฝึกไว้ แล้วค้นผ้าในร้านที่ลายหรือสีคล้ายกันให้</div>
+          <div class="fd-empty">เลือกรูปผ้าทางซ้าย ระบบจะทายลายจาก<span class="fdN"> </span>ลายมัดหมี่ที่ฝึกไว้ แล้วค้นผ้าในร้านที่ลายหรือสีคล้ายกันให้</div>
         </div>
       </div>
     </div>
@@ -627,7 +637,7 @@
     <div class="fcols">
       <div class="fb"><img src="assets/logo.jpg" alt=""><div><b>บ้านผ้าไหมชนบท</b><span id="faddr"></span></div></div>
       <div><b>ติดตาม</b><a class="js-fb" href="#" target="_blank" rel="noopener">Facebook</a><br><a class="js-tiktok" href="#" target="_blank" rel="noopener">TikTok @home.silk_ch</a></div>
-      <div><b>สินค้า</b><a href="#shop">ผ้าทั้งหมด</a><br><a href="#how">วิธีซื้อ</a><br><a href="#faq">คำถาม</a></div>
+      <div><b>สินค้า</b><a href="#shop">ผ้าทั้งหมด</a><br><a href="#how">วิธีซื้อ</a><br><a href="#finder">AI ดูลายผ้า</a><br><a href="#faq">คำถาม</a></div>
       <div id="extraContact"><b>ติดต่อ</b><a class="js-chat" href="#" target="_blank" rel="noopener">Messenger</a></div>
     </div>
     <div class="legal">
@@ -831,7 +841,7 @@
   const sheet = $('#sheet');
   let current = null, lastFocus = null, current_n = 1;
   function openProduct(id){ location.hash = 'p/' + encodeURIComponent(id); }
-  function closeProduct(){ if (location.hash.startsWith('#p/')) history.pushState('', document.title, location.pathname + location.search); route(); }
+  function closeProduct(){ if (document.body.classList.contains('fd-mode')) { location.hash = 'finder'; return; } if (location.hash.startsWith('#p/')) history.pushState('', document.title, location.pathname + location.search); route(); }
 
   function showProduct(p){
     current = p;
@@ -972,7 +982,7 @@
       if (!r.ok) return;
       const j = await r.json(), live = (j.items || []).map(fromStock), ids = new Set(live.map(p => p.id));
       ALL = [...live, ...STATIC.filter(p => !ids.has(p.id))]; window.__SILK_ALL = ALL;
-      buildTiles(); buildFilters(); render(); observe(); route();
+      buildTiles(); buildFilters(); render(); observe(); route(); if (window.__fdStats) window.__fdStats();
     } catch (e) { /* ใช้สินค้าจาก products.js ต่อไป */ }
   }
   loadStock();
@@ -983,10 +993,34 @@
 </script>
 
 <script>window.SILK_MODEL_BASE='/silk-stock/';</script>
-<script src="/silk-stock/pattern.js?v=20261207"></script>
+<script src="/silk-stock/pattern.js?v=20261207b"></script>
 <script>
 (function(){
   const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // หน้า AI ดูลายผ้าแยกจากหน้าหลัก: เปิดเมื่อ #finder
+  let fdOn=false;
+  function fdMode(){const h=location.hash,on=h==='#finder'||(fdOn&&h.startsWith('#p/'));
+    if(on!==fdOn){document.body.classList.toggle('fd-mode',on);fdOn=on;
+      if(on){scrollTo(0,0);fdStats()}else if(h.length>1&&!h.startsWith('#p/')){const t=document.getElementById(h.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}}}
+  addEventListener('hashchange',fdMode);fdMode();
+  $('#fdBack').addEventListener('click',e=>{e.preventDefault();history.pushState('',document.title,location.pathname+location.search);fdMode();scrollTo(0,0)});
+  // จำนวนลายที่ AI รู้จัก + ลายใหม่ในคลัง
+  const norm=t=>String(t||'').trim().replace(/^ลาย\s*/,'');
+  let META=null;
+  async function getMeta(){if(META)return META;try{META=await (await fetch('/silk-stock/models/current.json',{cache:'no-cache'})).json()}catch(_){META={labels:[]}}return META}
+  async function fdStats(){const m=await getMeta(),known=new Set((m.labels||[]).map(norm));
+    const shop=new Set((window.__SILK_ALL||[]).filter(p=>p._stock&&p.patName).map(p=>norm(p.patName)));
+    const fresh=[...shop].filter(x=>x&&!known.has(x));
+    const recent=m.updated&&(Date.now()-new Date(m.updated))<30*864e5?(m.new_labels||[]).map(norm):[];
+    document.querySelectorAll('.fdN').forEach(e=>e.textContent=' '+known.size+' ');
+    let h=`<span>AI รู้จัก <b>${known.size}</b> ลาย</span><span>ลายที่มีในร้านตอนนี้ <b>${shop.size}</b> ลาย</span>`;
+    if(m.updated)h+=`<span>อัปเดต AI ล่าสุด ${new Date(m.updated).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</span>`;
+    const news=[...new Set([...recent,...fresh])];
+    if(news.length)h+=`<span class="fd-new">อัปเดตลายใหม่: ${news.map(x=>'ลาย'+esc(x)).join(', ')}</span>`;
+    $('#fdStat').innerHTML=h;
+    const b=$('#aiBadge'),sig=news.join('|');let seen='';try{seen=localStorage.getItem('silkAiSeen')||''}catch(_){}
+    if(b){b.hidden=!news.length||seen===sig;if(fdOn&&news.length)try{localStorage.setItem('silkAiSeen',sig)}catch(_){}}}
+  window.__fdStats=fdStats;
   const SP=window.SilkPattern; if(!SP) return;
   const pct=p=>Math.round(p*100)+'%', fmt=n=>'฿'+Number(n||0).toLocaleString('en-US');
   // สีเฉลี่ยกลางรูป -> Lab
@@ -1015,6 +1049,8 @@
         const dE=Math.hypot(v.lab[0]-q[0],v.lab[1]-q[1],v.lab[2]-q[2]),col=Math.exp(-dE/35);
         out.push({p,score:.62*cs+.30*col+(p.patName&&p.patName===top?.08:0),cs,col})}
       out.sort((a,b)=>b.score-a.score);
+      const nb=out.filter(o=>o.p.patName).sort((a,b)=>b.cs-a.cs)[0];
+      if(nb&&nb.cs>.8&&norm(nb.p.patName)!==norm(top)){const n=document.createElement('p');n.className='fd-note';n.style.marginTop='8px';n.innerHTML=`ผ้าในร้านที่ลายคล้ายที่สุดคือ <b>ลาย${esc(norm(nb.p.patName))}</b> (${esc(nb.p.id)})`;res.querySelector('.fd-bars').after(n)}
       const best=out.slice(0,6);
       $('#fdSim').outerHTML=best.length?'<div class="fd-sim">'+best.map(o=>`<a href="#p/${encodeURIComponent(o.p.id)}"><img src="${esc(o.p.images[0])}" alt="" loading="lazy"><div class="t"><b>${esc(o.p.id)} ${fmt(o.p.price)}</b>${esc(o.p.name)}<br><small>ลายคล้าย ${pct(Math.max(0,o.cs))} · สีคล้าย ${pct(o.col)}</small></div></a>`).join('')+'</div>':'<div class="fd-empty">ยังไม่เจอผืนที่ใกล้เคียง ทักถามร้านได้เลย</div>';
     }catch(e){res.innerHTML='<div class="fd-empty">ดูลายไม่สำเร็จ ('+esc(e.message)+') ลองใหม่อีกครั้ง</div>'}
