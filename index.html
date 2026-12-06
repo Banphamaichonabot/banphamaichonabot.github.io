@@ -1002,7 +1002,6 @@
   function fdMode(){const h=location.hash,on=h==='#finder'||(fdOn&&h.startsWith('#p/'));
     if(on!==fdOn){document.body.classList.toggle('fd-mode',on);fdOn=on;
       if(on){scrollTo(0,0);fdStats()}else if(h.length>1&&!h.startsWith('#p/')){const t=document.getElementById(h.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}}}
-  addEventListener('hashchange',fdMode);fdMode();
   $('#fdBack').addEventListener('click',e=>{e.preventDefault();history.pushState('',document.title,location.pathname+location.search);fdMode();scrollTo(0,0)});
   // จำนวนลายที่ AI รู้จัก + ลายใหม่ในคลัง
   const norm=t=>String(t||'').trim().replace(/^ลาย\s*/,'');
@@ -1021,6 +1020,7 @@
     const b=$('#aiBadge'),sig=news.join('|');let seen='';try{seen=localStorage.getItem('silkAiSeen')||''}catch(_){}
     if(b){b.hidden=!news.length||seen===sig;if(fdOn&&news.length)try{localStorage.setItem('silkAiSeen',sig)}catch(_){}}}
   window.__fdStats=fdStats;
+  addEventListener('hashchange',fdMode);fdMode();
   const SP=window.SilkPattern; if(!SP) return;
   const pct=p=>Math.round(p*100)+'%', fmt=n=>'฿'+Number(n||0).toLocaleString('en-US');
   // สีเฉลี่ยกลางรูป -> Lab
