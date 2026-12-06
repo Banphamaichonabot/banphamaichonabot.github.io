@@ -1,0 +1,6 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>บ้านผ้าไหมชนบท</title>
+<script>
+// ลิงก์รายผืนที่ยังไม่ถูกสร้าง (ผ้าเพิ่งลงคลัง) หรือหน้าที่ไม่มีอยู่ พากลับหน้าเว็บร้าน
+var m = location.pathname.match(/\/p\/([^/]+)/);
+location.replace('/' + (m ? '#p/' + m[1] : ''));
+</script></head><body><a href="/">ไปหน้าเว็บบ้านผ้าไหมชนบท</a></body></html>

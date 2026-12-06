@@ -1,0 +1,32 @@
+# สร้างหน้าลิงก์รายผืน (มีรูปผ้าสำหรับ Messenger) จากระบบคลัง แล้วเผยแพร่ทั้งเว็บ
+# ทำงานทุกครั้งที่แก้เว็บ และทุก 15 นาที ผ้าใหม่ในคลังจะมีลิงก์พร้อมรูปภายใน ~15 นาที
+name: deploy-site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_share_pages.py
+      - run: rm -rf .github tools
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
