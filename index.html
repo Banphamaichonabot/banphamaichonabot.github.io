@@ -376,6 +376,26 @@
     [data-reveal]{opacity:1;transform:none}
     .hero-media .frame{--p:1 !important}
   }
+  /* AI ดูลายผ้า */
+  .finder{background:var(--bg-2)}
+  .fd{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;align-items:start}
+  @media (max-width:860px){.fd{grid-template-columns:1fr}}
+  .fd-drop{background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+  .fd-drop .ph{aspect-ratio:1;border-radius:14px;border:2px dashed var(--rule);display:grid;place-items:center;text-align:center;color:var(--ink-2);font-size:15px;overflow:hidden;background:var(--bg-2);cursor:pointer}
+  .fd-drop .ph img{width:100%;height:100%;object-fit:cover}
+  .fd-drop .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .fd-drop .btns label{flex:1 1 140px;text-align:center;cursor:pointer}
+  .fd-note{font-size:13px;color:var(--ink-2)}
+  .fd-res h3{font-size:20px;margin:0 0 12px}
+  .fd-bars{display:grid;gap:8px;background:#fff;border-radius:var(--r);padding:18px 20px}
+  .fd-bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:15px}
+  .fd-bar i{display:block;height:10px;border-radius:5px;background:var(--brand)}
+  .fd-bar em{font-style:normal;text-align:right;color:var(--ink-2)}
+  .fd-sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+  .fd-sim a{background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+  .fd-sim img{aspect-ratio:3/4;object-fit:cover;width:100%}
+  .fd-sim .t{padding:10px 12px;font-size:14px;line-height:1.35}.fd-sim .t b{display:block}.fd-sim .t small{color:var(--ink-2)}
+  .fd-empty{background:#fff;border-radius:var(--r);padding:26px;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -385,6 +405,7 @@
     <a class="brand" href="#"><img src="assets/logo.jpg" alt="">บ้านผ้าไหมชนบท</a>
     <nav aria-label="เมนูหลัก">
       <a href="#shop">ผ้าทั้งหมด</a>
+      <a href="#finder">AI ดูลายผ้า</a>
       <a href="#story">เรื่องของเรา</a>
       <a href="#history">ประวัติผ้าไหมชนบท</a>
       <a href="#how">วิธีซื้อ</a>
@@ -434,6 +455,27 @@
         </select>
       </div>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="finder" class="finder">
+    <div class="wrap">
+      <div class="head"><h2>AI ดูลายผ้า <span>ถ่ายหรือเลือกรูปผ้าไหม แล้วดูว่าน่าจะเป็นลายอะไร และร้านมีผืนไหนใกล้เคียง</span></h2></div>
+      <div class="fd">
+        <div class="fd-drop">
+          <label class="ph" id="fdPh" for="fdFile"><span>แตะเพื่อเลือกรูปผ้า<br><small>ถ่ายให้เห็นลายชัด ๆ เต็มกรอบ</small></span></label>
+          <div class="btns">
+            <label class="pill" for="fdCam">ถ่ายรูป</label>
+            <label class="pill ghost" for="fdFile">เลือกจากเครื่อง</label>
+          </div>
+          <input id="fdFile" type="file" accept="image/*" hidden>
+          <input id="fdCam" type="file" accept="image/*" capture="environment" hidden>
+          <p class="fd-note">รูปประมวลผลในเครื่องของคุณ ไม่ถูกส่งขึ้นระบบ ผลจาก AI เป็นการคาดเดา อาจไม่ตรง 100% ทักถามร้านเพื่อความแน่ใจ</p>
+        </div>
+        <div class="fd-res" id="fdRes">
+          <div class="fd-empty">เลือกรูปผ้าทางซ้าย ระบบจะทายลายจาก 15 ลายมัดหมี่ที่ฝึกไว้ แล้วค้นผ้าในร้านที่ลายหรือสีคล้ายกันให้</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -914,14 +956,14 @@
   function fromStock(i){
     const mudmee = /มัดหมี่/.test(i.tech || '');
     const set = Number(i.qty) > 1 ? ` (มี ${i.qty} ผืน)` : '';
-    const name = (i.pattern ? 'ผ้าไหมลาย' + i.pattern : mudmee ? 'ผ้าไหมมัดหมี่' : 'ผ้าไหมทอมือ') + (i.color_main ? ' สี' + i.color_main : '') + set;
+    const name = (i.pattern ? 'ผ้าไหมลาย' + String(i.pattern).replace(/^ลาย/, '') : mudmee ? 'ผ้าไหมมัดหมี่' : 'ผ้าไหมทอมือ') + (i.color_main ? ' สี' + i.color_main : '') + set;
     const post = String(i.post || '').trim();
     return {
       id: i.code, name, category: mudmee ? 'ผ้ามัดหมี่' : 'ผ้าผืน', price: Number(i.price) || 0, status: 'available',
       qty: Number(i.qty) || 1, short: (Number(i.qty) > 1 ? `ราคาผืนละ ${S.price(i.price)} มี ${i.qty} ผืน ซื้อผืนเดียวหรือทั้งชุดก็ได้ ` : '') + (post.split('\n')[0] || [i.tech, i.silk].filter(Boolean).join(' ')),
       details: post || [i.tech, i.dye, (i.suits || []).length ? 'เหมาะสำหรับ ' + i.suits.join(' ') : ''].filter(Boolean).join('\n'),
       material: [i.silk, i.tech, i.dye].filter(Boolean).join(' '), size: i.size || '', color: i.color_main || '', weaver: '',
-      pattern: mudmee ? 'mudmee' : 'gold', images: [i.img_path, ...(i.extra_paths || [])].filter(Boolean).map(STOCK_IMG), tiktok: '', _stock: true
+      pattern: mudmee ? 'mudmee' : 'gold', patName: i.pattern || '', images: [i.img_path, ...(i.extra_paths || [])].filter(Boolean).map(STOCK_IMG), tiktok: '', _stock: true
     };
   }
   async function loadStock(){
@@ -929,7 +971,7 @@
       const r = await fetch(STOCK_API, {method:'POST', headers:{'content-type':'application/json', apikey: STOCK_KEY}, body: JSON.stringify({action:'shop'})});
       if (!r.ok) return;
       const j = await r.json(), live = (j.items || []).map(fromStock), ids = new Set(live.map(p => p.id));
-      ALL = [...live, ...STATIC.filter(p => !ids.has(p.id))];
+      ALL = [...live, ...STATIC.filter(p => !ids.has(p.id))]; window.__SILK_ALL = ALL;
       buildTiles(); buildFilters(); render(); observe(); route();
     } catch (e) { /* ใช้สินค้าจาก products.js ต่อไป */ }
   }
@@ -937,6 +979,47 @@
   // กลับมาที่แท็บหลังทิ้งไว้นาน ดึงสต็อกล่าสุดอีกรอบ
   let lastLoad = Date.now();
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastLoad > 120000){ lastLoad = Date.now(); loadStock(); } });
+})();
+</script>
+
+<script>window.SILK_MODEL_BASE='/silk-stock/';</script>
+<script src="/silk-stock/pattern.js?v=20261207"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const SP=window.SilkPattern; if(!SP) return;
+  const pct=p=>Math.round(p*100)+'%', fmt=n=>'฿'+Number(n||0).toLocaleString('en-US');
+  // สีเฉลี่ยกลางรูป -> Lab
+  function lab(img){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d',{willReadFrequently:true});const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,m=Math.min(w,h)*.6;
+    x.drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;
+    const f=v=>{v/=255;return v>.04045?Math.pow((v+.055)/1.055,2.4):v/12.92},R=f(r/n),G=f(g/n),B=f(b/n);
+    let X=(R*.4124+G*.3576+B*.1805)/.95047,Y=R*.2126+G*.7152+B*.0722,Z=(R*.0193+G*.1192+B*.9505)/1.08883;const t=v=>v>.008856?Math.cbrt(v):7.787*v+16/116;X=t(X);Y=t(Y);Z=t(Z);
+    return [116*Y-16,500*(X-Y),200*(Y-Z)]}
+  const KEY='silkEmb2:';
+  function getCache(id,url){try{const v=JSON.parse(localStorage.getItem(KEY+id)||'null');return v&&v.u===url&&v.t===SP.tag()?v:null}catch(_){return null}}
+  function setCache(id,url,e,l){try{localStorage.setItem(KEY+id,JSON.stringify({u:url,t:SP.tag(),e,l}))}catch(_){}}
+  async function itemVec(p){const url=(p.images||[])[0];if(!url)return null;const c=getCache(p.id,url);if(c)return{emb:SP.b64ToEmb(c.e),lab:c.l};
+    try{const img=await SP.toImage(url);const a=await SP.analyse(img);const l=lab(img);setCache(p.id,url,SP.embToB64(a.emb),l);return{emb:a.emb,lab:l}}catch(_){return null}}
+  async function run(file){
+    const res=$('#fdRes'),ph=$('#fdPh'),url=URL.createObjectURL(file);ph.innerHTML=`<img src="${url}" alt="รูปผ้าที่เลือก">`;
+    res.innerHTML='<div class="fd-empty">กำลังดูลายผ้า… ครั้งแรกต้องโหลดตัว AI ประมาณ 5 MB</div>';
+    try{
+      const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img);
+      let html='<h3>น่าจะเป็นลาย</h3><div class="fd-bars">'+r.model.slice(0,3).map(x=>`<div class="fd-bar"><span>${esc(x.pattern)}</span><i style="width:${Math.max(3,x.p*100)}%"></i><em>${pct(x.p)}</em></div>`).join('')+'</div>';
+      if(r.model[0].p<0.45)html+='<p class="fd-note" style="margin-top:8px">AI ยังไม่ค่อยมั่นใจ อาจเป็นลายที่ยังไม่ได้ฝึก หรือรูปไม่ชัด ลองถ่ายใหม่ให้เห็นลายเต็มกรอบ</p>';
+      res.innerHTML=html+'<h3 style="margin-top:22px">ผ้าในร้านที่ใกล้เคียง</h3><div id="fdSim" class="fd-empty">กำลังค้นผ้าในร้าน…</div>';
+      const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&(p.images||[]).length);
+      if(!items.length){$('#fdSim').textContent='ตอนนี้ยังไม่มีผ้าพร้อมขายให้เทียบ ทักถามร้านได้เลย';return}
+      const top=r.model[0].pattern,out=[];
+      for(const p of items.slice(0,120)){const v=await itemVec(p);if(!v)continue;let cs=0;for(let i=0;i<v.emb.length;i++)cs+=v.emb[i]*r.emb[i];
+        const dE=Math.hypot(v.lab[0]-q[0],v.lab[1]-q[1],v.lab[2]-q[2]),col=Math.exp(-dE/35);
+        out.push({p,score:.62*cs+.30*col+(p.patName&&p.patName===top?.08:0),cs,col})}
+      out.sort((a,b)=>b.score-a.score);
+      const best=out.slice(0,6);
+      $('#fdSim').outerHTML=best.length?'<div class="fd-sim">'+best.map(o=>`<a href="#p/${encodeURIComponent(o.p.id)}"><img src="${esc(o.p.images[0])}" alt="" loading="lazy"><div class="t"><b>${esc(o.p.id)} ${fmt(o.p.price)}</b>${esc(o.p.name)}<br><small>ลายคล้าย ${pct(Math.max(0,o.cs))} · สีคล้าย ${pct(o.col)}</small></div></a>`).join('')+'</div>':'<div class="fd-empty">ยังไม่เจอผืนที่ใกล้เคียง ทักถามร้านได้เลย</div>';
+    }catch(e){res.innerHTML='<div class="fd-empty">ดูลายไม่สำเร็จ ('+esc(e.message)+') ลองใหม่อีกครั้ง</div>'}
+  }
+  for(const id of ['#fdFile','#fdCam'])$(id).addEventListener('change',e=>{const f=e.target.files[0];if(f)run(f);e.target.value=''});
 })();
 </script>
 </body>
