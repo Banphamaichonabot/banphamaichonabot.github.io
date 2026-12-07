@@ -124,23 +124,32 @@
 
   /* ไทล์แนะนำ */
   .newhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 22px;max-width:1440px;margin:0 auto 6px}
-  .newhead h2{font-size:clamp(26px,3.4vw,38px)}.newhead h2 small{display:block;font-size:15px;font-weight:500;color:var(--ink-2);letter-spacing:0;margin-top:4px}
-  .newhead .arw{display:flex;gap:8px}.newhead .arw button{width:42px;height:42px;border-radius:50%;border:0;background:var(--bg-2);color:var(--ink);font-size:20px;cursor:pointer;transition:transform .2s var(--ease),opacity .2s}
-  .newhead .arw button:hover{transform:scale(1.08)}.newhead .arw button:disabled{opacity:.3;cursor:default;transform:none}
-  @media (max-width:820px){.newhead .arw{display:none}.newhead{padding:0 16px}}
-  .tiles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:12px 22px 18px;max-width:1440px;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .newhead h2{font-size:clamp(24px,2.8vw,32px);font-weight:600}.newhead h2 b{color:var(--accent-ink);font-weight:600}.newhead h2 span{color:var(--ink-2)}
+  .newfoot{display:flex;align-items:center;justify-content:space-between;max-width:1440px;margin:-14px auto 0;padding:0 22px}
+  .newfoot .newdots{padding:0}
+  .newfoot .arw{display:flex;gap:10px;margin-left:auto}.newfoot .arw button{width:36px;height:36px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:20px;cursor:pointer;transition:transform .2s var(--ease),opacity .2s}
+  .newfoot .arw button:hover{transform:scale(1.08)}.newfoot .arw button:disabled{opacity:.3;cursor:default;transform:none}
+  @media (max-width:820px){.newfoot .arw{display:none}.newfoot{justify-content:center}.newhead{padding:0 16px}}
+  .tiles{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:16px 22px 34px;max-width:1440px;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .tiles::-webkit-scrollbar{display:none}
-  .tiles .tile{flex:0 0 min(84%,420px);scroll-snap-align:start;background:var(--tbg,var(--bg-2));transition:background-color .6s var(--ease)}
+  .tiles .tile{flex:0 0 min(80%,380px);scroll-snap-align:start;min-height:0;height:min(124vw,500px);padding:26px 26px 0;align-items:flex-start;text-align:left;background:var(--tbg,var(--bg-2));transition:background-color .6s var(--ease),transform .3s cubic-bezier(0,0,.5,1),box-shadow .3s cubic-bezier(0,0,.5,1)}
   html[data-theme="dark"] .tiles .tile{background:var(--tbg-d,var(--bg-2))}
-  .tiles .tile .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,360px);margin-top:20px}
-  .tiles .tile .links a{display:flex;align-items:center;justify-content:center;height:42px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none}
-  .tiles .tile .links a::after{content:none}
-  .tiles .tile .links .tdet{color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 35%,transparent);background:color-mix(in srgb,var(--bg) 55%,transparent)}
-  .tiles .tile .links .tdet:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-  .tiles .tile .links .tbuy{background:var(--brand);color:#fff}
-  .tiles .tile .links .tbuy:hover{background:var(--brand-hover)}
-  @media (max-width:420px){.tiles .tile .links a{font-size:14px;padding:0 10px}}
-  @media (max-width:820px){.tiles{padding:12px 16px 18px;scroll-padding:0 16px}}
+  .tiles .tile{border-radius:18px;box-shadow:2px 4px 12px rgba(0,0,0,.08)}
+  .tiles .tile:hover{transform:scale(1.01);box-shadow:2px 4px 16px rgba(0,0,0,.16)}
+  html[data-theme="dark"] .tiles .tile{box-shadow:2px 4px 12px rgba(0,0,0,.45)}
+  .tiles .tile .kick{font-size:12.5px;font-weight:600;color:var(--accent-ink);letter-spacing:.01em}
+  .tiles .tile h3{font-size:clamp(21px,2.2vw,26px);font-weight:600;margin:4px 0 4px;line-height:1.25}
+  .tiles .tile p{font-size:15px;opacity:.8}
+  .tiles .tile .links{display:flex;gap:18px;margin-top:10px;justify-content:flex-start}
+  .tiles .tile .links a{font-size:14.5px;font-weight:500}
+  .tiles .tile .links .tdet{color:var(--ink)}
+  .tiles .tile .links .tbuy{color:var(--accent-ink)}
+  .tiles .tile .cloth{width:calc(100% + 52px);margin:18px -26px 0;flex:1;aspect-ratio:auto;border-radius:0;box-shadow:none;transform:none}
+  .tiles .tile .cloth::after{content:none}
+  .tiles .tile:hover .cloth img{transform:scale(1.04)}
+  .tiles .tile .cloth img{transition:transform .8s var(--ease)}
+  .tiles .tile .go{position:absolute;right:16px;bottom:16px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:#1d1d1f;display:grid;place-items:center;font-size:20px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  @media (max-width:820px){.tiles{gap:14px;padding:14px 16px 30px;scroll-padding:0 16px}}
   .newtag{position:absolute;top:20px;left:20px;z-index:2;background:var(--brand);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.02em;padding:4px 12px;border-radius:6px}
   .newdots{display:flex;justify-content:center;gap:7px;padding:2px 0 6px}.newdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--rule);cursor:pointer;transition:width .3s var(--ease),background .3s}
   .newdots button.on{width:22px;background:var(--brand)}
@@ -499,9 +508,9 @@
   </section>
 
   <section style="padding:96px 0 0" aria-label="สินค้ามาใหม่">
-    <div class="newhead"><h2>สินค้ามาใหม่<small>เลื่อนเพื่อชมสินค้าเพิ่มเติม</small></h2><div class="arw"><button type="button" id="newPrev" aria-label="ก่อนหน้า">‹</button><button type="button" id="newNext" aria-label="ถัดไป">›</button></div></div>
+    <div class="newhead"><h2><b>สินค้ามาใหม่</b> <span>ผ้าไหมทอมือที่เพิ่งเข้าร้าน</span></h2></div>
     <div class="tiles" id="tiles"></div>
-    <div class="newdots" id="newDots"></div>
+    <div class="newfoot"><div class="newdots" id="newDots"></div><div class="arw"><button type="button" id="newPrev" aria-label="ก่อนหน้า">‹</button><button type="button" id="newNext" aria-label="ถัดไป">›</button></div></div>
   </section>
 
   <section id="shop" class="shop" style="margin-top:110px">
@@ -832,12 +841,12 @@
   $('#tiles').innerHTML = list.map((p, i) => {
     const st = S.STATUS[p.status] || S.STATUS.available;
     return `<div class="tile" data-open="${esc(p.id)}">
-      ${isNew(p) ? '<span class="newtag">ใหม่</span>' : ''}
-      <span class="kick ${st.cls}">${st.label}</span>
+      <span class="kick">${isNew(p) ? 'ใหม่' : st.label}</span>
       <h3>${esc(p.name)}</h3>
       <p class="num">${S.price(p.price)}${p.qty > 1 ? ' / ' + (p.unit || 'ผืน') : ''}</p>
-      <div class="links"><a class="tdet" href="#p/${encodeURIComponent(p.id)}">ดูรายละเอียด</a><a class="tbuy js-chat" href="${esc(chat)}" target="_blank" rel="noopener">${p.status === 'reserve' ? 'จองสินค้า' : 'สั่งซื้อ'}</a></div>
+      <div class="links"><a class="more tdet" href="#p/${encodeURIComponent(p.id)}">ดูรายละเอียด</a><a class="more tbuy js-chat" href="${esc(chat)}" target="_blank" rel="noopener">${p.status === 'reserve' ? 'จองผ่าน Messenger' : 'สั่งซื้อผ่าน Messenger'}</a></div>
       <div class="cloth">${media(p, 0)}</div>
+      <a class="go" href="#p/${encodeURIComponent(p.id)}" aria-label="ดูรายละเอียด ${esc(p.name)}">›</a>
     </div>`;
   }).join('');
   list.forEach((p, i) => tint(rail.children[i], (p.images || [])[0]));
@@ -859,7 +868,7 @@
       const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2; let hh = 0, ss = 0;
       if (mx !== mn){ const dd = mx - mn; ss = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn); hh = mx === r ? (gg - b) / dd + (gg < b ? 6 : 0) : mx === gg ? (b - r) / dd + 2 : (r - gg) / dd + 4; hh *= 60; }
       const sat = Math.round(Math.min(55, ss * 100 * .9 + 8));
-      tintCache[url] = [`hsl(${Math.round(hh)} ${sat}% 90%)`, `hsl(${Math.round(hh)} ${Math.round(sat * .7)}% 17%)`]; apply(tintCache[url]);
+      tintCache[url] = [`hsl(${Math.round(hh)} ${Math.min(70, sat + 15)}% 84%)`, `hsl(${Math.round(hh)} ${Math.round(sat * .8)}% 20%)`]; apply(tintCache[url]);
     } catch (_) {} };
     im.src = url;
   }
