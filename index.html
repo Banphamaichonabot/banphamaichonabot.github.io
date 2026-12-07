@@ -467,7 +467,7 @@
   .fd-stat .new{background:var(--note-bg);color:var(--note-ink);cursor:help}
   .fd-stage{max-width:520px;margin:0 auto;text-align:center}
   .fd-drop{display:block;cursor:pointer}
-  .fd-frame{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:28px;background:var(--bg-2);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+  .fd-frame{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:28px;background:var(--bg-2);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,aspect-ratio .4s cubic-bezier(.2,.7,.2,1)}
   .fd-drop:hover .fd-frame,.fd-drop.over .fd-frame{transform:scale(1.015);box-shadow:0 18px 40px rgba(0,0,0,.10)}
   .fd-frame > i{position:absolute;width:34px;height:34px;border:3px solid var(--brand);opacity:.75;z-index:2;transition:all .4s cubic-bezier(.2,.7,.2,1)}
   .fd-frame > i:nth-child(1){top:18px;left:18px;border-right:0;border-bottom:0;border-top-left-radius:12px}.fd-frame > i:nth-child(2){top:18px;right:18px;border-left:0;border-bottom:0;border-top-right-radius:12px}
@@ -477,7 +477,7 @@
   .fd-idle svg{width:44px;height:44px;fill:none;stroke:var(--brand);stroke-width:1.5;stroke-linejoin:round;margin-bottom:6px;animation:fdFloat 3.2s ease-in-out infinite}
   .fd-idle b{font-size:18px;color:var(--ink);font-weight:600}.fd-idle small{font-size:14px}
   @keyframes fdFloat{50%{transform:translateY(-6px)}}
-  .fd-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fdPop .5s cubic-bezier(.2,.7,.2,1)}
+  .fd-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:fdPop .5s cubic-bezier(.2,.7,.2,1)}
   @keyframes fdPop{from{opacity:0;transform:scale(1.04)}}
   .fd-scan{position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--brand) 35%,transparent) 85%,var(--brand) 100%);opacity:0;z-index:1;pointer-events:none}
   .fd-frame.busy .fd-scan{opacity:.9;animation:fdScan 1.4s cubic-bezier(.45,0,.55,1) infinite alternate}
@@ -1416,7 +1416,7 @@
     try{const img=await SP.toImage(url);const a=await SP.analyse(img,{shop:true});const l=lab(img);setCache(p.id,url,SP.embToB64(a.emb),l);return{emb:a.emb,lab:l}}catch(_){return null}}
   async function run(file){
     const res=$('#fdRes'),ph=$('#fdPh'),url=URL.createObjectURL(file);
-    ph.querySelectorAll('img').forEach(x=>x.remove());const im=document.createElement('img');im.src=url;im.alt='รูปผ้าที่เลือก';ph.appendChild(im);ph.querySelector('.fd-idle').hidden=true;ph.classList.add('busy');
+    ph.querySelectorAll('img').forEach(x=>x.remove());const im=document.createElement('img');im.onload=()=>{const r=im.naturalWidth/im.naturalHeight;if(r)ph.style.aspectRatio=String(Math.max(.75,Math.min(1.78,r)))};im.src=url;im.alt='รูปผ้าที่เลือก';ph.appendChild(im);ph.querySelector('.fd-idle').hidden=true;ph.classList.add('busy');
     res.innerHTML='<p class="fd-msg">กำลังดูลายผ้า… ครั้งแรกอาจใช้เวลาสักครู่</p>';
     try{
       const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img),t=r.model[0],sure=t.p>=0.45;
