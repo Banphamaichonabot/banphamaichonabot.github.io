@@ -51,7 +51,7 @@
   .theme-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   @media (max-width:1060px){.nav .theme-btn{margin-left:auto}.nav .theme-btn + .pill{margin-left:6px}}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
   h1,h2,h3{margin:0;font-weight:600;line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
   p{margin:0}
@@ -454,34 +454,55 @@
     .hero-media .frame{--p:1 !important}
   }
   /* AI ดูลายผ้า */
-  .finder{background:var(--bg-2);min-height:calc(100vh - 52px)}
+  .finder{background:var(--bg);min-height:calc(100vh - 52px);padding-top:28px;padding-bottom:80px}
   body:not(.fd-mode) #finder{display:none}
   body.fd-mode section:not(#finder){display:none}
-  .fd-back{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--ink-2);margin-bottom:14px}
-  .fd-back:hover{color:var(--ink)}
-  .fd-stat{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14.5px;color:var(--ink-2);margin:-6px 0 22px}
-  .fd-stat b{color:var(--ink)}
-  .fd-new{background:var(--note-bg);color:var(--note-ink);border-radius:10px;padding:8px 12px;font-size:14px}
-  .nbadge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:8px;background:var(--brand);color:#fff;font-size:11px;font-weight:600;vertical-align:2px}
-  .fd{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;align-items:start}
-  @media (max-width:860px){.fd{grid-template-columns:1fr}}
-  .fd-drop{background:var(--card);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
-  .fd-drop .ph{aspect-ratio:4/3;border-radius:14px;border:2px dashed var(--rule);display:grid;place-items:center;text-align:center;color:var(--ink-2);font-size:15px;overflow:hidden;background:var(--bg-2);cursor:pointer}
-  .fd-drop .ph img{width:100%;height:100%;object-fit:contain;display:block}
-  .fd-drop .ph.has{border:0;background:var(--photo);transition:aspect-ratio .25s}
-  .fd-drop .btns{display:flex;gap:10px;flex-wrap:wrap}
-  .fd-drop .btns label{flex:1 1 140px;text-align:center;cursor:pointer}
-  .fd-note{font-size:13px;color:var(--ink-2)}
-  .fd-res h3{font-size:20px;margin:0 0 12px}
-  .fd-bars{display:grid;gap:8px;background:var(--card);border-radius:var(--r);padding:18px 20px}
-  .fd-bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:15px}
-  .fd-bar i{display:block;height:10px;border-radius:5px;background:var(--brand)}
-  .fd-bar em{font-style:normal;text-align:right;color:var(--ink-2)}
-  .fd-sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
-  .fd-sim a{background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
-  .fd-sim img{aspect-ratio:3/4;object-fit:cover;width:100%}
-  .fd-sim .t{padding:10px 12px;font-size:14px;line-height:1.35}.fd-sim .t b{display:block}.fd-sim .t small{color:var(--ink-2)}
-  .fd-empty{background:var(--card);border-radius:var(--r);padding:26px;color:var(--ink-2)}
+  .fd-back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-2)}.fd-back:hover{color:var(--ink)}
+  .fd-hero{text-align:center;margin:18px auto 34px;max-width:640px}
+  .fd-hero h2{font-size:clamp(34px,5.4vw,56px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+  .fd-hero p{font-size:clamp(17px,2.2vw,21px);color:var(--ink-2);margin:0}
+  .fd-stat{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .fd-stat span{font-size:13.5px;padding:6px 12px;border-radius:980px;background:var(--bg-2);color:var(--ink-2)}.fd-stat b{color:var(--ink)}
+  .fd-stat .new{background:var(--note-bg);color:var(--note-ink);cursor:help}
+  .fd-stage{max-width:520px;margin:0 auto;text-align:center}
+  .fd-drop{display:block;cursor:pointer}
+  .fd-frame{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:28px;background:var(--bg-2);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+  .fd-drop:hover .fd-frame,.fd-drop.over .fd-frame{transform:scale(1.015);box-shadow:0 18px 40px rgba(0,0,0,.10)}
+  .fd-frame > i{position:absolute;width:34px;height:34px;border:3px solid var(--brand);opacity:.75;z-index:2;transition:all .4s cubic-bezier(.2,.7,.2,1)}
+  .fd-frame > i:nth-child(1){top:18px;left:18px;border-right:0;border-bottom:0;border-top-left-radius:12px}.fd-frame > i:nth-child(2){top:18px;right:18px;border-left:0;border-bottom:0;border-top-right-radius:12px}
+  .fd-frame > i:nth-child(3){bottom:18px;left:18px;border-right:0;border-top:0;border-bottom-left-radius:12px}.fd-frame > i:nth-child(4){bottom:18px;right:18px;border-left:0;border-top:0;border-bottom-right-radius:12px}
+  .fd-drop:hover .fd-frame > i{transform:scale(1.12)}
+  .fd-idle{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink-2)}
+  .fd-idle svg{width:44px;height:44px;fill:none;stroke:var(--brand);stroke-width:1.5;stroke-linejoin:round;margin-bottom:6px;animation:fdFloat 3.2s ease-in-out infinite}
+  .fd-idle b{font-size:18px;color:var(--ink);font-weight:600}.fd-idle small{font-size:14px}
+  @keyframes fdFloat{50%{transform:translateY(-6px)}}
+  .fd-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fdPop .5s cubic-bezier(.2,.7,.2,1)}
+  @keyframes fdPop{from{opacity:0;transform:scale(1.04)}}
+  .fd-scan{position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--brand) 35%,transparent) 85%,var(--brand) 100%);opacity:0;z-index:1;pointer-events:none}
+  .fd-frame.busy .fd-scan{opacity:.9;animation:fdScan 1.4s cubic-bezier(.45,0,.55,1) infinite alternate}
+  .fd-frame.busy > i{border-color:#fff;opacity:1}
+  @keyframes fdScan{from{transform:translateY(-100%)}to{transform:translateY(340%)}}
+  .fd-btns{display:flex;gap:10px;justify-content:center;margin-top:18px}.fd-btns label{min-width:150px;justify-content:center;cursor:pointer}
+  .fd-tip{font-size:13.5px;color:var(--ink-2);margin:12px 0 0}
+  .fd-res{max-width:880px;margin:40px auto 0}
+  .fd-res > *{animation:fdUp .55s cubic-bezier(.2,.7,.2,1) both}.fd-res > :nth-child(2){animation-delay:.12s}.fd-res > :nth-child(3){animation-delay:.24s}
+  @keyframes fdUp{from{opacity:0;transform:translateY(16px)}}
+  .fd-top{display:flex;align-items:center;gap:22px;background:var(--bg-2);border-radius:28px;padding:24px 26px}
+  .fd-ring{--p:0;flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%),color-mix(in srgb,var(--ink) 10%,transparent) 0);transition:--p 1s}
+  .fd-ring b{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--bg-2);font-size:22px}
+  .fd-top small{display:block;font-size:14px;color:var(--ink-2)}.fd-top h3{font-size:clamp(24px,3.4vw,34px);margin:2px 0 6px;line-height:1.15}
+  .fd-alt{display:flex;flex-wrap:wrap;gap:8px}.fd-alt span{font-size:13.5px;padding:5px 11px;border-radius:980px;background:var(--bg);color:var(--ink-2)}
+  .fd-warn{font-size:14px;color:var(--note-ink);background:var(--note-bg);border-radius:14px;padding:10px 14px;margin-top:12px}
+  .fd-res h4{font-size:22px;margin:36px 0 14px}
+  .fd-sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .fd-sim a{background:var(--card);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;box-shadow:2px 4px 12px rgba(0,0,0,.06);transition:transform .3s cubic-bezier(0,0,.5,1),box-shadow .3s;animation:fdUp .5s cubic-bezier(.2,.7,.2,1) both}
+  .fd-sim a:hover{transform:scale(1.02);box-shadow:2px 4px 16px rgba(0,0,0,.12)}
+  .fd-sim img{aspect-ratio:3/4;object-fit:cover;width:100%;background:var(--bg-2)}
+  .fd-sim .t{padding:10px 12px 12px;font-size:14px;line-height:1.35}.fd-sim .t b{display:block}.fd-sim .t .m{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--accent-ink)}
+  .fd-msg{text-align:center;color:var(--ink-2);padding:20px}
+  .fd-again{display:block;margin:28px auto 0;width:max-content}
+  @media (max-width:560px){.fd-top{flex-direction:column;text-align:center}.fd-alt{justify-content:center}.fd-btns label{min-width:0;flex:1}}
+  @media (prefers-reduced-motion:reduce){.fd-idle svg,.fd-frame.busy .fd-scan,.fd-res > *,.fd-sim a,.fd-frame img{animation:none}}
   @media (max-width:1060px){.nav .srch-btn{margin-left:auto}.nav .srch-btn + .theme-btn{margin-left:0}}
   /* ค้นหา: แผงเลื่อนลงจากด้านบนแบบ apple.com ฉากหลังค่อยๆ มัวลง เนื้อหาค่อยๆ ไหลเข้ามา */
   .srch{position:fixed;inset:52px 0 0;z-index:80;overflow:hidden;background:rgba(0,0,0,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .4s ease,backdrop-filter .4s ease,-webkit-backdrop-filter .4s ease}
@@ -526,13 +547,13 @@
 
   /* ตะกร้า */
   .cart-btn{position:relative}.cart-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
-  .cart-btn b{position:absolute;top:-2px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;line-height:17px;font-weight:600;text-align:center}
+  .cart-btn b{position:absolute;top:-2px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--brand);color:#fff;font-size:11px;line-height:17px;font-weight:600;text-align:center}
   .sheet .buy .addcart{width:100%;justify-content:center;gap:8px;margin-top:10px}
   .sheet .buy .addcart.in{color:var(--accent-ink);border-color:currentColor}
   .item .qadd{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1d1d1f;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;z-index:2}
-  .item .qadd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.item .qadd.in{background:var(--accent);color:#fff}
+  .item .qadd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.item .qadd.in{background:var(--brand);color:#fff}
   .cart{position:fixed;inset:0;z-index:90;visibility:hidden}.cart.open{visibility:visible}
-  .cart .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .25s}.cart.open .scrim{opacity:1}
+  .cart .scrim{position:absolute;inset:0;background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .4s ease}.cart.open .scrim{opacity:1}
   .cpanel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(0,0,.5,1);box-shadow:-8px 0 30px rgba(0,0,0,.15)}
   .cart.open .cpanel{transform:none}
   @media (prefers-reduced-motion:reduce){.cpanel,.cart .scrim{transition:none}}
@@ -632,23 +653,24 @@
   <section id="finder" class="finder">
     <div class="wrap">
       <a class="fd-back" href="#" id="fdBack">← หน้าหลัก</a>
-      <div class="head"><h2>ค้นหาลายผ้าจากรูป <span>ระบบจำแนกลายผ้าไหมมัดหมี่จากภาพถ่าย พร้อมแนะนำสินค้าที่มีลายหรือสีใกล้เคียง</span></h2></div>
-      <div class="fd">
-        <div class="fd-stat" id="fdStat" style="grid-column:1/-1"></div>
-        <div class="fd-drop">
-          <label class="ph" id="fdPh" for="fdFile"><span>แตะเพื่อเลือกภาพผ้า<br><small>ถ่ายให้เห็นลายชัดเจนเต็มกรอบ</small></span></label>
-          <div class="btns">
-            <label class="pill" for="fdCam">ถ่ายรูป</label>
-            <label class="pill ghost" for="fdFile">เลือกจากเครื่อง</label>
-          </div>
-          <input id="fdFile" type="file" accept="image/*" hidden>
-          <input id="fdCam" type="file" accept="image/*" capture="environment" hidden>
-          <p class="fd-note">ภาพถ่ายประมวลผลบนอุปกรณ์ของท่าน ไม่มีการอัปโหลด ผลลัพธ์เป็นการประเมินเบื้องต้น กรุณาสอบถามทางร้านเพื่อยืนยัน</p>
-        </div>
-        <div class="fd-res" id="fdRes">
-          <div class="fd-empty">ระบบรองรับลายมัดหมี่<span class="fdN"> </span>ลาย เลือกภาพผ้าเพื่อดูผลการจำแนกลายและสินค้าที่ใกล้เคียง</div>
-        </div>
+      <header class="fd-hero">
+        <h2>ค้นหาลายผ้าจากรูป</h2>
+        <p>ถ่ายรูปผ้าที่ชอบ แล้วดูว่าเป็นลายอะไร พร้อมผืนในร้านที่คล้ายกัน</p>
+        <div class="fd-stat" id="fdStat"></div>
+      </header>
+      <div class="fd-stage">
+        <label class="fd-drop" id="fdDrop" for="fdFile">
+          <span class="fd-frame" id="fdPh"><i></i><i></i><i></i><i></i>
+            <span class="fd-idle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>แตะเพื่อเลือกรูปผ้า</b><small>หรือลากรูปมาวางตรงนี้</small></span>
+            <span class="fd-scan" aria-hidden="true"></span>
+          </span>
+        </label>
+        <div class="fd-btns"><label class="pill" for="fdCam">ถ่ายรูป</label><label class="pill ghost" for="fdFile">เลือกรูปในเครื่อง</label></div>
+        <p class="fd-tip">ถ่ายให้เห็นลายเต็มกรอบ ในที่แสงสว่าง รูปจะไม่ถูกอัปโหลด</p>
+        <input id="fdFile" type="file" accept="image/*" hidden>
+        <input id="fdCam" type="file" accept="image/*" capture="environment" hidden>
       </div>
+      <div class="fd-res" id="fdRes" aria-live="polite"></div>
     </div>
   </section>
 
@@ -1363,10 +1385,9 @@
     const P=window.SilkPattern,labels=m.labels||[];const fresh=[...shop].filter(x=>x&&!known.has(x)&&!(P&&P.matchName&&(P.matchName(x,labels)||{}).name));
     const recent=m.updated&&(Date.now()-new Date(m.updated))<30*864e5?(m.new_labels||[]).map(norm):[];
     document.querySelectorAll('.fdN').forEach(e=>e.textContent=' '+known.size+' ');
-    let h=`<span>ระบบรองรับ <b>${known.size}</b> ลาย</span><span>ลายที่มีจำหน่ายขณะนี้ <b>${shop.size}</b> ลาย</span>`;
-    if(m.updated)h+=`<span>ปรับปรุงระบบล่าสุด ${new Date(m.updated).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</span>`;
     const news=[...new Set([...recent,...fresh])];
-    if(news.length)h+=`<span class="fd-new">ลายใหม่: ${news.map(x=>'ลาย'+esc(x)).join(', ')}</span>`;
+    let h=known.size?`<span>รู้จัก <b>${known.size}</b> ลาย</span>`:'';
+    if(news.length)h+=`<span class="new" title="${esc(news.map(x=>'ลาย'+x).join(', '))}">ลายใหม่ ${news.length} ลาย</span>`;
     $('#fdStat').innerHTML=h;
     const b=$('#aiBadge'),sig=news.join('|');let seen='';try{seen=localStorage.getItem('silkAiSeen')||''}catch(_){}
     if(b){b.hidden=!news.length||seen===sig;if(fdOn&&news.length)try{localStorage.setItem('silkAiSeen',sig)}catch(_){}}}
@@ -1386,26 +1407,33 @@
   async function itemVec(p){const url=(p.images||[])[0];if(!url)return null;const c=getCache(p.id,url);if(c)return{emb:SP.b64ToEmb(c.e),lab:c.l};
     try{const img=await SP.toImage(url);const a=await SP.analyse(img,{shop:true});const l=lab(img);setCache(p.id,url,SP.embToB64(a.emb),l);return{emb:a.emb,lab:l}}catch(_){return null}}
   async function run(file){
-    const res=$('#fdRes'),ph=$('#fdPh'),url=URL.createObjectURL(file);ph.innerHTML=`<img src="${url}" alt="ภาพผ้าที่เลือก">`;ph.classList.add('has');ph.querySelector('img').onload=e=>{const r=e.target.naturalWidth/e.target.naturalHeight;ph.style.aspectRatio=String(Math.min(4/3,Math.max(3/4,r)))};
-    res.innerHTML='<div class="fd-empty">กำลังวิเคราะห์ภาพ… การใช้งานครั้งแรกต้องโหลดระบบประมาณ 5 MB</div>';
+    const res=$('#fdRes'),ph=$('#fdPh'),url=URL.createObjectURL(file);
+    ph.querySelectorAll('img').forEach(x=>x.remove());const im=document.createElement('img');im.src=url;im.alt='รูปผ้าที่เลือก';ph.appendChild(im);ph.querySelector('.fd-idle').hidden=true;ph.classList.add('busy');
+    res.innerHTML='<p class="fd-msg">กำลังดูลายผ้า… ครั้งแรกอาจใช้เวลาสักครู่</p>';
     try{
-      const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img);
-      let html='<h3>ผลการจำแนกลาย</h3><div class="fd-bars">'+r.model.slice(0,3).map(x=>`<div class="fd-bar"><span>${esc(x.pattern)}</span><i style="width:${Math.max(3,x.p*100)}%"></i><em>${pct(x.p)}</em></div>`).join('')+'</div>';
-      if(r.model[0].p<0.45)html+='<p class="fd-note" style="margin-top:8px">ระบบมีความมั่นใจต่ำ ลายนี้อาจยังไม่อยู่ในฐานข้อมูล หรือภาพไม่ชัดเจน กรุณาถ่ายภาพให้เห็นลายเต็มกรอบ</p>';
-      res.innerHTML=html+'<h3 style="margin-top:22px">สินค้าที่ใกล้เคียง</h3><div id="fdSim" class="fd-empty">กำลังค้นหาสินค้าที่ใกล้เคียง…</div>';
+      const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img),t=r.model[0],sure=t.p>=0.45;
+      let html=`<div class="fd-top"><div class="fd-ring" style="--p:0"><b>${pct(t.p)}</b></div><div><small>${sure?'น่าจะเป็น':'ใกล้เคียงที่สุด'}</small><h3>${esc(/^ลาย/.test(t.pattern)?t.pattern:'ลาย'+t.pattern)}</h3>
+        <div class="fd-alt">${r.model.slice(1,3).filter(x=>x.p>=0.05).map(x=>`<span>${esc(x.pattern)} ${pct(x.p)}</span>`).join('')}</div>
+        ${sure?'':'<p class="fd-warn">ยังไม่แน่ใจนัก ลายนี้อาจยังไม่มีในระบบ ลองถ่ายใหม่ให้เห็นลายเต็มกรอบ</p>'}</div></div>`;
+      res.innerHTML=html+'<h4>ผืนในร้านที่คล้ายกัน</h4><div id="fdSim"><p class="fd-msg">กำลังหาผืนที่คล้ายกัน…</p></div>';
+      requestAnimationFrame(()=>{const ring=res.querySelector('.fd-ring');let v=0;const to=Math.round(t.p*100),st=performance.now();const step=n=>{v=Math.min(to,Math.round(to*Math.min(1,(n-st)/900)));ring.style.setProperty('--p',v);if(v<to)requestAnimationFrame(step)};requestAnimationFrame(step)});
       const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&(p.images||[]).length);
-      if(!items.length){$('#fdSim').textContent='ขณะนี้ยังไม่มีสินค้าสำหรับเปรียบเทียบ กรุณาติดต่อร้าน';return}
-      const top=r.model[0].pattern,out=[];
+      if(!items.length){$('#fdSim').innerHTML='<p class="fd-msg">ขณะนี้ยังไม่มีสินค้าให้เทียบ ติดต่อร้านได้เลย</p>';return}
+      const top=t.pattern,out=[];
       for(const p of items.slice(0,120)){const v=await itemVec(p);if(!v)continue;let cs=0;for(let i=0;i<v.emb.length;i++)cs+=v.emb[i]*r.emb[i];
         const dE=Math.hypot(v.lab[0]-q[0],v.lab[1]-q[1],v.lab[2]-q[2]),col=Math.exp(-dE/35);
         out.push({p,score:.62*cs+.30*col+(p.patName&&p.patName===top?.08:0),cs,col})}
       out.sort((a,b)=>b.score-a.score);
-      const nb=out.filter(o=>o.p.patName).sort((a,b)=>b.cs-a.cs)[0];
-      if(nb&&nb.cs>.8&&norm(nb.p.patName)!==norm(top)){const n=document.createElement('p');n.className='fd-note';n.style.marginTop='8px';n.innerHTML=`สินค้าในร้านที่ลายใกล้เคียงที่สุดคือ <b>ลาย${esc(norm(nb.p.patName))}</b> (${esc(nb.p.id)})`;res.querySelector('.fd-bars').after(n)}
-      const best=out.slice(0,6);
-      $('#fdSim').outerHTML=best.length?'<div class="fd-sim">'+best.map(o=>`<a href="#p/${encodeURIComponent(o.p.id)}"><img src="${esc(o.p.images[0])}" alt="" loading="lazy"><div class="t"><b>${esc(o.p.id)} ${fmt(o.p.price)}</b>${esc(o.p.name)}<br><small>ลายคล้าย ${pct(Math.max(0,o.cs))} · สีคล้าย ${pct(o.col)}</small></div></a>`).join('')+'</div>':'<div class="fd-empty">ไม่พบสินค้าที่ใกล้เคียงในขณะนี้ กรุณาติดต่อร้านเพื่อสอบถามสินค้าที่ยังไม่ได้ลงเว็บไซต์</div>';
-    }catch(e){res.innerHTML='<div class="fd-empty">ไม่สามารถวิเคราะห์ภาพได้ ('+esc(e.message)+') กรุณาเลือกภาพใหม่อีกครั้ง</div>'}
+      const best=out.slice(0,8);
+      $('#fdSim').outerHTML=best.length?'<div class="fd-sim">'+best.map((o,i)=>`<a href="#p/${encodeURIComponent(o.p.id)}" style="animation-delay:${i*.06}s"><img src="${esc(o.p.images[0])}" alt="" loading="lazy"><div class="t"><b>${esc(o.p.name)}</b>${fmt(o.p.price)} · ${esc(o.p.id)}<br><span class="m">คล้ายกัน ${pct(Math.max(0,Math.min(1,o.score)))}</span></div></a>`).join('')+'</div>':'<p class="fd-msg">ยังไม่พบผืนที่คล้ายกัน ติดต่อร้านเพื่อสอบถามได้</p>';
+      res.insertAdjacentHTML('beforeend','<label class="pill ghost fd-again" for="fdFile">ลองรูปอื่น</label><p class="fd-tip" style="text-align:center">ผลนี้เป็นการประเมินเบื้องต้น สอบถามร้านเพื่อยืนยันได้</p>');
+    }catch(e){res.innerHTML='<p class="fd-msg">ดูลายจากรูปนี้ไม่ได้ ลองเลือกรูปใหม่อีกครั้ง</p>'}
+    finally{ph.classList.remove('busy')}
   }
+  /* ลากรูปมาวาง (คอม) */
+  const dz=$('#fdDrop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+  dz.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f&&/^image\//.test(f.type))run(f)});
   for(const id of ['#fdFile','#fdCam'])$(id).addEventListener('change',e=>{const f=e.target.files[0];if(f)run(f);e.target.value=''});
 })();
 </script>
