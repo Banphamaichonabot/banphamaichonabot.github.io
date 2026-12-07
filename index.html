@@ -185,9 +185,9 @@
   @media (max-width:600px){.seg .spacer{flex-basis:100%}}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
-  .item{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;transition:transform .3s cubic-bezier(0,0,.5,1),box-shadow .3s cubic-bezier(0,0,.5,1)}
+  .item{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;transition:transform .4s cubic-bezier(.25,.1,.25,1),box-shadow .4s cubic-bezier(.25,.1,.25,1);will-change:transform}
   .item{box-shadow:2px 4px 12px rgba(0,0,0,.08)}
-  .item:hover{transform:scale(1.015);box-shadow:2px 4px 16px rgba(0,0,0,.16)}
+  .item:hover{transform:scale(1.03);box-shadow:4px 10px 28px rgba(0,0,0,.16)}
   html[data-theme="dark"] .item{box-shadow:2px 4px 12px rgba(0,0,0,.45)}
   body:not(.all-mode) .allonly{display:none!important}
   body.all-mode .homeonly{display:none!important}
@@ -203,9 +203,9 @@
   /* รูปจากคลัง: แสดงรูปเต็มทั้งรูป ไม่ตัดส่วนใด */
   .item .img.full{aspect-ratio:3/4;background:var(--card)}
   .item .img.full > img:not(.alt){object-fit:contain}
-  .item:hover .img.full > img:not(.alt){transform:scale(1.02)}
+  .item:hover .img.full > img:not(.alt){transform:scale(1.08)}
   .item .img .alt{opacity:0}
-  .item:hover .img > img,.item:hover .img > .ph{transform:scale(1.05)}
+  .item:hover .img > img,.item:hover .img > .ph{transform:scale(1.08)}
   .item:hover .img .alt{opacity:1}
   .item .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:2px;flex:1}
   .st{font-size:12.5px;font-weight:600;color:var(--ok)}
@@ -273,9 +273,10 @@
   .big200 .n{font-size:clamp(64px,9vw,104px);font-weight:700;line-height:1;color:var(--accent-ink);letter-spacing:-.04em}
   .big200 .n small{font-size:.32em;font-weight:600;letter-spacing:0;margin-left:6px;color:var(--ink)}
   .big200 p{color:var(--ink-2);font-size:15px}
-  .chain{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-  .chain span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--bg-2);color:var(--ink)}
+  .chain{display:flex;flex-wrap:nowrap;gap:5px;margin-top:14px;white-space:nowrap}
+  .chain span{font-size:clamp(11px,1.15vw,13px);padding:5px 9px;flex:none;border-radius:999px;background:var(--bg-2);color:var(--ink)}
   .chain span:not(:last-child)::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-top:1.5px solid var(--ink-2);border-right:1.5px solid var(--ink-2);transform:rotate(45deg) translateY(-1px)}
+  @media (max-width:480px){.chain{gap:4px}.chain span{padding:4px 7px;font-size:11px}.chain span:not(:last-child)::after{width:5px;height:5px;margin-left:5px}}
 
   .tl{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
   .tl::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--brand),var(--gold))}
@@ -527,6 +528,7 @@
   .fd-tip{font-size:13.5px;color:var(--ink-2);margin:12px 0 0}
   .fd-res{max-width:880px;margin:40px auto 0}
   .fd-res > *{animation:fdUp .55s cubic-bezier(.2,.7,.2,1) both}.fd-res > :nth-child(2){animation-delay:.12s}.fd-res > :nth-child(3){animation-delay:.24s}
+  .fd-nf p{color:var(--ink-2);margin:6px 0 16px;line-height:1.6}.fd-nfb{display:flex;flex-wrap:wrap;gap:10px}
   @keyframes fdUp{from{opacity:0;transform:translateY(16px)}}
   .fd-top{display:flex;align-items:center;gap:22px;background:var(--bg-2);border-radius:28px;padding:24px 26px}
   .fd-ring{--p:0;flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%),color-mix(in srgb,var(--ink) 10%,transparent) 0);transition:--p 1s}
@@ -676,11 +678,18 @@
   .co .tbadge{align-self:flex-start;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:980px;background:var(--note-bg);color:var(--note-ink)}
   .co .fe{color:var(--brand);font-size:13px;min-height:0}.co .fe:empty{display:none}.co input.bad,.co select.bad{border-color:var(--brand)}
   .co select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg-2);border:1px solid transparent;border-radius:12px;padding:11px 13px}
-  .howseg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg-2);margin:-10px 0 26px}
+  /* segmented control แบบ iOS: แผ่นขาวเลื่อนตามด้วยสปริง กดค้างแล้วหดเล็กน้อย */
+  .howseg{--i:0;position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border-radius:999px;background:var(--bg-2);margin:-10px 0 26px;isolation:isolate;-webkit-tap-highlight-color:transparent;user-select:none}
   .howseg[hidden]{display:none}
-  .howseg button{border:0;background:none;font:inherit;font-size:15px;padding:9px 18px;border-radius:999px;cursor:pointer;color:var(--ink-2)}
-  .howseg button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
-  [data-howp]{animation:fdUp .45s cubic-bezier(.2,.7,.2,1)}
+  .howseg::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/2);border-radius:999px;background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04),0 0 0 .5px rgba(0,0,0,.04);transform:translateX(calc(var(--i) * 100%)) scale(var(--sc,1));transition:transform .38s cubic-bezier(.32,1.25,.5,1)}
+  .howseg.press::before{--sc:.95;transition-duration:.2s}
+  .howseg button{position:relative;border:0;background:none;font:inherit;font-size:15px;padding:9px 20px;border-radius:999px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:color .25s,opacity .2s}
+  .howseg button::after{content:attr(data-l);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600}
+  .howseg button[aria-selected=true]{color:var(--ink);font-weight:600}
+  .howseg button:active:not([aria-selected=true]){opacity:.55}
+  .howwrap{position:relative;overflow:hidden;transition:height .45s cubic-bezier(.32,.72,0,1)}
+  @media (max-width:600px){.howseg{display:grid;width:100%}.howseg button{padding:9px 8px;font-size:14px}}
+  @media (prefers-reduced-motion:reduce){.howseg::before,.howwrap{transition:none}}
   .qrph .qrm{align-items:center;text-align:center;color:#111}
   .qrph .amt{font-size:28px;font-weight:700}.qrph .amt small{display:block;font-size:11.5px;font-weight:400;color:#65676b}
   .qrph .qrbox{width:150px;padding:12px;border-radius:14px;box-shadow:inset 0 0 0 1px #e4e6eb;display:grid;gap:6px;justify-items:center}
@@ -867,7 +876,7 @@
   <section id="how" class="how">
     <div class="wrap">
       <div class="head"><h2>วิธีสั่งซื้อ <span id="howSub">สั่งซื้อผ่าน Facebook Messenger</span></h2></div>
-      <div class="howseg" id="howSeg" role="tablist" hidden><button type="button" role="tab" data-how="fb" aria-selected="true">สั่งทาง Messenger</button><button type="button" role="tab" data-how="web" aria-selected="false">สั่งซื้อในเว็บ จ่ายด้วย QR</button></div>
+      <div class="howseg" id="howSeg" role="tablist" hidden><button type="button" role="tab" data-how="fb" data-l="สั่งทาง Messenger" aria-selected="true">สั่งทาง Messenger</button><button type="button" role="tab" data-how="web" data-l="สั่งซื้อในเว็บ จ่ายด้วย QR" aria-selected="false">สั่งซื้อในเว็บ จ่ายด้วย QR</button></div>
       <div data-howp="fb">
       <div class="no-need">
         <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" class="ic x"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/><path d="M3.5 3.5l17 17"/></svg>ไม่ต้องสมัครสมาชิก</span>
@@ -1286,7 +1295,7 @@
       const st = S.STATUS[p.status] || S.STATUS.available;
       const hasAlt = (p.images||[]).length > 1 || !(p.images||[]).length;
       return `<a class="item ${p.status==='sold'?'is-sold':''}" href="#p/${encodeURIComponent(p.id)}" data-reveal>
-        <div class="img">${media(p,0)}${hasAlt ? media(p,1,'alt') : ''}${offPct(p)?`<span class="salebadge">-${offPct(p)}%</span>`:''}${p.status!=='sold'?`<button type="button" class="qadd" data-add="${esc(p.id)}" aria-label="ใส่ตะกร้า ${esc(p.id)}" title="ใส่ตะกร้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>`:''}</div>
+        <div class="img">${media(p,0)}${offPct(p)?`<span class="salebadge">-${offPct(p)}%</span>`:''}${p.status!=='sold'?`<button type="button" class="qadd" data-add="${esc(p.id)}" aria-label="ใส่ตะกร้า ${esc(p.id)}" title="ใส่ตะกร้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>`:''}</div>
         <div class="body">
           <span class="st ${st.cls}">${st.label} · ${esc(p.id)}</span>
           <h3>${esc(p.name)}</h3>
@@ -1588,12 +1597,33 @@
     const wait='<p class="fd-msg">กำลังดูลายผ้า… ครั้งแรกอาจใช้เวลาสักครู่</p>';
     if(main.classList.contains('done')){side.innerHTML=wait;res.innerHTML=''}else res.innerHTML=wait;
     try{
-      const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img),t=r.model[0],sure=t.p>=0.45;
+      const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img),rgb=lab.rgb;
+      // ขั้นแรก: เทียบกับรูปผ้าในร้านทั้งหมด ถ้าไม่ใกล้ผืนไหนเลย น่าจะไม่ใช่รูปผ้าไหม
+      const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&(p.images||[]).length),vecs=[];let maxCos=0;
+      for(const p of items.slice(0,120)){const v=await itemVec(p);if(!v)continue;let cs=0;for(let i=0;i<v.emb.length;i++)cs+=v.emb[i]*r.emb[i];vecs.push({p,v,cs});if(cs>maxCos)maxCos=cs}
+      window.__fdLast={maxCos};
+      const show=()=>render(r,q,rgb,vecs.filter(o=>o.p.status!=='sold'));
+      if(vecs.length>=5&&maxCos<FABRIC_MIN){
+        side.innerHTML=`<div class="fd-card fd-nf"><small class="fd-k">ตรวจรูปก่อน</small><h3>รูปนี้ไม่น่าใช่ผ้าไหม</h3>
+          <p>ระบบไม่เห็นลายผ้าชัดพอจะจำแนกได้ ลองถ่ายใหม่ให้ผ้าเต็มกรอบ แสงสว่าง ไม่มีคนหรือของอื่นบัง</p>
+          <div class="fd-nfb"><button type="button" class="pill" id="fdRetry">เลือกรูปใหม่</button><button type="button" class="pill ghost" id="fdForce">เป็นผ้าไหม ลองดูลายต่อ</button></div></div>`;
+        res.innerHTML='';fdFlip(main,true);
+        $('#fdRetry').onclick=()=>$('#fdFile').click();
+        $('#fdForce').onclick=()=>{try{__track&&__track('finder','force')}catch(_){}show()};
+        try{__track&&__track('finder','notfabric')}catch(_){}
+        return}
+      show();
+    }catch(e){fdFlip(main,false);side.innerHTML='';res.innerHTML='<p class="fd-msg">ดูลายจากรูปนี้ไม่ได้ ลองเลือกรูปใหม่อีกครั้ง</p>'}
+    finally{ph.classList.remove('busy')}
+  }
+  function render(r,q,rgb,vecs){
+      const res=$('#fdRes'),side=$('#fdSide'),main=$('#fdMain');
+      const t=r.model[0],sure=t.p>=0.45;
       const nm=x=>/^ลาย/.test(x)?x:'ลาย'+x,bare=x=>String(x||'').replace(/^ลาย/,'');
       const lv=t.p>=.7?['สูง','hi']:t.p>=.45?['ปานกลาง','mid']:['ต่ำ','lo'];
       const same=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&bare(p.patName)===bare(t.pattern));
       const pr=same.map(p=>+p.price).filter(Boolean),rng=pr.length?(Math.min(...pr)===Math.max(...pr)?fmt(pr[0]):fmt(Math.min(...pr))+' – '+fmt(Math.max(...pr))):'';
-      const [cr,cg,cb]=lab.rgb||[180,160,170];
+      const [cr,cg,cb]=rgb||[180,160,170];
       let html=`<div class="fd-card">
         <small class="fd-k">${sure?'น่าจะเป็น':'ใกล้เคียงที่สุด'}</small>
         <h3>${esc(nm(t.pattern))}</h3>
@@ -1608,19 +1638,16 @@
       </div>`;
       side.innerHTML=html+'<p class="fd-note">ผลนี้เป็นการประเมินเบื้องต้น สอบถามร้านเพื่อยืนยันได้</p>';fdFlip(main,true);setTimeout(()=>side.querySelectorAll('.fd-row em').forEach((e,i)=>setTimeout(()=>e.style.width=e.dataset.w+'%',i*120)),350);side.querySelector('.fd-go').onclick=e=>{e.preventDefault();$('#fdRes').scrollIntoView({behavior:'smooth',block:'start'})};
       res.innerHTML='<h4>ผืนในร้านที่คล้ายกัน</h4><div id="fdSim"><p class="fd-msg">กำลังหาผืนที่คล้ายกัน…</p></div>';
-      const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&(p.images||[]).length);
-      if(!items.length){$('#fdSim').innerHTML='<p class="fd-msg">ขณะนี้ยังไม่มีสินค้าให้เทียบ ติดต่อร้านได้เลย</p>';return}
+      if(!vecs.length){$('#fdSim').innerHTML='<p class="fd-msg">ขณะนี้ยังไม่มีสินค้าให้เทียบ ติดต่อร้านได้เลย</p>';return}
       const top=t.pattern,out=[];
-      for(const p of items.slice(0,120)){const v=await itemVec(p);if(!v)continue;let cs=0;for(let i=0;i<v.emb.length;i++)cs+=v.emb[i]*r.emb[i];
-        const dE=Math.hypot(v.lab[0]-q[0],v.lab[1]-q[1],v.lab[2]-q[2]),col=Math.exp(-dE/35);
+      for(const {p,v,cs} of vecs){const dE=Math.hypot(v.lab[0]-q[0],v.lab[1]-q[1],v.lab[2]-q[2]),col=Math.exp(-dE/35);
         out.push({p,score:.62*cs+.30*col+(p.patName&&p.patName===top?.08:0),cs,col})}
       out.sort((a,b)=>b.score-a.score);
       const best=out.slice(0,8);
       $('#fdSim').outerHTML=best.length?'<div class="fd-sim">'+best.map((o,i)=>`<a href="#p/${encodeURIComponent(o.p.id)}" style="animation-delay:${i*.06}s"><img src="${esc(o.p.images[0])}" alt="" loading="lazy"><div class="t"><b>${esc(o.p.name)}</b>${fmt(o.p.price)} · ${esc(o.p.id)}<br><span class="m">คล้ายกัน ${pct(Math.max(0,Math.min(1,o.score)))}</span></div></a>`).join('')+'</div>':'<p class="fd-msg">ยังไม่พบผืนที่คล้ายกัน ติดต่อร้านเพื่อสอบถามได้</p>';
 
-    }catch(e){fdFlip(main,false);side.innerHTML='';res.innerHTML='<p class="fd-msg">ดูลายจากรูปนี้ไม่ได้ ลองเลือกรูปใหม่อีกครั้ง</p>'}
-    finally{ph.classList.remove('busy')}
   }
+  const FABRIC_MIN=0.45;
   /* ลากรูปมาวาง (คอม) */
   const dz=$('#fdDrop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
   ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
@@ -1739,9 +1766,34 @@
   const CO=$('#co'),TEST=/[?&]checkout=test\b/.test(location.search);let cur=null,tick=0;
   const saved=()=>{try{return JSON.parse(localStorage.getItem('silkOrders')||'[]')}catch(_){return[]}};
   const remember=o=>{try{const a=saved().filter(x=>x.id!==o.id);a.unshift({id:o.id,token:o.token});localStorage.setItem('silkOrders',JSON.stringify(a.slice(0,10)))}catch(_){}};
-  const howSeg=$('#howSeg');if(howSeg)howSeg.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(!b)return;const k=b.dataset.how;
-    howSeg.querySelectorAll('[data-how]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-howp]').forEach(p=>p.hidden=p.dataset.howp!==k);
-    $('#howSub').textContent=k==='web'?'สั่งซื้อและจ่ายเงินในเว็บไซต์':'สั่งซื้อผ่าน Facebook Messenger'});
+  const howSeg=$('#howSeg');
+  if(howSeg){
+    const panes=[...document.querySelectorAll('[data-howp]')],P=panes[0].parentNode;
+    const wrap=document.createElement('div');wrap.className='howwrap';P.insertBefore(wrap,panes[0]);panes.forEach(p=>wrap.appendChild(p));
+    const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,EZ='cubic-bezier(.32,.72,0,1)';
+    const go=k=>{const btns=[...howSeg.querySelectorAll('[data-how]')],b=btns.find(x=>x.dataset.how===k);if(!b||b.getAttribute('aria-selected')==='true')return;
+      const ni=btns.indexOf(b),oi=btns.findIndex(x=>x.getAttribute('aria-selected')==='true'),dir=ni>oi?1:-1;
+      btns.forEach(x=>x.setAttribute('aria-selected',x===b));howSeg.style.setProperty('--i',ni);
+      const out=panes.find(p=>!p.hidden),inn=panes.find(p=>p.dataset.howp===k);
+      $('#howSub').textContent=k==='web'?'สั่งซื้อและจ่ายเงินในเว็บไซต์':'สั่งซื้อผ่าน Facebook Messenger';
+      if(RM||!out||!inn.animate){panes.forEach(p=>p.hidden=p!==inn);return}
+      const h0=wrap.offsetHeight;inn.hidden=false;
+      out.style.cssText='position:absolute;left:0;right:0;top:0';
+      const h1=inn.offsetHeight;wrap.style.height=h0+'px';wrap.offsetHeight;wrap.style.height=h1+'px';
+      const o={duration:450,easing:EZ};
+      inn.animate([{transform:`translateX(${dir*100}%)`},{transform:'none'}],o);
+      out.animate([{transform:'none',opacity:1},{transform:`translateX(${-dir*30}%)`,opacity:.4}],o).onfinish=()=>{out.hidden=true;out.style.cssText='';wrap.style.height=''};
+    };
+    howSeg.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(b)go(b.dataset.how)});
+    // ลากนิ้ว/เมาส์บนแถบเพื่อเลื่อนแผ่นขาวเหมือน iOS
+    let drag=null;
+    howSeg.addEventListener('pointerdown',e=>{if(e.button)return;howSeg.classList.add('press');drag={x:e.clientX}});
+    const end=e=>{if(!drag)return;howSeg.classList.remove('press');const r=howSeg.getBoundingClientRect();if(Math.abs(e.clientX-drag.x)>12){go(e.clientX<r.left+r.width/2?'fb':'web')}drag=null};
+    addEventListener('pointerup',end);addEventListener('pointercancel',()=>{howSeg.classList.remove('press');drag=null});
+    // ปัดซ้าย/ขวาบนเนื้อหาเพื่อสลับ
+    let sx=null,sy=0;wrap.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+    wrap.addEventListener('touchend',e=>{if(sx==null||howSeg.hidden)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?'web':'fb')},{passive:true});
+  }
   window.__coReady=()=>{const on=(window.__SILK_CO&&window.__SILK_CO.on)||TEST,g=$('#coGo');if(howSeg)howSeg.hidden=!on;if(!g)return;g.hidden=!on;
     if(on){$('#cartSend').classList.add('ghost');const n=document.querySelector('.cnote');if(n)n.textContent=TEST&&!(window.__SILK_CO||{}).on?'โหมดทดสอบ: ยังไม่เปิดให้ลูกค้าใช้':'จ่ายผ่าน QR พร้อมเพย์ได้เลย หรือส่งรายการให้ร้านทางแชทก็ได้'}};
   const head=(t,back)=>`<div class="co-h">${back?'<button class="round" type="button" data-co="back" aria-label="กลับ">‹</button>':''}<h3>${t}</h3><button class="round" type="button" data-co="x" aria-label="ปิด">✕</button></div>`;
