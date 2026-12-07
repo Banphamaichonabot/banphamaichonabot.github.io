@@ -458,6 +458,7 @@
   }
 
   .toast{position:fixed;left:50%;bottom:28px;z-index:80;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;max-width:calc(100% - 32px)}
+  .toast{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:max-content}
   .toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .4s var(--ease)}
 
   [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -1475,7 +1476,7 @@
   $('#cbar').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cartOpen(); } });
   function cartAdd(p, n){ if (!p || p.status === 'sold') return; const max = Math.max(1, p.qty || 1), x = cart.find(c => c.id === p.id);
     if (x) x.n = Math.min(max, n || x.n); else cart.push({ id: p.id, n: Math.min(max, n || 1) });
-    cartSave(); window.__track && __track('cart', p.id); const c = cart.filter(live).length; toast(`ใส่ตะกร้าแล้ว ตอนนี้มี ${c} รายการ`); }
+    cartSave(); window.__track && __track('cart', p.id); const c = cart.filter(live).length; toast(`ใส่ตะกร้าแล้ว · มี ${c} รายการ`); }
   function cartMsg(){ const rows = cart.map(x => [x, live(x)]).filter(r => r[1]); let tot = 0;
     const lines = rows.map(([x, p], i) => { tot += p.price * x.n; return `${i + 1}) ${p.id} ${p.name} × ${x.n} ${p.unit || 'ผืน'} = ${S.price(p.price * x.n)}${offPct(p) ? ` (ราคาโปร ลด ${offPct(p)}%)` : ''}`; });
     const link = location.origin + location.pathname + '#cart=' + rows.map(([x]) => encodeURIComponent(x.id) + (x.n > 1 ? '.' + x.n : '')).join(',');
