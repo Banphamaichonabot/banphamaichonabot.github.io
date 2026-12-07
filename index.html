@@ -694,7 +694,6 @@
   .howwrap{padding:10px 12px;margin:-10px -12px}
   .howwrap .no-need{margin-top:0}
   .howwrap.sw [data-howp] *{animation:none!important;transition:none!important}
-  .howwrap [data-howp]{will-change:opacity,transform,filter}
   @media (max-width:600px){.howseg{display:grid;width:100%}.howseg button{padding:9px 8px;font-size:14px}}
   @media (prefers-reduced-motion:reduce){.howseg::before,.howwrap{transition:none}}
   .qrph .qrm{align-items:center;text-align:center;color:#111}
@@ -1800,14 +1799,20 @@
       const out=panes.find(p=>!p.hidden),inn=panes.find(p=>p.dataset.howp===k);
       $('#howSub').textContent=k==='web'?'สั่งซื้อและจ่ายเงินในเว็บไซต์':'สั่งซื้อผ่าน Facebook Messenger';
       if(RM||!out||!inn.animate){panes.forEach(p=>p.hidden=p!==inn);return}
-      // เบลอ + เลื่อนออก แล้วค่อยเลื่อนเข้า + คมชัด (ทีละอัน ไม่ซ้อนกัน)
-      const tok=(go.t=(go.t||0)+1);panes.forEach(p=>p.getAnimations().forEach(x=>x.cancel()));
+      // จางออกทั้งก้อน แล้วของใหม่ไล่ขึ้นทีละชิ้น: ป้าย → ขั้นตอน 1-4 (มือถือขึ้นพร้อมขั้นตอนที่ 2)
+      const tok=(go.t=(go.t||0)+1);panes.forEach(p=>p.querySelectorAll('*').forEach(x=>x.getAnimations().forEach(y=>y.cancel())));panes.forEach(p=>p.getAnimations().forEach(x=>x.cancel()));
       const h0=wrap.offsetHeight;wrap.style.height=h0+'px';wrap.classList.add('sw');
-      const a1=out.animate([{opacity:1,filter:'blur(0)',transform:'none'},{opacity:0,filter:'blur(10px)',transform:`translateX(${-dir*36}px)`}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+      const a1=out.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-out',fill:'forwards'});
       a1.onfinish=()=>{if(tok!==go.t)return;out.hidden=true;a1.cancel();inn.hidden=false;
-        const h1=inn.offsetHeight;wrap.style.height=h1+'px';
-        const a2=inn.animate([{opacity:0,filter:'blur(10px)',transform:`translateX(${dir*36}px)`},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});
-        a2.onfinish=()=>{if(tok!==go.t)return;wrap.style.height='';wrap.classList.remove('sw')}};
+        inn.querySelectorAll('[data-reveal]').forEach(x=>x.classList.add('in'));
+        wrap.style.height=inn.offsetHeight+'px';
+        const seq=[...inn.querySelectorAll('.no-need span')].map((el,i)=>[el,i]),n=seq.length;
+        inn.querySelectorAll('.howbuy li').forEach((el,i)=>seq.push([el,n+i]));
+        const ph=inn.querySelector('.phone');if(ph)seq.push([ph,n+1]);
+        let last=null,mx=-1;
+        seq.forEach(([el,i])=>{const an=el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*40,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});if(i>mx){mx=i;last=an}});
+        const done=()=>{if(tok!==go.t)return;wrap.style.height='';wrap.classList.remove('sw')};
+        if(last)last.onfinish=done;else done()};
     };
     howSeg.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(b)go(b.dataset.how)});
     // ลากนิ้ว/เมาส์บนแถบเพื่อเลื่อนแผ่นขาวเหมือน iOS
