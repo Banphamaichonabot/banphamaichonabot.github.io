@@ -528,7 +528,7 @@
   .fd-tip{font-size:13.5px;color:var(--ink-2);margin:12px 0 0}
   .fd-res{max-width:880px;margin:40px auto 0}
   .fd-res > *{animation:fdUp .55s cubic-bezier(.2,.7,.2,1) both}.fd-res > :nth-child(2){animation-delay:.12s}.fd-res > :nth-child(3){animation-delay:.24s}
-  .fd-nf p{color:var(--ink-2);margin:6px 0 16px;line-height:1.6}.fd-nfb{display:flex;flex-wrap:wrap;gap:10px}
+  .fd-nf p{color:var(--ink-2);margin:6px 0 16px;line-height:1.6}.fd-nfb{display:flex;flex-wrap:wrap;gap:10px}.fd-ok{color:var(--ok);font-weight:600}
   @keyframes fdUp{from{opacity:0;transform:translateY(16px)}}
   .fd-top{display:flex;align-items:center;gap:22px;background:var(--bg-2);border-radius:28px;padding:24px 26px}
   .fd-ring{--p:0;flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%),color-mix(in srgb,var(--ink) 10%,transparent) 0);transition:--p 1s}
@@ -1556,7 +1556,7 @@
   let fdOn=false;
   function fdMode(){const h=location.hash,on=h==='#finder'||(fdOn&&h.startsWith('#p/'));
     if(on!==fdOn){document.body.classList.toggle('fd-mode',on);fdOn=on;
-      if(on){scrollTo(0,0);fdStats()}else if(h.length>1&&!h.startsWith('#p/')){const t=document.getElementById(h.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}}}
+      if(on){scrollTo(0,0);fdStats();setTimeout(()=>{if(fdOn&&!window.__silkGate&&window.__fdGateLoad)__fdGateLoad().catch(()=>{})},1200)}else if(h.length>1&&!h.startsWith('#p/')){const t=document.getElementById(h.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}}}
   $('#fdBack').addEventListener('click',e=>{e.preventDefault();history.pushState('',document.title,location.pathname+location.search);fdMode();scrollTo(0,0)});
   // จำนวนลายที่ AI รู้จัก + ลายใหม่ในคลัง
   const norm=t=>String(t||'').trim().replace(/^ลาย\s*/,'');
@@ -1601,26 +1601,32 @@
     const wait='<p class="fd-msg">กำลังดูลายผ้า… ครั้งแรกอาจใช้เวลาสักครู่</p>';
     if(main.classList.contains('done')){side.innerHTML=wait;res.innerHTML=''}else res.innerHTML=wait;
     try{
-      const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img),rgb=lab.rgb;
-      // ขั้นแรก: เทียบกับรูปผ้าในร้านทั้งหมด ถ้าไม่ใกล้ผืนไหนเลย น่าจะไม่ใช่รูปผ้าไหม
-      const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&(p.images||[]).length),vecs=[];let maxCos=0;
-      for(const p of items.slice(0,120)){const v=await itemVec(p);if(!v)continue;let cs=0;for(let i=0;i<v.emb.length;i++)cs+=v.emb[i]*r.emb[i];vecs.push({p,v,cs});if(cs>maxCos)maxCos=cs}
-      window.__fdLast={maxCos};
-      const show=()=>render(r,q,rgb,vecs.filter(o=>o.p.status!=='sold'));
-      if(vecs.length>=5&&maxCos<FABRIC_MIN){
-        side.innerHTML=`<div class="fd-card fd-nf"><small class="fd-k">ตรวจรูปก่อน</small><h3>รูปนี้ไม่น่าใช่ผ้าไหม</h3>
-          <p>ระบบไม่เห็นลายผ้าชัดพอจะจำแนกได้ ลองถ่ายใหม่ให้ผ้าเต็มกรอบ แสงสว่าง ไม่มีคนหรือของอื่นบัง</p>
+      // ขั้นที่ 1: โมเดลทั่วไป (MobileCLIP) ดูว่าในรูปเป็นผ้าไหม/ผ้าทอหรือไม่
+      const say=t=>{const m=main.classList.contains('done')?side:res;m.innerHTML='<p class="fd-msg">'+t+'</p>'};
+      say('ขั้นที่ 1/2 · กำลังดูว่าในรูปเป็นผ้าไหมหรือไม่… ครั้งแรกต้องโหลดโมเดลสักครู่');
+      let sc=null;try{sc=await (window.__silkGate||silkScore)(file)}catch(_){sc=null}
+      window.__fdLast={silk:sc};
+      const stage2=async()=>{
+        say('ขั้นที่ 2/2 · กำลังดูลายผ้า…');
+        const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img),rgb=lab.rgb;
+        const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&(p.images||[]).length),vecs=[];
+        for(const p of items.slice(0,120)){const v=await itemVec(p);if(!v)continue;let cs=0;for(let i=0;i<v.emb.length;i++)cs+=v.emb[i]*r.emb[i];vecs.push({p,v,cs})}
+        render(r,q,rgb,vecs,sc);
+      };
+      if(sc!=null&&sc<GATE_TH){
+        side.innerHTML=`<div class="fd-card fd-nf"><small class="fd-k">ขั้นที่ 1 · ตรวจรูป</small><h3>รูปนี้ไม่น่าใช่ผ้าไหม</h3>
+          <p>ระบบไม่เห็นผืนผ้าในรูปนี้ ลองถ่ายใหม่ให้ผ้าเต็มกรอบ แสงสว่าง ไม่มีคนหรือของอื่นบัง</p>
           <div class="fd-nfb"><button type="button" class="pill" id="fdRetry">เลือกรูปใหม่</button><button type="button" class="pill ghost" id="fdForce">เป็นผ้าไหม ลองดูลายต่อ</button></div></div>`;
         res.innerHTML='';fdFlip(main,true);
         $('#fdRetry').onclick=()=>$('#fdFile').click();
-        $('#fdForce').onclick=()=>{try{__track&&__track('finder','force')}catch(_){}show()};
-        try{__track&&__track('finder','notfabric')}catch(_){}
+        $('#fdForce').onclick=async()=>{try{window.__track&&__track('finder','force')}catch(_){}ph.classList.add('busy');try{await stage2()}catch(e){side.innerHTML='<p class="fd-msg">ดูลายจากรูปนี้ไม่ได้ ลองเลือกรูปใหม่อีกครั้ง</p>'}finally{ph.classList.remove('busy')}};
+        try{window.__track&&__track('finder','notfabric')}catch(_){}
         return}
-      show();
+      await stage2();
     }catch(e){fdFlip(main,false);side.innerHTML='';res.innerHTML='<p class="fd-msg">ดูลายจากรูปนี้ไม่ได้ ลองเลือกรูปใหม่อีกครั้ง</p>'}
     finally{ph.classList.remove('busy')}
   }
-  function render(r,q,rgb,vecs){
+  function render(r,q,rgb,vecs,sc){
       const res=$('#fdRes'),side=$('#fdSide'),main=$('#fdMain');
       const t=r.model[0],sure=t.p>=0.45;
       const nm=x=>/^ลาย/.test(x)?x:'ลาย'+x,bare=x=>String(x||'').replace(/^ลาย/,'');
@@ -1629,7 +1635,7 @@
       const pr=same.map(p=>+p.price).filter(Boolean),rng=pr.length?(Math.min(...pr)===Math.max(...pr)?fmt(pr[0]):fmt(Math.min(...pr))+' – '+fmt(Math.max(...pr))):'';
       const [cr,cg,cb]=rgb||[180,160,170];
       let html=`<div class="fd-card">
-        <small class="fd-k">${sure?'น่าจะเป็น':'ใกล้เคียงที่สุด'}</small>
+        <small class="fd-k">${sc!=null&&sc>=GATE_TH?'<span class="fd-ok">✓ เป็นผ้า</span> · ':''}${sure?'น่าจะเป็น':'ใกล้เคียงที่สุด'}</small>
         <h3>${esc(nm(t.pattern))}</h3>
         <div class="fd-conf ${lv[1]}"><span>ความมั่นใจ${lv[0]}</span><b>${pct(t.p)}</b></div>
         <div class="fd-bars">${r.model.slice(0,3).filter((x,i)=>!i||x.p>=.03).map((x,i)=>`<div class="fd-row${i?'':' top'}"><span>${esc(nm(x.pattern))}</span><i><em data-w="${Math.round(x.p*100)}"></em></i><b>${pct(x.p)}</b></div>`).join('')}</div>
@@ -1651,7 +1657,17 @@
       $('#fdSim').outerHTML=best.length?'<div class="fd-sim">'+best.map((o,i)=>`<a href="#p/${encodeURIComponent(o.p.id)}" style="animation-delay:${i*.06}s"><img src="${esc(o.p.images[0])}" alt="" loading="lazy"><div class="t"><b>${esc(o.p.name)}</b>${fmt(o.p.price)} · ${esc(o.p.id)}<br><span class="m">คล้ายกัน ${pct(Math.max(0,Math.min(1,o.score)))}</span></div></a>`).join('')+'</div>':'<p class="fd-msg">ยังไม่พบผืนที่คล้ายกัน ติดต่อร้านเพื่อสอบถามได้</p>';
 
   }
-  const FABRIC_MIN=0.45;
+  const GATE_TH=0.21,CLIP_MID='Xenova/mobileclip_s0';let gateP=null;
+  // โหลดโมเดลทั่วไปสำหรับขั้นที่ 1 (ครั้งแรกประมาณ 25MB แล้วเบราว์เซอร์จำไว้)
+  function gateLoad(){if(gateP)return gateP;gateP=(async()=>{
+    const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');T.env.allowLocalModels=false;
+    const [cfg,proc,vis]=await Promise.all([fetch('/data/silk_gate.json').then(r=>r.json()),T.AutoProcessor.from_pretrained(CLIP_MID),T.CLIPVisionModelWithProjection.from_pretrained(CLIP_MID,{dtype:'fp16'})]);
+    const bin=atob(cfg.emb),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const a=new Int16Array(u.buffer),txt=[];for(let i=0;i<cfg.n;i++)txt.push(Float32Array.from(a.subarray(i*cfg.d,(i+1)*cfg.d),x=>x/32767));
+    return{T,proc,vis,txt}})().catch(e=>{gateP=null;throw e});return gateP}
+  async function silkScore(file){const g=await gateLoad(),img=await g.T.RawImage.fromBlob(file),{image_embeds}=await g.vis(await g.proc(img)),v=image_embeds.normalize().tolist()[0];
+    return Math.max(...g.txt.map(t=>{let d=0;for(let i=0;i<v.length;i++)d+=v[i]*t[i];return d}))}
+  window.__fdGateLoad=gateLoad;
   /* ลากรูปมาวาง (คอม) */
   const dz=$('#fdDrop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
   ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
