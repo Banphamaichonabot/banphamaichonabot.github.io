@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>บ้านผ้าไหมชนบท ผ้าไหมทอมือ อ.ชนบท ขอนแก่น</title>
-<meta name="description" content="บ้านผ้าไหมชนบท ผ้าไหมทอมือที่รับตรงจากช่างทอ อ.ชนบท ขอนแก่น เลือกผ้าในเว็บแล้วทักแชทเพจ Facebook ของร้านได้เลย">
+<title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
+<meta name="description" content="บ้านผ้าไหมชนบท จำหน่ายผ้าไหมทอมือโดยตรงจากช่างทออำเภอชนบท จังหวัดขอนแก่น สอบถามและสั่งซื้อผ่าน Facebook Messenger">
 <meta property="og:title" content="บ้านผ้าไหมชนบท">
-<meta property="og:description" content="ผ้าไหมทอมือ รับตรงจากช่างทอ อ.ชนบท ขอนแก่น">
+<meta property="og:description" content="ผ้าไหมทอมือ จากช่างทออำเภอชนบท จังหวัดขอนแก่น">
 <meta property="og:image" content="https://banphamaichonabot.github.io/assets/logo.jpg">
 <link rel="icon" href="assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -420,7 +420,7 @@
       <a href="#finder" id="navAi">AI ดูลายผ้า<b class="nbadge" id="aiBadge" hidden>ใหม่</b></a>
       <a href="#faq">คำถาม</a>
     </nav>
-    <a class="pill js-chat" href="#" target="_blank" rel="noopener">แชทกับร้าน</a>
+    <a class="pill js-chat" href="#" target="_blank" rel="noopener">ติดต่อร้าน</a>
   </div>
 </header>
 
@@ -429,10 +429,10 @@
     <div class="wrap intro">
       <img class="logo-big" src="assets/logo.jpg" alt="โลโก้บ้านผ้าไหมชนบท">
       <h1>ผ้าไหม<span>ชนบท</span></h1>
-      <p class="sub">ทอมือทีละเส้น จากใต้ถุนบ้าน<br>อำเภอชนบท ขอนแก่น</p>
+      <p class="sub">ผ้าไหมทอมือ จากช่างทอ<br>อำเภอชนบท จังหวัดขอนแก่น</p>
       <div class="cta">
-        <a class="pill" href="#shop">ดูผ้าทั้งหมด</a>
-        <a class="more js-chat" href="#" target="_blank" rel="noopener">แชทกับร้าน</a>
+        <a class="pill" href="#shop">ชมสินค้าทั้งหมด</a>
+        <a class="more js-chat" href="#" target="_blank" rel="noopener">ติดต่อร้าน</a>
       </div>
     </div>
     <div class="hero-media">
@@ -451,7 +451,7 @@
 
   <section id="shop" class="shop" style="margin-top:110px">
     <div class="wrap">
-      <div class="head"><h2>ผ้าทั้งหมด <span>ส่วนใหญ่มีผืนเดียว ถูกใจผืนไหนทักแชทได้เลย</span></h2></div>
+      <div class="head"><h2>ผ้าทั้งหมด <span>ผ้าทอมือส่วนใหญ่มีเพียงผืนเดียว สอบถามหรือสั่งซื้อได้ผ่าน Messenger</span></h2></div>
       <div class="seg" role="group" aria-label="กรองสินค้า">
         <div id="chips" style="display:contents"></div>
         <span class="spacer"></span>
@@ -468,22 +468,22 @@
 
   <section id="finder" class="finder">
     <div class="wrap">
-      <a class="fd-back" href="#" id="fdBack">← กลับหน้าหลัก</a>
-      <div class="head"><h2>AI ดูลายผ้า <span>มีผ้าแต่ไม่รู้ว่าลายอะไร ถ่ายรูปมาให้ดูได้ จะบอกชื่อลาย แล้วหาผืนในร้านที่ลายหรือสีคล้ายกันให้</span></h2></div>
+      <a class="fd-back" href="#" id="fdBack">← หน้าหลัก</a>
+      <div class="head"><h2>AI ดูลายผ้า <span>ระบบจำแนกลายผ้าไหมมัดหมี่จากภาพถ่าย พร้อมแนะนำสินค้าที่มีลายหรือสีใกล้เคียง</span></h2></div>
       <div class="fd">
         <div class="fd-stat" id="fdStat" style="grid-column:1/-1"></div>
         <div class="fd-drop">
-          <label class="ph" id="fdPh" for="fdFile"><span>แตะเพื่อเลือกรูปผ้า<br><small>ถ่ายให้เห็นลายชัด ๆ เต็มกรอบ</small></span></label>
+          <label class="ph" id="fdPh" for="fdFile"><span>แตะเพื่อเลือกภาพผ้า<br><small>ถ่ายให้เห็นลายชัดเจนเต็มกรอบ</small></span></label>
           <div class="btns">
             <label class="pill" for="fdCam">ถ่ายรูป</label>
             <label class="pill ghost" for="fdFile">เลือกจากเครื่อง</label>
           </div>
           <input id="fdFile" type="file" accept="image/*" hidden>
           <input id="fdCam" type="file" accept="image/*" capture="environment" hidden>
-          <p class="fd-note">รูปไม่ได้ส่งมาที่ร้าน ดูกันในมือถือของคุณเอง AI ทายผิดได้นะคะ อยากรู้ให้ชัวร์ทักถามร้านได้เลย</p>
+          <p class="fd-note">ภาพถ่ายประมวลผลบนอุปกรณ์ของท่าน ไม่มีการอัปโหลด ผลลัพธ์เป็นการประเมินเบื้องต้น กรุณาสอบถามทางร้านเพื่อยืนยัน</p>
         </div>
         <div class="fd-res" id="fdRes">
-          <div class="fd-empty">ตอนนี้ AI รู้จักลายมัดหมี่<span class="fdN"> </span>ลาย เลือกรูปผ้ามาได้เลย เดี๋ยวบอกว่าน่าจะเป็นลายไหน แล้วหาผืนในร้านที่คล้ายกันให้</div>
+          <div class="fd-empty">ระบบรองรับลายมัดหมี่<span class="fdN"> </span>ลาย เลือกภาพผ้าเพื่อดูผลการจำแนกลายและสินค้าที่ใกล้เคียง</div>
         </div>
       </div>
     </div>
@@ -492,7 +492,7 @@
   <section id="story" class="story">
     <div class="wrap">
       <p class="quote" data-reveal>ผ้าไหมทอมือแท้<br><span>รับตรงจากมือช่างทอชนบท</span></p>
-      <p class="lead" data-reveal>ร้านรับผ้าไหมทอมือตรงจากช่างทอใน อ.ชนบท และอำเภอใกล้ ๆ กว่า 60 คน รวมทั้งกลุ่มวิสาหกิจชุมชนทอผ้า ใครบ้านใกล้ก็เอาผ้ามาส่งที่ร้าน ใครอยู่ไกล ร้านไปรับถึงบ้าน ทุกผืนติดป้ายรหัสกับราคา แล้วคลี่ให้ดูในคลิปและไลฟ์ก่อนขาย</p>
+      <p class="lead" data-reveal>บ้านผ้าไหมชนบทรับผ้าไหมทอมือโดยตรงจากช่างทอในอำเภอชนบทและอำเภอใกล้เคียงกว่า 60 ราย รวมถึงกลุ่มวิสาหกิจชุมชนทอผ้า ทุกผืนติดป้ายรหัสและราคา และนำเสนอผ่านคลิปและไลฟ์ก่อนจำหน่าย</p>
       <div class="photos">
         <figure data-reveal><img id="storyImg" src="https://hokoxlnjplkaxufsutsl.supabase.co/storage/v1/object/public/silk/site/fb-story1.jpg" alt="ทีมร้านบ้านผ้าไหมชนบทกับผ้าไหมของร้านที่บูธงานแสดงสินค้า" loading="lazy"></figure>
         <figure data-reveal><img src="https://hokoxlnjplkaxufsutsl.supabase.co/storage/v1/object/public/silk/site/fb-story2.jpg" alt="ผ้าไหมและเสื้อผ้าไหมของร้านที่บูธงานแสดงสินค้า" loading="lazy"></figure>
@@ -500,7 +500,7 @@
     </div>
     <div class="process">
       <div class="wrap">
-        <div class="head"><h2>ผ้าผืนหนึ่งผ่านมือใครบ้าง <span>ตั้งแต่เส้นไหมจนถึงมือลูกค้า</span></h2></div>
+        <div class="head"><h2>ขั้นตอนการผลิตผ้าไหม <span>ตั้งแต่เส้นไหมจนถึงมือลูกค้า</span></h2></div>
         <div class="who" aria-hidden="true"><span class="w">ที่บ้านช่างทอ ผืนหนึ่งทอหลายวัน</span><span class="s">ที่ร้าน</span></div>
         <ol class="flow"><li class="w" data-reveal><div class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12c0-2.8 3.8-5 8.5-5s8.5 2.2 8.5 5-3.8 5-8.5 5-8.5-2.2-8.5-5z"/><path d="M5.5 9.6c2.6 1.6 10.4 1.6 13 0M5.5 14.4c2.6-1.6 10.4-1.6 13 0"/><path d="M12 7v10"/></svg></div><b class="n">1</b><h4>เตรียมเส้นไหม</h4><p>รับเส้นไหม แล้วสาวให้พร้อม</p></li><li class="w" data-reveal><div class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M10.3 3v18M13.7 3v18M17 3v18"/><rect x="5" y="7" width="14" height="3.2" rx="1.2"/><rect x="5" y="14" width="14" height="3.2" rx="1.2"/></svg></div><b class="n">2</b><h4>มัดหมี่</h4><p>มัดเชือกตรงที่ไม่ให้สีติด</p></li><li class="w" data-reveal><div class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.5h15l-1.4 8.2a2 2 0 0 1-2 1.8H7.9a2 2 0 0 1-2-1.8z"/><path d="M3 10.5h18"/><path d="M9 3.5c-1 1.2 1 2 0 3.5M13 3.5c-1 1.2 1 2 0 3.5M17 3.5c-1 1.2 1 2 0 3.5"/></svg></div><b class="n">3</b><h4>ย้อมสี</h4><p>มัดและย้อมซ้ำทีละสี</p></li><li class="w" data-reveal><div class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 21V4M20.5 21V4M2 6h20"/><path d="M3.5 17h17"/><path d="M7 6v11M10.3 6v11M13.7 6v11M17 6v11"/><path d="M6 12.5h12"/></svg></div><b class="n">4</b><h4>ทอบนกี่</h4><p>ปั่นหลอด แล้วทอทีละเส้น</p></li><li class="s" data-reveal><div class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/><circle cx="7" cy="10.5" r="1.3" fill="currentColor" stroke="none"/></svg></div><b class="n">5</b><h4>ร้านรับซื้อ</h4><p>ติดป้ายรหัส ถ่ายคลิปให้ดู</p></li><li class="s" data-reveal><div class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10.5H2zM14 9.5h4.2l3 3.2v3.8H14"/><circle cx="6" cy="17.5" r="1.9"/><circle cx="17.5" cy="17.5" r="1.9"/></svg></div><b class="n">6</b><h4>ส่งถึงบ้าน</h4><p>แพ็กส่งทั่วประเทศ</p></li></ol>
       </div>
@@ -509,7 +509,7 @@
 
   <section id="history" class="hist">
     <div class="wrap">
-      <div class="head"><h2>ผ้าไหมมัดหมี่ชนบท <span>ทอกันมาตั้งแต่รุ่นปู่ย่า</span></h2></div>
+      <div class="head"><h2>ผ้าไหมมัดหมี่ชนบท <span>มรดกภูมิปัญญาการทอผ้าของอำเภอชนบท</span></h2></div>
       <div class="intro2">
         <div data-reveal>
           <p>อำเภอชนบทอยู่ทางใต้ของจังหวัดขอนแก่น <strong>ชาวบ้านทอผ้าไหมสืบต่อกันมากว่า 200 ปี</strong> ความรู้ส่งต่อจากรุ่นปู่ย่าตายาย ตั้งแต่ปลูกหม่อน เลี้ยงไหม สาวเส้น ย้อมสี มัดลาย ไปจนถึงทอด้วยมือ</p>
@@ -565,7 +565,7 @@
 
   <section id="how" class="how">
     <div class="wrap">
-      <div class="head"><h2>ซื้อยังไง <span>คุยกับร้านทางแชท Facebook ได้เลย</span></h2></div>
+      <div class="head"><h2>วิธีสั่งซื้อ <span>สั่งซื้อผ่าน Facebook Messenger</span></h2></div>
       <div class="no-need">
         <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" class="ic x"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/><path d="M3.5 3.5l17 17"/></svg>ไม่ต้องสมัครสมาชิก</span>
         <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" class="ic x"><path d="M3 4h2.4l2.2 10.5h10.2L20 7.5H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M3.5 3.5l17 17"/></svg>ไม่ต้องใส่ตะกร้า</span>
@@ -573,10 +573,10 @@
       </div>
       <div class="howbuy">
         <ol>
-          <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.8 1.8 0 0 1 3.6 0V11"/><path d="M12.6 10V8.8a1.8 1.8 0 0 1 3.6 0V11"/><path d="M16.2 10.4a1.8 1.8 0 0 1 3.3 1V15a6.5 6.5 0 0 1-6.5 6.5h-.6a6 6 0 0 1-4.8-2.4L4.4 15a1.8 1.8 0 0 1 2.7-2.4L9 14.3"/></svg></div><div><h3><small>1</small>เลือกผ้าในเว็บ</h3><p>กดดูรูป สี ลาย และราคา ผ้าที่มี 2 ผืน เลือกได้ว่าเอาผืนเดียวหรือทั้งชุด</p></div></li>
-          <li class="fb" data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.8 3 3 6.7 3 11.4c0 2.5 1.1 4.7 3 6.2V21l3.1-1.7c.9.2 1.9.4 2.9.4 5.2 0 9-3.7 9-8.4S17.2 3 12 3z"/><path d="M7.5 13.5l3-3.2 2.2 2 3.8-2.6-3 3.3-2.2-2z" fill="currentColor"/></svg></div><div><h3><small>2</small>กด “ทักถามผืนนี้ใน Messenger”</h3><p>แอป Messenger หรือแชท Facebook เปิดขึ้นมา พร้อมข้อความรหัสผ้าและลิงก์รูปผืนนั้น กดส่งได้เลย</p></div></li>
-          <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M4.5 9.5h15M5.5 10v7.5M9.8 10v7.5M14.2 10v7.5M18.5 10v7.5M3.5 20h17"/></svg></div><div><h3><small>3</small>ร้านเช็กผ้า แจ้งยอดในแชท</h3><p>ร้านยืนยันว่าผืนยังอยู่ แจ้งยอดรวมค่าส่ง และส่งเลขบัญชีให้ในแชทของเพจ</p></div></li>
-          <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></div><div><h3><small>4</small>โอน แล้วรอรับผ้า</h3><p>ส่งสลิปในแชท ร้านแพ็กผ้าส่งทั่วประเทศ พร้อมแจ้งเลขพัสดุ</p></div></li>
+          <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.8 1.8 0 0 1 3.6 0V11"/><path d="M12.6 10V8.8a1.8 1.8 0 0 1 3.6 0V11"/><path d="M16.2 10.4a1.8 1.8 0 0 1 3.3 1V15a6.5 6.5 0 0 1-6.5 6.5h-.6a6 6 0 0 1-4.8-2.4L4.4 15a1.8 1.8 0 0 1 2.7-2.4L9 14.3"/></svg></div><div><h3><small>1</small>เลือกสินค้า</h3><p>ดูรูปภาพ สี ลาย และราคาบนเว็บไซต์ สินค้าที่มีมากกว่า 1 ผืน เลือกซื้อแยกผืนหรือทั้งชุดได้</p></div></li>
+          <li class="fb" data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.8 3 3 6.7 3 11.4c0 2.5 1.1 4.7 3 6.2V21l3.1-1.7c.9.2 1.9.4 2.9.4 5.2 0 9-3.7 9-8.4S17.2 3 12 3z"/><path d="M7.5 13.5l3-3.2 2.2 2 3.8-2.6-3 3.3-2.2-2z" fill="currentColor"/></svg></div><div><h3><small>2</small>กดปุ่ม “สอบถามผืนนี้”</h3><p>ระบบจะเปิด Messenger พร้อมรหัสและรูปสินค้า กดส่งข้อความถึงร้าน</p></div></li>
+          <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M4.5 9.5h15M5.5 10v7.5M9.8 10v7.5M14.2 10v7.5M18.5 10v7.5M3.5 20h17"/></svg></div><div><h3><small>3</small>ร้านยืนยันสินค้าและยอดชำระ</h3><p>ทางร้านตรวจสอบสินค้า แจ้งยอดชำระพร้อมค่าจัดส่ง และเลขบัญชีผ่านแชทของเพจ</p></div></li>
+          <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></div><div><h3><small>4</small>ชำระเงินและรับสินค้า</h3><p>ชำระเงินและส่งหลักฐานการโอน ทางร้านจัดส่งทั่วประเทศพร้อมแจ้งเลขพัสดุ</p></div></li>
         </ol>
         <div class="phone" data-reveal>
           <div class="ph-in" aria-hidden="true">
@@ -588,7 +588,7 @@
             </div>
             <div class="send"><span>Aa</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></i></div>
           </div>
-          <p class="cap">ข้อความกับรูปผ้าพิมพ์ไว้ให้แล้ว แค่กดส่ง</p>
+          <p class="cap">ระบบเตรียมข้อความและรูปสินค้าไว้ให้ เพียงกดส่ง</p>
         </div>
       </div>
     </div>
@@ -599,10 +599,10 @@
       <div class="card" data-reveal>
         <h2>แวะมาดูผ้า<br>ที่บ้าน</h2>
         <address id="addr"></address>
-        <p style="color:var(--ink-2);font-size:15px">ร้านเปิดทุกวัน มาดูผ้าบนกี่ และเลือกผืนจริงได้ที่บ้าน ทักบอกก่อนมานะคะ ร้านจะได้เตรียมผ้าไว้ให้ดู</p>
+        <p style="color:var(--ink-2);font-size:15px">ร้านเปิดทุกวัน ชมการทอผ้าและเลือกสินค้าจริงได้ที่ร้าน กรุณานัดหมายล่วงหน้าผ่าน Messenger</p>
         <div class="acts">
           <a class="pill" id="mapGo" href="#" target="_blank" rel="noopener">นำทางด้วย Google Maps</a>
-          <a class="more js-chat" href="#" target="_blank" rel="noopener">ทักบอกก่อนมา</a>
+          <a class="more js-chat" href="#" target="_blank" rel="noopener">นัดหมายเข้าชม</a>
         </div>
       </div>
       <div class="map" data-reveal id="mapBox"></div>
@@ -611,23 +611,23 @@
 
   <section id="faq" style="padding-top:40px">
     <div class="wrap">
-      <div class="head" style="text-align:center"><h2 style="margin:0 auto">คำถามที่เจอบ่อย</h2></div>
+      <div class="head" style="text-align:center"><h2 style="margin:0 auto">คำถามที่พบบ่อย</h2></div>
       <div class="faq">
-        <details><summary>ผ้าในเว็บยังมีอยู่จริงไหม?<i></i></summary><p>ผ้าที่มีรหัส (เช่น A-006) คือผ้าที่อยู่ในร้านจริง ขายแล้วจะหายจากเว็บเอง แต่บางผืนอาจขายในไลฟ์ไปก่อน ทักมาบอกรหัส ร้านเช็กให้อีกทีค่ะ</p></details>
-        <details><summary>ผ้าที่ยังทอไม่เสร็จ จองยังไง?<i></i></summary><p>ผ้าที่ขึ้นว่า “เปิดจอง” คือผ้าที่ยังอยู่บนกี่ ทักแชทจองได้เลย ทอเสร็จร้านจะแจ้งแล้วจัดส่ง</p></details>
-        <details><summary>รับตัดชุดไหม?<i></i></summary><p>รับตัดเสื้อผ้าไหม เลือกผ้าแล้วแจ้งแบบกับไซซ์ทางแชท ราคาขึ้นกับแบบ ร้านมีบริการอัดผ้ากาวผืนละ 130 บาทด้วย</p></details>
-        <details><summary>ราคารวมค่าส่งไหม?<i></i></summary><p>บางผืนร้านแจ้งในโพสต์ว่าราคารวมส่งหรือส่งฟรี ผืนอื่นทักถามค่าส่งในแชทได้เลย ร้านแพ็กส่งทั่วประเทศ</p></details>
-        <details><summary>ดูแลผ้าไหมยังไงให้อยู่นาน?<i></i></summary><p>ซักมือด้วยน้ำเย็นกับแชมพูอ่อน ๆ ห้ามบิด ตากในที่ร่ม รีดไฟอ่อนด้านใน เก็บแบบม้วนห่อกระดาษในที่แห้ง</p></details>
-        <details><summary>จะรู้ได้ไงว่าเป็นร้านจริง?<i></i></summary><p>เพจ Facebook จริงของร้านมีเพจเดียว คือ <a class="js-fb" href="https://www.facebook.com/Banpamaichonabot" target="_blank" rel="noopener">facebook.com/Banpamaichonabot</a> เปิดมาตั้งแต่ ธ.ค. 2562 มีผู้ติดตามกว่า 61,000 คน ถ้าเจอเพจอื่นใช้ชื่อหรือรูปร้าน นั่นคือมิจฉาชีพค่ะ TikTok ของร้านคือ @home.silk_ch ก่อนโอนเงินดูให้ดีว่ากำลังคุยในแชทของเพจนี้</p></details>
+        <details><summary>สินค้าในเว็บไซต์ยังมีจำหน่ายหรือไม่<i></i></summary><p>สินค้าที่มีรหัส (เช่น A-006) เชื่อมกับคลังสินค้าของร้าน เมื่อจำหน่ายแล้วจะนำออกจากเว็บไซต์โดยอัตโนมัติ บางรายการอาจจำหน่ายผ่านไลฟ์ก่อน กรุณาแจ้งรหัสสินค้าเพื่อตรวจสอบ</p></details>
+        <details><summary>การจองผ้าที่อยู่ระหว่างการทอ<i></i></summary><p>สินค้าที่ระบุว่า “เปิดจอง” คือผ้าที่อยู่ระหว่างการทอ จองได้ผ่าน Messenger เมื่อทอเสร็จทางร้านจะแจ้งและจัดส่งให้</p></details>
+        <details><summary>บริการตัดชุด<i></i></summary><p>ทางร้านรับตัดเสื้อผ้าไหม เลือกผ้าแล้วแจ้งแบบและขนาดผ่าน Messenger ราคาขึ้นอยู่กับแบบ และมีบริการอัดผ้ากาวผืนละ 130 บาท</p></details>
+        <details><summary>ค่าจัดส่ง<i></i></summary><p>สินค้าบางรายการรวมค่าจัดส่งหรือจัดส่งฟรีตามที่ระบุในโพสต์ รายการอื่นสอบถามค่าจัดส่งได้ผ่าน Messenger ทางร้านจัดส่งทั่วประเทศ</p></details>
+        <details><summary>การดูแลรักษาผ้าไหม<i></i></summary><p>ซักมือด้วยน้ำเย็นและแชมพูอ่อน ไม่บิดผ้า ตากในที่ร่ม รีดด้วยไฟอ่อนด้านใน และเก็บโดยม้วนห่อกระดาษในที่แห้ง</p></details>
+        <details><summary>ตรวจสอบช่องทางทางการของร้านได้อย่างไร<i></i></summary><p>เพจ Facebook ทางการของร้านมีเพียงเพจเดียว คือ <a class="js-fb" href="https://www.facebook.com/Banpamaichonabot" target="_blank" rel="noopener">facebook.com/Banpamaichonabot</a> เปิดมาตั้งแต่ ธ.ค. 2562 มีผู้ติดตามกว่า 61,000 คน เพจที่ใช้ชื่อหรือรูปภาพของร้านนอกเหนือจากนี้ไม่ใช่ช่องทางของบ้านผ้าไหมชนบท TikTok ทางการของร้านคือ @home.silk_ch กรุณาตรวจสอบว่ากำลังติดต่อผ่านแชทของเพจนี้ก่อนโอนเงินทุกครั้ง</p></details>
       </div>
     </div>
   </section>
 
   <section class="final">
     <div class="wrap" data-reveal>
-      <h2>ถูกใจผืนไหน<br>ทักมาคุยกันได้เลย</h2>
-      <p>บอกรหัสผ้าที่สนใจ ร้านเช็กผืนจริงให้ในแชท<br><small style="font-size:14px;opacity:.75">เพจจริงมีเพจเดียว: facebook.com/Banpamaichonabot</small></p>
-      <a class="pill js-chat" href="#" target="_blank" rel="noopener" style="min-height:52px;padding:0 30px;font-size:17px">แชทกับร้านทาง Facebook</a>
+      <h2>สนใจสินค้า<br>ติดต่อร้านได้ทุกวัน</h2>
+      <p>แจ้งรหัสสินค้าที่สนใจ ทางร้านจะตรวจสอบและตอบกลับผ่าน Messenger<br><small style="font-size:14px;opacity:.75">เพจทางการ: facebook.com/Banpamaichonabot</small></p>
+      <a class="pill js-chat" href="#" target="_blank" rel="noopener" style="min-height:52px;padding:0 30px;font-size:17px">ติดต่อร้านผ่าน Facebook Messenger</a>
     </div>
   </section>
 </main>
@@ -674,9 +674,9 @@
         <div class="pick" id="dPick" role="group" aria-label="จำนวนที่ต้องการ" hidden></div>
         <a class="pill" id="dBuy" href="#" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg>
-          <span id="dBuyText">ทักถามผืนนี้ใน Messenger</span>
+          <span id="dBuyText">สอบถามผืนนี้ทาง Messenger</span>
         </a>
-        <p class="hint">กดแล้วเปิดแชทกับร้าน มีข้อความพิมพ์รอไว้ กดส่งได้เลย รูปผ้าจะขึ้นในแชทเอง</p>
+        <p class="hint">ระบบจะเปิด Messenger พร้อมข้อความและรูปสินค้า เพียงกดส่ง</p>
         <div class="row">
           <a class="pill ghost" id="dClip" href="#" target="_blank" rel="noopener">ดูคลิปผ้าผืนนี้</a>
           <button class="pill ghost" id="dShare" type="button">คัดลอกลิงก์</button>
@@ -777,7 +777,7 @@
       <span class="kick ${st.cls}">${st.label}</span>
       <h3>${esc(p.name)}</h3>
       <p class="num">${S.price(p.price)}${p.qty > 1 ? ' / ผืน' : ''}</p>
-      <div class="links"><a class="more" href="#p/${encodeURIComponent(p.id)}">ดูรายละเอียด</a><a class="more js-chat" href="${esc(chat)}" target="_blank" rel="noopener">${p.status === 'reserve' ? 'จองผ่านแชท' : 'ซื้อผ่านแชท'}</a></div>
+      <div class="links"><a class="more" href="#p/${encodeURIComponent(p.id)}">ดูรายละเอียด</a><a class="more js-chat" href="${esc(chat)}" target="_blank" rel="noopener">${p.status === 'reserve' ? 'จองผ่าน Messenger' : 'สั่งซื้อผ่าน Messenger'}</a></div>
       <div class="cloth">${media(p, 0)}</div>
     </div>`;
   }).join('');
@@ -820,7 +820,7 @@
 
   function render(){
     const l = list(), grid = $('#grid');
-    if (!l.length){ grid.innerHTML = `<div class="empty" style="grid-column:1/-1">หมวดนี้ยังไม่มีผ้า ลองดูหมวดอื่น หรือทักถามร้านได้เลย</div>`; return; }
+    if (!l.length){ grid.innerHTML = `<div class="empty" style="grid-column:1/-1">ยังไม่มีสินค้าในหมวดนี้ กรุณาเลือกหมวดอื่นหรือติดต่อร้าน</div>`; return; }
     grid.innerHTML = l.map(p => {
       const st = S.STATUS[p.status] || S.STATUS.available;
       const hasAlt = (p.images||[]).length > 1 || !(p.images||[]).length;
@@ -872,7 +872,7 @@
 
     const sold = p.status === 'sold';
     $('#dBuy').href = buyUrl(p);
-    $('#dBuyText').textContent = sold ? 'ผืนนี้ขายแล้ว ทักถามผ้าคล้าย ๆ กันได้' : p.status === 'reserve' ? 'จองผ่านแชท Facebook' : 'ทักถามผืนนี้ใน Messenger';
+    $('#dBuyText').textContent = sold ? 'สินค้านี้จำหน่ายแล้ว สอบถามสินค้าใกล้เคียง' : p.status === 'reserve' ? 'จองผ่าน Messenger' : 'สอบถามผืนนี้ทาง Messenger';
     $('#dClip').style.display = p.tiktok ? '' : 'none';
     $('#dClip').href = p.tiktok || '#';
 
@@ -945,7 +945,7 @@
     copy(buyMsg(p));   // สำรองไว้ ถ้าแอปไม่เติมข้อความให้ ลูกค้ากดวางได้เลย
     // มือถือ: เปิดในแท็บเดิม ให้ระบบเด้งเข้าแอป Messenger ตรงๆ
     if (isPhone()){ e.preventDefault(); location.href = buyUrl(p); }
-    toast('ข้อความพร้อมรูปผ้าพิมพ์รอไว้ในแชทแล้ว กดส่งได้เลย');
+    toast('เตรียมข้อความและรูปสินค้าไว้ในแชทแล้ว กรุณากดส่ง');
   });
   $('#dShare').onclick = () => current && copy(pageUrl(current)).then(ok => toast(ok ? 'คัดลอกลิงก์สินค้าแล้ว' : 'คัดลอกไม่สำเร็จ'));
 
@@ -1012,10 +1012,10 @@
     const fresh=[...shop].filter(x=>x&&!known.has(x));
     const recent=m.updated&&(Date.now()-new Date(m.updated))<30*864e5?(m.new_labels||[]).map(norm):[];
     document.querySelectorAll('.fdN').forEach(e=>e.textContent=' '+known.size+' ');
-    let h=`<span>AI รู้จัก <b>${known.size}</b> ลาย</span><span>ลายที่มีในร้านตอนนี้ <b>${shop.size}</b> ลาย</span>`;
-    if(m.updated)h+=`<span>อัปเดต AI ล่าสุด ${new Date(m.updated).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</span>`;
+    let h=`<span>ระบบรองรับ <b>${known.size}</b> ลาย</span><span>ลายที่มีจำหน่ายขณะนี้ <b>${shop.size}</b> ลาย</span>`;
+    if(m.updated)h+=`<span>ปรับปรุงระบบล่าสุด ${new Date(m.updated).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</span>`;
     const news=[...new Set([...recent,...fresh])];
-    if(news.length)h+=`<span class="fd-new">อัปเดตลายใหม่: ${news.map(x=>'ลาย'+esc(x)).join(', ')}</span>`;
+    if(news.length)h+=`<span class="fd-new">ลายใหม่: ${news.map(x=>'ลาย'+esc(x)).join(', ')}</span>`;
     $('#fdStat').innerHTML=h;
     const b=$('#aiBadge'),sig=news.join('|');let seen='';try{seen=localStorage.getItem('silkAiSeen')||''}catch(_){}
     if(b){b.hidden=!news.length||seen===sig;if(fdOn&&news.length)try{localStorage.setItem('silkAiSeen',sig)}catch(_){}}}
@@ -1036,24 +1036,24 @@
     try{const img=await SP.toImage(url);const a=await SP.analyse(img);const l=lab(img);setCache(p.id,url,SP.embToB64(a.emb),l);return{emb:a.emb,lab:l}}catch(_){return null}}
   async function run(file){
     const res=$('#fdRes'),ph=$('#fdPh'),url=URL.createObjectURL(file);ph.innerHTML=`<img src="${url}" alt="รูปผ้าที่เลือก">`;
-    res.innerHTML='<div class="fd-empty">กำลังดูลาย… ครั้งแรกรอแป๊บนึง ต้องโหลด AI ราว 5 MB</div>';
+    res.innerHTML='<div class="fd-empty">กำลังวิเคราะห์ภาพ… การใช้งานครั้งแรกต้องโหลดระบบประมาณ 5 MB</div>';
     try{
       const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img);
-      let html='<h3>น่าจะเป็นลาย</h3><div class="fd-bars">'+r.model.slice(0,3).map(x=>`<div class="fd-bar"><span>${esc(x.pattern)}</span><i style="width:${Math.max(3,x.p*100)}%"></i><em>${pct(x.p)}</em></div>`).join('')+'</div>';
-      if(r.model[0].p<0.45)html+='<p class="fd-note" style="margin-top:8px">AI ยังไม่แน่ใจ ลายนี้อาจยังไม่เคยสอน หรือรูปยังไม่ชัด ลองถ่ายใกล้ ๆ ให้เห็นลายเต็มรูป</p>';
-      res.innerHTML=html+'<h3 style="margin-top:22px">ผ้าในร้านที่คล้ายกัน</h3><div id="fdSim" class="fd-empty">กำลังค้นผ้าในร้าน…</div>';
+      let html='<h3>ผลการจำแนกลาย</h3><div class="fd-bars">'+r.model.slice(0,3).map(x=>`<div class="fd-bar"><span>${esc(x.pattern)}</span><i style="width:${Math.max(3,x.p*100)}%"></i><em>${pct(x.p)}</em></div>`).join('')+'</div>';
+      if(r.model[0].p<0.45)html+='<p class="fd-note" style="margin-top:8px">ระบบมีความมั่นใจต่ำ ลายนี้อาจยังไม่อยู่ในฐานข้อมูล หรือภาพไม่ชัดเจน กรุณาถ่ายภาพให้เห็นลายเต็มกรอบ</p>';
+      res.innerHTML=html+'<h3 style="margin-top:22px">สินค้าที่ใกล้เคียง</h3><div id="fdSim" class="fd-empty">กำลังค้นหาสินค้าที่ใกล้เคียง…</div>';
       const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&(p.images||[]).length);
-      if(!items.length){$('#fdSim').textContent='ตอนนี้ในเว็บยังไม่มีผ้าให้เทียบ ทักถามร้านได้เลย';return}
+      if(!items.length){$('#fdSim').textContent='ขณะนี้ยังไม่มีสินค้าสำหรับเปรียบเทียบ กรุณาติดต่อร้าน';return}
       const top=r.model[0].pattern,out=[];
       for(const p of items.slice(0,120)){const v=await itemVec(p);if(!v)continue;let cs=0;for(let i=0;i<v.emb.length;i++)cs+=v.emb[i]*r.emb[i];
         const dE=Math.hypot(v.lab[0]-q[0],v.lab[1]-q[1],v.lab[2]-q[2]),col=Math.exp(-dE/35);
         out.push({p,score:.62*cs+.30*col+(p.patName&&p.patName===top?.08:0),cs,col})}
       out.sort((a,b)=>b.score-a.score);
       const nb=out.filter(o=>o.p.patName).sort((a,b)=>b.cs-a.cs)[0];
-      if(nb&&nb.cs>.8&&norm(nb.p.patName)!==norm(top)){const n=document.createElement('p');n.className='fd-note';n.style.marginTop='8px';n.innerHTML=`ผ้าในร้านที่ลายคล้ายที่สุดคือ <b>ลาย${esc(norm(nb.p.patName))}</b> (${esc(nb.p.id)})`;res.querySelector('.fd-bars').after(n)}
+      if(nb&&nb.cs>.8&&norm(nb.p.patName)!==norm(top)){const n=document.createElement('p');n.className='fd-note';n.style.marginTop='8px';n.innerHTML=`สินค้าในร้านที่ลายใกล้เคียงที่สุดคือ <b>ลาย${esc(norm(nb.p.patName))}</b> (${esc(nb.p.id)})`;res.querySelector('.fd-bars').after(n)}
       const best=out.slice(0,6);
-      $('#fdSim').outerHTML=best.length?'<div class="fd-sim">'+best.map(o=>`<a href="#p/${encodeURIComponent(o.p.id)}"><img src="${esc(o.p.images[0])}" alt="" loading="lazy"><div class="t"><b>${esc(o.p.id)} ${fmt(o.p.price)}</b>${esc(o.p.name)}<br><small>ลายคล้าย ${pct(Math.max(0,o.cs))} · สีคล้าย ${pct(o.col)}</small></div></a>`).join('')+'</div>':'<div class="fd-empty">ในเว็บยังไม่มีผืนที่คล้าย ทักถามร้านได้ เผื่อมีผืนที่ยังไม่ได้ลง</div>';
-    }catch(e){res.innerHTML='<div class="fd-empty">ดูลายไม่ได้ ('+esc(e.message)+') ลองเลือกรูปใหม่อีกที</div>'}
+      $('#fdSim').outerHTML=best.length?'<div class="fd-sim">'+best.map(o=>`<a href="#p/${encodeURIComponent(o.p.id)}"><img src="${esc(o.p.images[0])}" alt="" loading="lazy"><div class="t"><b>${esc(o.p.id)} ${fmt(o.p.price)}</b>${esc(o.p.name)}<br><small>ลายคล้าย ${pct(Math.max(0,o.cs))} · สีคล้าย ${pct(o.col)}</small></div></a>`).join('')+'</div>':'<div class="fd-empty">ไม่พบสินค้าที่ใกล้เคียงในขณะนี้ กรุณาติดต่อร้านเพื่อสอบถามสินค้าที่ยังไม่ได้ลงเว็บไซต์</div>';
+    }catch(e){res.innerHTML='<div class="fd-empty">ไม่สามารถวิเคราะห์ภาพได้ ('+esc(e.message)+') กรุณาเลือกภาพใหม่อีกครั้ง</div>'}
   }
   for(const id of ['#fdFile','#fdCam'])$(id).addEventListener('change',e=>{const f=e.target.files[0];if(f)run(f);e.target.value=''});
 })();
