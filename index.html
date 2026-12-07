@@ -1010,10 +1010,10 @@
   let META=null;
   async function getMeta(){if(META)return META;try{META=await (await fetch('/silk-stock/models/current.json',{cache:'no-cache'})).json()}catch(_){META={labels:[]}}return META}
   async function fdStats(){const m=await getMeta(),known=new Set((m.labels||[]).map(norm));
-    const P0=window.SilkPattern,canon=x=>{const r=P0&&P0.matchName?P0.matchName(x,m.labels||[]):null;return norm(r&&r.sure?r.name:x)};
+    const P0=window.SilkPattern,canon=x=>{const r=P0&&P0.matchName?P0.matchName(x,m.labels||[]):null;return norm(r&&r.name?r.name:x)};
     const shopRaw=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.patName).map(p=>canon(p.patName)),seenK=new Set(),shop=new Set();
     for(const x of shopRaw){const k=P0&&P0.nameKey?P0.nameKey(x):x;if(!seenK.has(k)){seenK.add(k);shop.add(x)}}
-    const P=window.SilkPattern,labels=m.labels||[];const fresh=[...shop].filter(x=>x&&!known.has(x)&&!(P&&P.matchName&&(P.matchName(x,labels)||{}).sure));
+    const P=window.SilkPattern,labels=m.labels||[];const fresh=[...shop].filter(x=>x&&!known.has(x)&&!(P&&P.matchName&&(P.matchName(x,labels)||{}).name));
     const recent=m.updated&&(Date.now()-new Date(m.updated))<30*864e5?(m.new_labels||[]).map(norm):[];
     document.querySelectorAll('.fdN').forEach(e=>e.textContent=' '+known.size+' ');
     let h=`<span>ระบบรองรับ <b>${known.size}</b> ลาย</span><span>ลายที่มีจำหน่ายขณะนี้ <b>${shop.size}</b> ลาย</span>`;
