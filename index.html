@@ -974,7 +974,7 @@
   }).join('');
   const cats = [...new Set(ALL.map(p => p.category).filter(Boolean))];
   $('#cat').innerHTML = `<option value="all">ทุกหมวด</option>` + cats.map(c => `<option>${esc(c)}</option>`).join('');
-  const ORDER = ['ผ้าไหม','เสื้อผ้า','กระเป๋า','แอคเซสซอรี่'];
+  const ORDER = ['ผ้าไหม','เสื้อผ้า','แอคเซสซอรี่'];
   const cn = c => ALL.filter(p => catOf(p) === c).length;
   $('#catChips').innerHTML = [['all','ทั้งหมด'], ...ORDER.map(c => [c, c])].map(([k, l]) => { const n = k === 'all' ? ALL.length : cn(k); return `<button type="button" data-c="${esc(k)}" aria-pressed="${k === fCat}" class="${n ? '' : 'zero'}">${esc(l)}<span class="n">${n}</span></button>`; }).join('');
   }
@@ -1160,14 +1160,14 @@
   const STOCK_API = 'https://hokoxlnjplkaxufsutsl.supabase.co/functions/v1/silk-api';
   const STOCK_KEY = 'sb_publishable_QpJ4XNEF2CZii9cbcTShdg_ZQiMosLl';
   const STOCK_IMG = p => 'https://hokoxlnjplkaxufsutsl.supabase.co/storage/v1/object/public/silk/' + String(p).split('/').map(encodeURIComponent).join('/');
-  function catName(c){ return ({'':'ผ้าไหม','ผ้ามัดหมี่':'ผ้าไหม','ผ้าผืน':'ผ้าไหม','ของที่ระลึก':'แอคเซสซอรี่'})[c || ''] || c; }
+  function catName(c){ return ({'':'ผ้าไหม','ผ้ามัดหมี่':'ผ้าไหม','ผ้าผืน':'ผ้าไหม','ของที่ระลึก':'แอคเซสซอรี่','กระเป๋า':'แอคเซสซอรี่'})[c || ''] || c; }
   function fromStock(i){
     const mudmee = /มัดหมี่/.test(i.tech || '');
     const cat = catName(i.category), fabric = cat === 'ผ้าไหม';
     const unit = fabric ? 'ผืน' : 'ชิ้น';
     const set = Number(i.qty) > 1 ? ` (มี ${i.qty} ${unit})` : '';
     const lay = i.pattern ? 'ลาย' + String(i.pattern).replace(/^ลาย/, '') : '';
-    const head = fabric ? (lay ? 'ผ้าไหม' + lay : mudmee ? 'ผ้าไหมมัดหมี่' : 'ผ้าไหมทอมือ') : ({'เสื้อผ้า':'เสื้อผ้าไหม','กระเป๋า':'กระเป๋าผ้าไหม','แอคเซสซอรี่':'แอคเซสซอรี่ผ้าไหม'}[cat] || cat) + (lay ? ' ' + lay : '');
+    const head = fabric ? (lay ? 'ผ้าไหม' + lay : mudmee ? 'ผ้าไหมมัดหมี่' : 'ผ้าไหมทอมือ') : ({'เสื้อผ้า':'เสื้อผ้าไหม','แอคเซสซอรี่':'แอคเซสซอรี่ผ้าไหม'}[cat] || cat) + (lay ? ' ' + lay : '');
     const name = head + (i.color_main ? ' สี' + i.color_main : '') + set;
     const post = String(i.post || '').trim();
     return {
