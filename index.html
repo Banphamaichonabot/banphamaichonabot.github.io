@@ -33,12 +33,12 @@
     --ease:cubic-bezier(.28,.11,.32,1);
     --r:20px;
   }
-  :root{color-scheme:light;--photo:#efece7;--note-bg:#fff4d6;--note-ink:#7a5200}
+  :root{color-scheme:light;--accent-ink:var(--brand);--photo:#efece7;--note-bg:#fff4d6;--note-ink:#7a5200}
   /* โหมดมืด: ตามเครื่องอัตโนมัติ หรือเลือกเองจากปุ่มบนแถบเมนู */
   html[data-theme="dark"]{color-scheme:dark;
     --bg:#121214; --bg-2:#1c1c1f; --card:#232327; --ink:#f2f2f4; --ink-2:#a9a9b0; --rule:#3a3a40;
     --brand:#a8383c; --brand-hover:#bd4448; --link:#ee9a9d; --gold:#e0b23a;
-    --photo:#2a2a2e; --note-bg:#3a3018; --note-ink:#f1d488}
+    --photo:#2a2a2e; --note-bg:#3a3018; --note-ink:#f1d488; --accent-ink:#e8858a}
   html[data-theme="dark"] img.logo-big,html[data-theme="dark"] .brand img{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
   html[data-theme="dark"] .mm-steps svg{background:#f6f3ec}
   .theme-btn{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;flex:none}
@@ -90,7 +90,7 @@
   .hero{text-align:center;padding:64px 0 0}
   .hero .logo-big{width:104px;height:104px;border-radius:24px;margin:0 auto 26px;box-shadow:0 18px 40px -18px rgba(138,43,46,.6)}
   .hero h1{font-size:clamp(34px,7.6vw,92px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
-  .hero h1 span{color:var(--brand)}
+  .hero h1 span{color:var(--accent-ink)}
   .hero .sub{font-size:clamp(20px,2.6vw,28px);font-weight:500;margin:14px auto 0;max-width:22em;line-height:1.4}
   .hero .cta{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:28px}
   .hero-media{margin:56px auto 0;max-width:1440px;padding:0 12px}
@@ -168,7 +168,7 @@
   /* เรื่องเล่า */
   .story{background:var(--bg);color:var(--ink);text-align:center}
   .story .quote{font-size:clamp(34px,6vw,72px);font-weight:700;line-height:1.2;letter-spacing:-.02em}
-  .story .quote span{color:var(--brand)}
+  .story .quote span{color:var(--accent-ink)}
   .story .lead{max-width:34em;margin:24px auto 0;color:var(--ink-2);font-size:clamp(17px,1.8vw,21px)}
   .story .photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:64px auto 0;max-width:980px}
   .story .photos figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--bg-2)}
@@ -182,14 +182,14 @@
   /* ขั้นตอนทำผ้า */
   .process{text-align:left;margin-top:120px}
   .who{display:grid;grid-template-columns:4fr 2fr;gap:24px;margin-bottom:26px;font-size:14px;font-weight:600}
-  .who span{padding-bottom:10px;border-bottom:2px solid var(--brand);color:var(--brand)}
+  .who span{padding-bottom:10px;border-bottom:2px solid var(--brand);color:var(--accent-ink)}
   .who .s{border-color:var(--gold);color:#8a6408}
   .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
   .flow li{position:relative;text-align:center}
   .flow li::before{content:"";position:absolute;top:38px;left:calc(50% + 46px);width:calc(100% - 92px + 24px);height:2px;background:color-mix(in srgb,var(--brand) 22%,transparent)}
   .flow li:last-child::before{display:none}
   .flow li.s::before{background:color-mix(in srgb,var(--gold) 45%,transparent)}
-  .flow .dot{width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 8%,#fff);color:var(--brand)}
+  .flow .dot{width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 8%,#fff);color:var(--accent-ink)}
   .flow .dot .ic{width:34px;height:34px}
   .flow li.s .dot{background:color-mix(in srgb,var(--gold) 16%,#fff);color:#8a6408}
   .flow .n{display:block;margin-top:16px;font-size:13px;color:var(--ink-2);font-weight:600}
@@ -214,7 +214,7 @@
   .hist .intro2 p + p{margin-top:14px}
   .hist .intro2 strong{color:var(--ink);font-weight:600}
   .big200{background:var(--card);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column;gap:6px}
-  .big200 .n{font-size:clamp(64px,9vw,104px);font-weight:700;line-height:1;color:var(--brand);letter-spacing:-.04em}
+  .big200 .n{font-size:clamp(64px,9vw,104px);font-weight:700;line-height:1;color:var(--accent-ink);letter-spacing:-.04em}
   .big200 .n small{font-size:.32em;font-weight:600;letter-spacing:0;margin-left:6px;color:var(--ink)}
   .big200 p{color:var(--ink-2);font-size:15px}
   .chain{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
@@ -224,7 +224,7 @@
   .tl{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
   .tl::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--brand),var(--gold))}
   .tl li{position:relative;padding-top:64px}
-  .tl .yr{position:absolute;top:0;left:0;height:56px;padding:0 18px;border-radius:999px;background:var(--card);color:var(--brand);font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px;box-shadow:0 0 0 2px var(--brand)}
+  .tl .yr{position:absolute;top:0;left:0;height:56px;padding:0 18px;border-radius:999px;background:var(--card);color:var(--accent-ink);font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px;box-shadow:0 0 0 2px var(--brand)}
   .tl .yr .ic{width:22px;height:22px}
   .tl h3{font-size:18px;margin-bottom:6px}
   .tl p{font-size:14.5px;color:var(--ink-2)}
@@ -234,7 +234,7 @@
     .tl li{padding:0 0 0 76px;min-height:56px}
     .tl .yr{width:56px;height:56px;padding:0;justify-content:center;font-size:0}
     .tl .yr .ic{width:24px;height:24px}
-    .tl h3::before{content:attr(data-y);display:block;font-size:14px;color:var(--brand);font-weight:700;margin-bottom:2px}
+    .tl h3::before{content:attr(data-y);display:block;font-size:14px;color:var(--accent-ink);font-weight:700;margin-bottom:2px}
   }
 
   .mm{margin-top:96px;background:var(--card);border-radius:calc(var(--r) + 6px);padding:44px 40px 40px}
@@ -255,7 +255,7 @@
   @media (max-width:860px){.gi{grid-template-columns:1fr}}
   .gi > div{background:var(--card);border-radius:var(--r);padding:30px 28px}
   .gi h3{font-size:22px;display:flex;align-items:center;gap:10px}
-  .gi h3 .ic{color:var(--brand)}
+  .gi h3 .ic{color:var(--accent-ink)}
   .gi > div > p{color:var(--ink-2);font-size:15px;margin-top:8px}
   .tambon{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
   .tambon span{font-size:13.5px;padding:5px 12px;border-radius:999px;background:var(--bg-2)}
@@ -278,10 +278,10 @@
   @media (max-width:900px){.howbuy{grid-template-columns:1fr}}
   .howbuy ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .howbuy li{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;background:var(--bg-2);border-radius:18px;padding:18px 20px}
-  .howbuy li .bi{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--card);color:var(--brand)}
+  .howbuy li .bi{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--card);color:var(--accent-ink)}
   .howbuy li.fb .bi{background:#0866ff;color:#fff}
   .howbuy li h3{font-size:18px;margin:2px 0 4px}
-  .howbuy li h3 small{font-size:13px;font-weight:600;color:var(--brand);margin-right:6px}
+  .howbuy li h3 small{font-size:13px;font-weight:600;color:var(--accent-ink);margin-right:6px}
   .howbuy li p{font-size:14.5px;color:var(--ink-2)}
   .phone{background:linear-gradient(160deg,#f0f4ff,#e6edff);border-radius:var(--r);padding:28px;display:grid;place-items:center}
   .phone .ph-in{width:min(100%,330px);background:#fff;border-radius:30px;box-shadow:0 0 0 8px #1d1d1f,0 30px 60px -30px rgba(8,102,255,.55);overflow:hidden}
