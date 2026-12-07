@@ -31,19 +31,85 @@
     'ห้วยแก': 'Huai Kae', 'ประจันตะเสน': 'Prachantasen', 'บ้านแท่น': 'Ban Thaen', 'ปอแดง': 'Po Daeng', 'วังแสง': 'Wang Saeng', 'หัวฝาย': 'Hua Fai',
   };
   const WK = Object.keys(W).sort((a, b) => b.length - a.length);
+  // ทับศัพท์ไทย->อังกฤษแบบกฎ (ใกล้ RTGS) ใช้เมื่อไม่มีในพจนานุกรม ผลแยกพยางค์ ขึ้นต้นตัวใหญ่
+  function roman(s) {
+    const INI = { 'ก':'k','ข':'kh','ฃ':'kh','ค':'kh','ฅ':'kh','ฆ':'kh','ง':'ng','จ':'ch','ฉ':'ch','ช':'ch','ซ':'s','ฌ':'ch','ญ':'y','ฎ':'d','ฏ':'t','ฐ':'th','ฑ':'th','ฒ':'th','ณ':'n','ด':'d','ต':'t','ถ':'th','ท':'th','ธ':'th','น':'n','บ':'b','ป':'p','ผ':'ph','ฝ':'f','พ':'ph','ฟ':'f','ภ':'ph','ม':'m','ย':'y','ร':'r','ล':'l','ว':'w','ศ':'s','ษ':'s','ส':'s','ห':'h','ฬ':'l','อ':'','ฮ':'h' };
+    const FIN = { 'ก':'k','ข':'k','ค':'k','ฆ':'k','ง':'ng','จ':'t','ช':'t','ซ':'t','ฌ':'t','ญ':'n','ฎ':'t','ฏ':'t','ฐ':'t','ฑ':'t','ฒ':'t','ณ':'n','ด':'t','ต':'t','ถ':'t','ท':'t','ธ':'t','น':'n','บ':'p','ป':'p','พ':'p','ฟ':'p','ภ':'p','ม':'m','ย':'i','ร':'n','ล':'n','ว':'o','ศ':'t','ษ':'t','ส':'t','ฬ':'n' };
+    const isC = c => c && INI[c] !== undefined;
+    const PRE = 'เแโใไ', DEP = 'ัิีึืุู็', TONE = '่้๊๋';
+    s = String(s || '').replace(/[่้๊๋]/g, '').replace(/[ก-ฮ]([ิุ])?์/g, '').replace(/ๆ/g, '');
+    const out = []; let i = 0; const n = s.length;
+    while (i < n) {
+      const ch = s[i];
+      if (!/[ก-๙]/.test(ch)) { if (/\S/.test(ch)) out.push(ch); i++; continue; }
+      let pre = ''; if (PRE.includes(ch)) { pre = ch; i++; }
+      if (!isC(s[i])) { i++; continue; }
+      // พยัญชนะต้น (+ ห นำ / อย / ควบกล้ำ)
+      let c1 = s[i], init = INI[c1]; i++;
+      const vow = x => !!x && (DEP.includes(x) || 'าำะอ'.includes(x));
+      if ((c1 === 'ห' && 'งญนมยรลว'.includes(s[i] || '') && (vow(s[i + 1]) || pre)) || (c1 === 'อ' && s[i] === 'ย')) { init = INI[s[i]]; i++; }
+      else if (s[i] === 'ร' && 'สศซจ'.includes(c1) && (vow(s[i + 1]) || pre)) { i++; }
+      else if ('รล'.includes(s[i] || '') && 'กขคปผพต'.includes(c1) && (vow(s[i + 1]) || (pre && s[i + 1]))) { init += INI[s[i]]; i++; }
+      else if (s[i] === 'ร' && c1 === 'ท' && (vow(s[i + 1]) || pre)) { init = 's'; i++; }
+      else if (s[i] === 'ว' && 'กขค'.includes(c1) && (s[i + 1] === 'า' || s[i + 1] === 'ั' || (pre && isC(s[i + 1])))) { init += 'w'; i++; }
+      let v = '', fin = '';
+      const take = x => { if (s[i] === x) { i++; return true; } return false; };
+      if (pre === 'เ') {
+        if (take('ี')) { take('ย'); v = 'ia'; }
+        else if (take('ิ')) v = 'oe';
+        else if (take('ื')) { take('อ'); v = 'uea'; }
+        else if (s[i] === 'า') { i++; v = 'ao'; }
+        else if (take('็')) v = 'e';
+        else if (s[i] === 'อ' && !DEP.includes(s[i+1]||'')) { i++; v = 'oe'; }
+        else if (take('ะ')) v = 'e';
+        else v = 'e';
+      } else if (pre === 'แ') { take('็'); v = 'ae'; take('ะ'); }
+      else if (pre === 'โ') { v = 'o'; take('ะ'); }
+      else if (pre) { v = 'ai'; }
+      else {
+        if (take('ั')) { if (s[i] === 'ว') { i++; v = 'ua'; } else v = 'a'; }
+        else if (take('ิ') || take('ี')) v = 'i';
+        else if (take('ึ')) v = 'ue';
+        else if (take('ื')) { take('อ'); v = 'ue'; }
+        else if (take('ุ') || take('ู')) v = 'u';
+        else if (take('า')) v = 'a';
+        else if (take('ำ')) v = 'am';
+        else if (take('ะ')) v = 'a';
+        else if (s[i] === 'ร' && s[i + 1] === 'ร') { i += 2; v = 'a'; if (!isC(s[i]) || DEP.includes(s[i+1]||'')) fin = 'n'; }
+        else if (s[i] === 'อ' && (!s[i + 1] || !DEP.includes(s[i + 1]) && !'าะ'.includes(s[i+1]))) { i++; v = 'o'; }
+        else if (s[i] === 'ว' && s[i + 1] === 'ร' && s[i + 2] === 'ร') { v = 'a'; }
+        else if (s[i] === 'ว' && isC(s[i + 1]) && !DEP.includes(s[i + 2] || '') && !'าะ'.includes(s[i+2]||'')) { i++; v = 'ua'; }
+      }
+      // ตัวสะกด: พยัญชนะถัดไปที่ไม่ได้มีสระตามหลัง
+      const nx = s[i], nn = s[i + 1] || '';
+      const followedByVowel = nn && (DEP.includes(nn) || 'าำะ'.includes(nn) || (nn === 'อ' && !DEP.includes(s[i + 2] || '') && !'าะ'.includes(s[i + 2] || '')));
+      if (!fin && isC(nx) && !followedByVowel && !(v && 'ao ai am'.includes(v) && v.length>1 && ['ao','ai','am'].includes(v))) {
+        if (!(nx === 'อ') && !(v === 'a' && s[i] === 'ว' && s[i+1] === 'ร')) { fin = FIN[nx] ?? ''; i++; if (s[i] === 'ร' && !(s[i + 1] && (DEP.includes(s[i + 1]) || 'าำะอ'.includes(s[i + 1])))) i++; }
+      }
+      if (!v) v = fin ? 'o' : 'a';
+      if (v === 'ae' || v === 'e' || v === 'o') {}
+      out.push(init + v + fin);
+    }
+    return out.filter(Boolean).map(x => x[0].toUpperCase() + x.slice(1)).join(' ');
+  }
+
+  // ตัดคำด้วยพจนานุกรมก่อน ส่วนที่ไม่รู้จักใช้กฎทับศัพท์ (roman)
   function translit(s) {
     s = String(s || '').replace(/^ลาย\s*/, '').trim(); if (!s) return '';
-    const out = []; let i = 0;
+    const M = window.__SILK_I18N || {}; if (M[s] || M['ลาย' + s]) return M[s] || M['ลาย' + s];
+    const out = []; let i = 0, buf = '';
+    const flush = () => { if (buf) { out.push(roman(buf)); buf = ''; } };
     while (i < s.length) {
-      if (/\s/.test(s[i])) { i++; continue; }
+      if (/\s/.test(s[i])) { flush(); i++; continue; }
       const k = WK.find(k => s.startsWith(k, i));
-      if (!k) return null;
-      out.push(W[k]); i += k.length;
+      if (k) { flush(); out.push(W[k]); i += k.length; } else { buf += s[i]; i++; }
     }
-    return out.join(' ').replace(/\s*&\s*/g, ' & ');
+    flush();
+    return out.filter(Boolean).join(' ').replace(/\s*&\s*/g, ' & ').replace(/\s+/g, ' ').trim();
   }
   // ชื่อลาย: ทับศัพท์ได้ครบ -> "Chi Phet" ; ไม่ได้ -> คงภาษาไทยไว้ (ดีกว่าเดามั่ว)
   const pat = s => translit(s) || String(s || '').replace(/^ลาย/, '');
+  // ส่วนบรรยายไปไว้ท้ายชื่อ: Contemporary Nak -> Nak Contemporary
   window.__trPat = pat;
 
   const COLOR = {
@@ -54,8 +120,13 @@
     'ชมพูอ่อน': 'light pink', 'ชมพู': 'pink', 'บานเย็น': 'fuchsia', 'ส้ม': 'orange', 'เหลือง': 'yellow', 'ขาว': 'white', 'ครีม': 'cream',
     'น้ำตาลเข้ม': 'dark brown', 'น้ำตาล': 'brown', 'เงิน': 'silver', 'ทองเหลือง': 'brass', 'โอรส': 'salmon pink', 'มะปราง': 'peach', 'เหลืองทอง': 'golden yellow',
   };
-  const color = c => { c = String(c || '').replace(/^สี/, '').trim(); if (!c) return ''; if (COLOR[c]) return COLOR[c];
-    const k = Object.keys(COLOR).sort((a, b) => b.length - a.length).find(k => c.startsWith(k)); return k ? COLOR[k] + (c.slice(k.length) === 'เข้ม' ? ' (dark)' : c.slice(k.length) === 'อ่อน' ? ' (light)' : '') : c; };
+  const CMOD = { 'เข้ม': 'dark', 'อ่อน': 'light', 'สด': 'bright', 'ตุ่น': 'muted', 'หม่น': 'muted', 'อม': '', 'ผสม': '', 'ปน': '', 'กับ': '' };
+  const CK = Object.keys(COLOR).concat(Object.keys(CMOD)).sort((a, b) => b.length - a.length);
+  const color = c => { c = String(c || '').replace(/^สี/, '').replace(/\s+/g, '').trim(); if (!c) return ''; const M = window.__SILK_I18N || {}; if (M[c]) return M[c]; if (COLOR[c]) return COLOR[c];
+    const cols = [], mods = []; let i = 0, buf = '';
+    const flush = () => { if (buf) { cols.push(roman(buf).toLowerCase()); buf = ''; } };
+    while (i < c.length) { const k = CK.find(k => c.startsWith(k, i)); if (k) { flush(); if (k in CMOD) { if (CMOD[k]) mods.push(CMOD[k]); } else cols.push(COLOR[k]); i += k.length; } else buf += c[i++]; }
+    flush(); return (mods.length ? mods.join(' ') + ' ' : '') + cols.join('-'); };
   const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
   // คำในรายละเอียดสินค้า
   const TERMS = [
@@ -72,6 +143,11 @@
   const baht = n => '฿' + Number(n || 0).toLocaleString('en-US');
 
   // ข้อมูลสินค้าจากคลัง -> ภาษาอังกฤษ
+  let asked = false;
+  window.__i18nAsk = function (items) { if (asked) return; const M = window.__SILK_I18N || {};
+    const miss = (items || []).some(i => (i.pattern && !M[String(i.pattern).trim()]) || (i.color_main && !M[String(i.color_main).trim()]));
+    if (!miss) return; asked = true;
+    try { fetch('https://hokoxlnjplkaxufsutsl.supabase.co/functions/v1/silk-i18n', { method: 'POST', headers: { 'content-type': 'application/json', apikey: 'sb_publishable_QpJ4XNEF2CZii9cbcTShdg_ZQiMosLl' }, body: '{}', keepalive: true }).catch(() => {}); } catch (_) {} };
   window.__i18nP = function (p, i) {
     i = i || {};
     const q = Number(p.qty) || 1, cat = p.category || 'ผ้าไหม', fab = cat === 'ผ้าไหม', mud = /มัดหมี่/.test(i.tech || p.material || p.name || '');

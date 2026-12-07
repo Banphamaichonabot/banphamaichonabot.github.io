@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script src="i18n.js?v=2"></script>
+<script src="i18n.js?v=3"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
@@ -1585,7 +1585,7 @@
     try {
       const r = await fetch(STOCK_API, {method:'POST', headers:{'content-type':'application/json', apikey: STOCK_KEY}, body: JSON.stringify({action:'shop'})});
       if (!r.ok) return;
-      const j = await r.json(), live = (j.items || []).map(i => { const p = fromStock(i); return window.__i18nP ? __i18nP(p, i) : p; }), ids = new Set(live.map(p => p.id));
+      const j = await r.json(); window.__SILK_I18N = j.i18n || {}; if (window.__i18nAsk) __i18nAsk(j.items); const live = (j.items || []).map(i => { const p = fromStock(i); return window.__i18nP ? __i18nP(p, i) : p; }), ids = new Set(live.map(p => p.id));
       ALL = [...live, ...STATIC.filter(p => !ids.has(p.id))]; window.__SILK_ALL = ALL; window.__SILK_CO = j.checkout || null; if (window.__coReady) window.__coReady();
       buildTiles(); buildFilters(); render(); observe(); route(); if (window.__fdStats) window.__fdStats(); if (window.__cartReady) window.__cartReady();
     } catch (e) { /* ใช้สินค้าจาก products.js ต่อไป */ }
