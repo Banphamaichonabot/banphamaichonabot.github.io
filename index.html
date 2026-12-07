@@ -197,8 +197,8 @@
   .cats button.zero{opacity:.45}
   .item .img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-2)}
   .item .img > img,.item .img > .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-repeat:repeat;transition:transform 1s var(--ease),opacity .5s}
-  /* รูปจากคลัง: เห็นผ้าเต็มผืน (ตัดป้ายและพื้นออกแล้ว) ไม่ครอปซ้ำ */
-  .item .img.full{aspect-ratio:1/1;background:var(--card)}
+  /* รูปจากคลัง: แสดงรูปเต็มทั้งรูป ไม่ตัดส่วนใด */
+  .item .img.full{aspect-ratio:3/4;background:var(--card)}
   .item .img.full > img:not(.alt){object-fit:contain}
   .item:hover .img.full > img:not(.alt){transform:scale(1.02)}
   .item .img .alt{opacity:0}
@@ -1021,7 +1021,7 @@
         </div>
       </a>`;
     }).join('');
-    l.forEach((p, i) => { const im = grid.children[i] && grid.children[i].querySelector('.img > img:not(.alt)'); if (im && p._stock) { im.dataset.stock = '1'; im.parentNode.classList.add('full'); fabricOnly(im, (p.images || [])[0]); } });
+    l.forEach((p, i) => { const im = grid.children[i] && grid.children[i].querySelector('.img > img:not(.alt)'); if (im && p._stock) im.parentNode.classList.add('full'); });
     observe();
   }
 
