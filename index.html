@@ -389,8 +389,9 @@
   .fd{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;align-items:start}
   @media (max-width:860px){.fd{grid-template-columns:1fr}}
   .fd-drop{background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
-  .fd-drop .ph{aspect-ratio:1;border-radius:14px;border:2px dashed var(--rule);display:grid;place-items:center;text-align:center;color:var(--ink-2);font-size:15px;overflow:hidden;background:var(--bg-2);cursor:pointer}
-  .fd-drop .ph img{width:100%;height:100%;object-fit:cover}
+  .fd-drop .ph{aspect-ratio:4/3;border-radius:14px;border:2px dashed var(--rule);display:grid;place-items:center;text-align:center;color:var(--ink-2);font-size:15px;overflow:hidden;background:var(--bg-2);cursor:pointer}
+  .fd-drop .ph img{width:100%;height:100%;object-fit:contain;display:block}
+  .fd-drop .ph.has{border:0;background:#efece7;transition:aspect-ratio .25s}
   .fd-drop .btns{display:flex;gap:10px;flex-wrap:wrap}
   .fd-drop .btns label{flex:1 1 140px;text-align:center;cursor:pointer}
   .fd-note{font-size:13px;color:var(--ink-2)}
@@ -1035,7 +1036,7 @@
   async function itemVec(p){const url=(p.images||[])[0];if(!url)return null;const c=getCache(p.id,url);if(c)return{emb:SP.b64ToEmb(c.e),lab:c.l};
     try{const img=await SP.toImage(url);const a=await SP.analyse(img);const l=lab(img);setCache(p.id,url,SP.embToB64(a.emb),l);return{emb:a.emb,lab:l}}catch(_){return null}}
   async function run(file){
-    const res=$('#fdRes'),ph=$('#fdPh'),url=URL.createObjectURL(file);ph.innerHTML=`<img src="${url}" alt="รูปผ้าที่เลือก">`;
+    const res=$('#fdRes'),ph=$('#fdPh'),url=URL.createObjectURL(file);ph.innerHTML=`<img src="${url}" alt="ภาพผ้าที่เลือก">`;ph.classList.add('has');ph.querySelector('img').onload=e=>{const r=e.target.naturalWidth/e.target.naturalHeight;ph.style.aspectRatio=String(Math.min(4/3,Math.max(3/4,r)))};
     res.innerHTML='<div class="fd-empty">กำลังวิเคราะห์ภาพ… การใช้งานครั้งแรกต้องโหลดระบบประมาณ 5 MB</div>';
     try{
       const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img);
