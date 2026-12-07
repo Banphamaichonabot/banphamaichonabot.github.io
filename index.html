@@ -507,6 +507,34 @@
     .hero-media .frame{will-change:auto}
     .tiles .tile,.item{transition:none}
   }
+
+  /* ตะกร้า */
+  .cart-btn{position:relative}.cart-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+  .cart-btn b{position:absolute;top:-2px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;line-height:17px;font-weight:600;text-align:center}
+  .sheet .buy .addcart{width:100%;justify-content:center;gap:8px;margin-top:10px}
+  .sheet .buy .addcart.in{color:var(--accent-ink);border-color:currentColor}
+  .item .qadd{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1d1d1f;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;z-index:2}
+  .item .qadd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.item .qadd.in{background:var(--accent);color:#fff}
+  .cart{position:fixed;inset:0;z-index:90;visibility:hidden}.cart.open{visibility:visible}
+  .cart .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .25s}.cart.open .scrim{opacity:1}
+  .cpanel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(0,0,.5,1);box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+  .cart.open .cpanel{transform:none}
+  @media (prefers-reduced-motion:reduce){.cpanel,.cart .scrim{transition:none}}
+  .chead{display:flex;justify-content:space-between;align-items:center;padding:max(16px,env(safe-area-inset-top)) 20px 12px;border-bottom:1px solid var(--line)}
+  .chead h2{margin:0;font-size:22px}
+  .clist{flex:1;overflow:auto;padding:8px 20px}
+  .ci{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .ci img{width:72px;height:90px;object-fit:cover;border-radius:10px;background:var(--bg-2)}
+  .ci h3{font-size:15px;margin:0 0 2px;line-height:1.35}.ci .cc{font-size:13px;color:var(--ink-2)}.ci .pr{font-weight:600;margin-top:4px}
+  .ci .qty{display:flex;align-items:center;gap:6px;margin-top:6px}.ci .qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .ci .rm{border:0;background:none;color:var(--ink-2);font-size:13px;cursor:pointer;align-self:start;padding:4px}
+  .ci.gone{opacity:.5}.ci.gone .pr{color:var(--accent-ink)}
+  .cempty{text-align:center;color:var(--ink-2);padding:60px 10px}
+  .cfoot{padding:16px 20px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:8px}
+  .csum{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.csum b{font-size:22px}
+  .cnote{margin:0;font-size:13px;color:var(--ink-2)}
+  #cartSend{justify-content:center;gap:8px;min-height:50px}
+  .cfoot .clear{border:0;background:none;color:var(--ink-2);font-size:14px;cursor:pointer;padding:6px}
 </style>
 </head>
 <body>
@@ -524,6 +552,7 @@
       <a href="#faq">คำถาม</a>
     </nav>
     <button type="button" class="theme-btn srch-btn" id="searchBtn" aria-label="ค้นหาสินค้า" title="ค้นหาสินค้า"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+    <button type="button" class="theme-btn cart-btn" id="cartBtn" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="cartN" hidden>0</b></button>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="สีหน้าเว็บ: ตามเครื่อง" title="สีหน้าเว็บ: ตามเครื่อง"></button>
     <a class="pill js-chat" href="#" target="_blank" rel="noopener">ติดต่อร้าน</a>
   </div>
@@ -680,27 +709,27 @@
       <div class="head"><h2>วิธีสั่งซื้อ <span>สั่งซื้อผ่าน Facebook Messenger</span></h2></div>
       <div class="no-need">
         <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" class="ic x"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/><path d="M3.5 3.5l17 17"/></svg>ไม่ต้องสมัครสมาชิก</span>
-        <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" class="ic x"><path d="M3 4h2.4l2.2 10.5h10.2L20 7.5H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M3.5 3.5l17 17"/></svg>ไม่ต้องใส่ตะกร้า</span>
+        <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" class="ic x"><path d="M3 4h2.4l2.2 10.5h10.2L20 7.5H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg>เลือกหลายชิ้นในตะกร้าเดียว</span>
         <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" class="ic ok"><path d="M12 3C6.8 3 3 6.7 3 11.4c0 2.5 1.1 4.7 3 6.2V21l3.1-1.7c.9.2 1.9.4 2.9.4 5.2 0 9-3.7 9-8.4S17.2 3 12 3z"/><path d="M7.5 13.5l3-3.2 2.2 2 3.8-2.6-3 3.3-2.2-2z" fill="currentColor"/></svg>ใช้ Messenger ที่มีอยู่แล้ว</span>
       </div>
       <div class="howbuy">
         <ol>
-          <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.8 1.8 0 0 1 3.6 0V11"/><path d="M12.6 10V8.8a1.8 1.8 0 0 1 3.6 0V11"/><path d="M16.2 10.4a1.8 1.8 0 0 1 3.3 1V15a6.5 6.5 0 0 1-6.5 6.5h-.6a6 6 0 0 1-4.8-2.4L4.4 15a1.8 1.8 0 0 1 2.7-2.4L9 14.3"/></svg></div><div><h3><small>1</small>เลือกสินค้า</h3><p>ดูรูปภาพ สี ลาย และราคาบนเว็บไซต์ สินค้าที่มีมากกว่า 1 ผืน เลือกซื้อแยกผืนหรือทั้งชุดได้</p></div></li>
-          <li class="fb" data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.8 3 3 6.7 3 11.4c0 2.5 1.1 4.7 3 6.2V21l3.1-1.7c.9.2 1.9.4 2.9.4 5.2 0 9-3.7 9-8.4S17.2 3 12 3z"/><path d="M7.5 13.5l3-3.2 2.2 2 3.8-2.6-3 3.3-2.2-2z" fill="currentColor"/></svg></div><div><h3><small>2</small>กดปุ่ม “สอบถามผืนนี้”</h3><p>ระบบจะเปิด Messenger พร้อมรหัสและรูปสินค้า กดส่งข้อความถึงร้าน</p></div></li>
-          <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M4.5 9.5h15M5.5 10v7.5M9.8 10v7.5M14.2 10v7.5M18.5 10v7.5M3.5 20h17"/></svg></div><div><h3><small>3</small>ร้านยืนยันสินค้าและยอดชำระ</h3><p>ทางร้านตรวจสอบสินค้า แจ้งยอดชำระพร้อมค่าจัดส่ง และเลขบัญชีผ่านแชทของเพจ</p></div></li>
+          <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.8 1.8 0 0 1 3.6 0V11"/><path d="M12.6 10V8.8a1.8 1.8 0 0 1 3.6 0V11"/><path d="M16.2 10.4a1.8 1.8 0 0 1 3.3 1V15a6.5 6.5 0 0 1-6.5 6.5h-.6a6 6 0 0 1-4.8-2.4L4.4 15a1.8 1.8 0 0 1 2.7-2.4L9 14.3"/></svg></div><div><h3><small>1</small>เลือกสินค้าใส่ตะกร้า</h3><p>ดูรูป สี ลาย และราคา กดปุ่มรูปถุงเพื่อเลือกได้หลายชิ้น สินค้าที่มีหลายผืนเลือกจำนวนได้ในตะกร้า</p></div></li>
+          <li class="fb" data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.8 3 3 6.7 3 11.4c0 2.5 1.1 4.7 3 6.2V21l3.1-1.7c.9.2 1.9.4 2.9.4 5.2 0 9-3.7 9-8.4S17.2 3 12 3z"/><path d="M7.5 13.5l3-3.2 2.2 2 3.8-2.6-3 3.3-2.2-2z" fill="currentColor"/></svg></div><div><h3><small>2</small>ส่งรายการทาง Messenger</h3><p>เปิดตะกร้าแล้วกด “ส่งรายการให้ร้าน” ระบบเตรียมรหัส จำนวน และยอดรวมไว้ให้ เพียงกดส่ง ซื้อชิ้นเดียวกดสั่งซื้อจากหน้าสินค้าได้ทันที</p></div></li>
+          <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M4.5 9.5h15M5.5 10v7.5M9.8 10v7.5M14.2 10v7.5M18.5 10v7.5M3.5 20h17"/></svg></div><div><h3><small>3</small>ร้านยืนยันสินค้าและยอดชำระ</h3><p>ทางร้านตรวจสอบสินค้าจริงทุกชิ้น แจ้งยอดรวมพร้อมค่าจัดส่ง และเลขบัญชีผ่านแชทของเพจ</p></div></li>
           <li data-reveal><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></div><div><h3><small>4</small>ชำระเงินและรับสินค้า</h3><p>ชำระเงินและส่งหลักฐานการโอน ทางร้านจัดส่งทั่วประเทศพร้อมแจ้งเลขพัสดุ</p></div></li>
         </ol>
         <div class="phone" data-reveal>
           <div class="ph-in" aria-hidden="true">
             <div class="bar1"><img src="assets/logo.jpg" alt=""><div><b>บ้านผ้าไหมชนบท</b><small>Messenger</small></div></div>
             <div class="msgs">
-              <div class="card1"><div class="sw"></div><div>A-006 ผ้าไหมมัดหมี่ ฿3,490 / ผืน<small>banphamaichonabot.github.io</small></div></div>
-              <div class="bub">สวัสดีค่ะ สนใจผืนนี้ ยังมีของไหมคะ<br>รหัส A-006 รับ 1 ผืน</div>
-              <div class="reply">ยังอยู่ค่ะ ยอดรวมค่าส่ง...</div>
+              <div class="card1"><div class="sw"></div><div>รายการสั่งซื้อ 2 รายการ<small>banphamaichonabot.github.io</small></div></div>
+              <div class="bub">สวัสดีค่ะ สนใจสั่งซื้อ 2 รายการ<br>1) A-006 ผ้าไหมมัดหมี่ × 1 ฿3,490<br>2) A-012 เสื้อผ้าไหม × 1 ฿1,290<br>รวม ฿4,780 (ยังไม่รวมค่าส่ง)</div>
+              <div class="reply">มีครบทั้ง 2 รายการค่ะ ยอดรวมค่าส่ง...</div>
             </div>
             <div class="send"><span>Aa</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></i></div>
           </div>
-          <p class="cap">ระบบเตรียมข้อความและรูปสินค้าไว้ให้ เพียงกดส่ง</p>
+          <p class="cap">ระบบเตรียมรายการและยอดรวมไว้ให้ เพียงกดส่ง</p>
         </div>
       </div>
     </div>
@@ -786,9 +815,10 @@
         <div class="pick" id="dPick" role="group" aria-label="จำนวนที่ต้องการ" hidden></div>
         <a class="pill" id="dBuy" href="#" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg>
-          <span id="dBuyText">สอบถามผืนนี้ทาง Messenger</span>
+          <span id="dBuyText">สั่งซื้อชิ้นนี้ทาง Messenger</span>
         </a>
-        <p class="hint">ระบบจะเปิด Messenger พร้อมข้อความและรูปสินค้า เพียงกดส่ง</p>
+        <button class="pill ghost addcart" id="dCart" type="button"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span id="dCartText">ใส่ตะกร้า</span></button>
+        <p class="hint">สั่งชิ้นเดียว กดปุ่มด้านบน ระบบจะเปิด Messenger พร้อมข้อความและรูปสินค้า ต้องการหลายชิ้น ใส่ตะกร้าแล้วส่งรายการทีเดียว</p>
         <div class="row">
           <a class="pill ghost" id="dClip" href="#" target="_blank" rel="noopener">ดูคลิปผ้าผืนนี้</a>
           <button class="pill ghost" id="dShare" type="button">คัดลอกลิงก์</button>
@@ -798,6 +828,19 @@
   </div>
 </div>
 
+<div class="cart" id="cart" aria-hidden="true">
+  <div class="scrim" data-cclose></div>
+  <aside class="cpanel" role="dialog" aria-modal="true" aria-labelledby="cartH">
+    <div class="chead"><h2 id="cartH">ตะกร้าสินค้า</h2><button class="round" type="button" data-cclose aria-label="ปิดตะกร้า">✕</button></div>
+    <div class="clist" id="cartList"></div>
+    <div class="cfoot" id="cartFoot">
+      <div class="csum"><span id="cartCount"></span><b class="num" id="cartTotal"></b></div>
+      <p class="cnote">ยังไม่รวมค่าจัดส่ง ร้านจะตรวจสินค้าและแจ้งยอดรวมในแชท</p>
+      <a class="pill" id="cartSend" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg>ส่งรายการให้ร้านทาง Messenger</a>
+      <button class="clear" type="button" id="cartClear">ล้างตะกร้า</button>
+    </div>
+  </aside>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data/products.js?v=20261206b"></script>
@@ -1025,7 +1068,7 @@
       const st = S.STATUS[p.status] || S.STATUS.available;
       const hasAlt = (p.images||[]).length > 1 || !(p.images||[]).length;
       return `<a class="item ${p.status==='sold'?'is-sold':''}" href="#p/${encodeURIComponent(p.id)}" data-reveal>
-        <div class="img">${media(p,0)}${hasAlt ? media(p,1,'alt') : ''}</div>
+        <div class="img">${media(p,0)}${hasAlt ? media(p,1,'alt') : ''}${p.status!=='sold'?`<button type="button" class="qadd" data-add="${esc(p.id)}" aria-label="ใส่ตะกร้า ${esc(p.id)}" title="ใส่ตะกร้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>`:''}</div>
         <div class="body">
           <span class="st ${st.cls}">${st.label} · ${esc(p.id)}</span>
           <h3>${esc(p.name)}</h3>
@@ -1035,7 +1078,7 @@
       </a>`;
     }).join('');
     l.forEach((p, i) => { const im = grid.children[i] && grid.children[i].querySelector('.img > img:not(.alt)'); if (im && p._stock) im.parentNode.classList.add('full'); });
-    observe();
+    observe(); if (window.__cartBadge) window.__cartBadge();
   }
 
   // หน้ารายละเอียด
@@ -1057,7 +1100,7 @@
     pick.hidden = q < 2 || p.status === 'sold';
     pick.innerHTML = q < 2 ? '' : [1, q].map(n => `<button type="button" data-n="${n}" aria-pressed="${n===1}"><b>${n===1?'1 '+(p.unit||'ผืน'):'ทั้งชุด '+n+' '+(p.unit||'ผืน')}</b>${S.price(p.price*n)}</button>`).join('');
     pick.onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; current_n = +b.dataset.n; pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#dBuy').href = buyUrl(p); };
-    $('#dShort').textContent = p.short || '';
+    $('#dShort').textContent = p.short || ''; $('#dCart').hidden = p.status === 'sold'; if (window.__cartBadge) window.__cartBadge();
     const specs = [['หมวด',p.category],['ชนิด',p.subtype],['รายละเอียด',p.detail],['วัสดุ',p.material],['ขนาด',p.size],['สี',p.color],['ช่างทอ',p.weaver]].filter(r => r[1]);
     $('#dSpecs').innerHTML = specs.map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
     $('#dSpecs').style.display = specs.length ? '' : 'none';
@@ -1163,6 +1206,65 @@
   });
   $('#dShare').onclick = () => current && copy(pageUrl(current)).then(ok => toast(ok ? 'คัดลอกลิงก์สินค้าแล้ว' : 'คัดลอกไม่สำเร็จ'));
 
+  /* ตะกร้า: เลือกหลายชิ้น แล้วส่งรายการทั้งหมดให้ร้านทาง Messenger ทีเดียว (เก็บในเครื่องลูกค้า) */
+  let cart = []; try { cart = JSON.parse(localStorage.getItem('silkCart') || '[]').filter(x => x && x.id); } catch { cart = []; }
+  const cartSave = () => { try { localStorage.setItem('silkCart', JSON.stringify(cart)); } catch {} cartBadge(); };
+  const findP = id => ALL.find(p => p.id === id);
+  const live = x => { const p = findP(x.id); return p && p.status !== 'sold' ? p : null; };
+  function cartBadge(){ const n = cart.filter(live).reduce((a, x) => a + x.n, 0), b = $('#cartN'); b.hidden = !n; b.textContent = n;
+    document.querySelectorAll('.qadd').forEach(q => q.classList.toggle('in', cart.some(x => x.id === q.dataset.add)));
+    if (current) { const inC = cart.some(x => x.id === current.id); $('#dCart').classList.toggle('in', inC); $('#dCartText').textContent = inC ? 'อยู่ในตะกร้าแล้ว ดูตะกร้า' : 'ใส่ตะกร้า'; } }
+  function cartAdd(p, n){ if (!p || p.status === 'sold') return; const max = Math.max(1, p.qty || 1), x = cart.find(c => c.id === p.id);
+    if (x) x.n = Math.min(max, n || x.n); else cart.push({ id: p.id, n: Math.min(max, n || 1) });
+    cartSave(); const c = cart.filter(live).length; toast(`ใส่ตะกร้าแล้ว ตอนนี้มี ${c} รายการ`); }
+  function cartMsg(){ const rows = cart.map(x => [x, live(x)]).filter(r => r[1]); let tot = 0;
+    const lines = rows.map(([x, p], i) => { tot += p.price * x.n; return `${i + 1}) ${p.id} ${p.name} × ${x.n} ${p.unit || 'ผืน'} = ${S.price(p.price * x.n)}`; });
+    const link = location.origin + location.pathname + '#cart=' + rows.map(([x]) => encodeURIComponent(x.id) + (x.n > 1 ? '.' + x.n : '')).join(',');
+    return { text: `สวัสดีค่ะ สนใจสั่งซื้อ ${rows.length} รายการ\n${lines.join('\n')}\nรวม ${S.price(tot)} (ยังไม่รวมค่าส่ง)\nดูรายการ: ${link}`, tot, n: rows.reduce((a, [x]) => a + x.n, 0), rows: rows.length }; }
+  function cartUrl(text){ if (!isPhone() && SHOP.pageId) return `https://www.facebook.com/messages/t/${SHOP.pageId}/?text=${encodeURIComponent(text)}`;
+    const m = String(SHOP.messengerUrl || '').match(/m\.me\/([^/?#]+)/) || String(SHOP.facebookUrl || '').match(/facebook\.com\/([^/?#]+)/);
+    return m ? `https://m.me/${m[1]}?ref=web_cart&text=${encodeURIComponent(text)}` : chat; }
+  let shared = null;   // รายการจากลิงก์ #cart= ที่ลูกค้าส่งมา (ดูอย่างเดียว ไม่ทับตะกร้าในเครื่อง)
+  function cartRender(){ const src = shared || cart, list = $('#cartList');
+    $('#cartH').textContent = shared ? 'รายการที่ลูกค้าเลือก' : 'ตะกร้าสินค้า';
+    if (!src.length){ list.innerHTML = `<div class="cempty">ยังไม่มีสินค้าในตะกร้า<br>กดปุ่มรูปถุงที่สินค้าเพื่อเลือกหลายชิ้น</div>`; $('#cartFoot').hidden = true; return; }
+    $('#cartFoot').hidden = false; let tot = 0, n = 0;
+    list.innerHTML = src.map(x => { const p = findP(x.id), ok = p && p.status !== 'sold';
+      if (ok){ tot += p.price * x.n; n += x.n; }
+      const img = p && p.images && p.images[0];
+      return `<div class="ci ${ok ? '' : 'gone'}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<img alt="">'}
+        <div><h3>${esc(p ? p.name : x.id)}</h3><div class="cc">รหัส ${esc(x.id)}</div>
+        <div class="pr num">${ok ? S.price(p.price * x.n) : 'สินค้านี้ขายแล้ว'}</div>
+        ${ok && !shared && (p.qty || 1) > 1 ? `<div class="qty" role="group" aria-label="จำนวน"><button type="button" data-q="-1" data-id="${esc(x.id)}" aria-label="ลดจำนวน">−</button><span>${x.n} / ${p.qty} ${p.unit || 'ผืน'}</span><button type="button" data-q="1" data-id="${esc(x.id)}" aria-label="เพิ่มจำนวน">+</button></div>` : (ok && x.n > 1 ? `<div class="cc">${x.n} ${p.unit || 'ผืน'}</div>` : '')}</div>
+        ${shared ? '' : `<button class="rm" type="button" data-rm="${esc(x.id)}">ลบ</button>`}</div>`; }).join('');
+    $('#cartCount').textContent = `${n} ชิ้น`; $('#cartTotal').textContent = S.price(tot);
+    $('#cartSend').hidden = !!shared || !n; $('#cartClear').textContent = shared ? 'ใส่รายการนี้ลงตะกร้าของฉัน' : 'ล้างตะกร้า'; }
+  function cartOpen(){ cartRender(); const c = $('#cart'); c.classList.add('open'); c.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; setTimeout(() => c.querySelector('.chead .round').focus(), 50); }
+  function cartClose(){ const c = $('#cart'); c.classList.remove('open'); c.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (location.hash.startsWith('#cart')) history.replaceState('', document.title, location.pathname); shared = null; }
+  $('#cartBtn').onclick = cartOpen;
+  $('#cart').addEventListener('click', e => {
+    if (e.target.closest('[data-cclose]')) return cartClose();
+    const q = e.target.closest('[data-q]'), rm = e.target.closest('[data-rm]');
+    if (q){ const x = cart.find(c => c.id === q.dataset.id), p = findP(q.dataset.id); if (x && p){ x.n = Math.max(1, Math.min(p.qty || 1, x.n + +q.dataset.q)); cartSave(); cartRender(); } }
+    if (rm){ cart = cart.filter(c => c.id !== rm.dataset.rm); cartSave(); cartRender(); }
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $('#cart').classList.contains('open')) cartClose(); });
+  $('#cartClear').onclick = () => { if (shared){ for (const x of shared) if (live(x)) { const c = cart.find(y => y.id === x.id); if (c) c.n = x.n; else cart.push({ ...x }); } shared = null; cartSave(); cartRender(); toast('ใส่รายการลงตะกร้าแล้ว'); return; }
+    cart = []; cartSave(); cartRender(); };
+  $('#cartSend').addEventListener('click', e => { const m = cartMsg(); if (!m.rows) { e.preventDefault(); return; }
+    copy(m.text); const u = cartUrl(m.text); $('#cartSend').href = u; if (isPhone()){ e.preventDefault(); location.href = u; }
+    toast('เตรียมรายการไว้ในแชทแล้ว กรุณากดส่ง'); });
+  $('#cartSend').addEventListener('pointerdown', () => { const m = cartMsg(); if (m.rows) $('#cartSend').href = cartUrl(m.text); });
+  $('#dCart').onclick = () => { if (!current) return; if (cart.some(x => x.id === current.id)) { closeProduct(); setTimeout(cartOpen, 50); return; } cartAdd(current, current.qty > 1 ? current_n : 1); };
+  document.addEventListener('click', e => { const b = e.target.closest('.qadd'); if (!b) return; e.preventDefault(); e.stopPropagation(); const p = findP(b.dataset.add);
+    if (cart.some(x => x.id === b.dataset.add)) { cartOpen(); return; } cartAdd(p, 1); }, true);
+  function cartRoute(){ const m = location.hash.match(/^#cart=(.+)$/); if (!m) return;
+    shared = m[1].split(',').map(t => { const [id, n] = decodeURIComponent(t).split('.'); return { id, n: Math.max(1, +n || 1) }; }).filter(x => x.id);
+    cartOpen(); }
+  addEventListener('hashchange', cartRoute);
+  window.__cartBadge = cartBadge; window.__cartReady = () => { cartBadge(); cartRoute(); };
+  cartBadge(); cartRoute();
+
   // แสดงเมื่อเลื่อนมาถึง
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;
   function observe(){ document.querySelectorAll('[data-reveal]:not(.in)').forEach((el,i) => { if (io){ el.style.transitionDelay = (el.closest('.grid,.rail,.how-grid') ? (i%3)*80 : 0) + 'ms'; io.observe(el);} else el.classList.add('in'); }); }
@@ -1202,7 +1304,7 @@
       if (!r.ok) return;
       const j = await r.json(), live = (j.items || []).map(fromStock), ids = new Set(live.map(p => p.id));
       ALL = [...live, ...STATIC.filter(p => !ids.has(p.id))]; window.__SILK_ALL = ALL;
-      buildTiles(); buildFilters(); render(); observe(); route(); if (window.__fdStats) window.__fdStats();
+      buildTiles(); buildFilters(); render(); observe(); route(); if (window.__fdStats) window.__fdStats(); if (window.__cartReady) window.__cartReady();
     } catch (e) { /* ใช้สินค้าจาก products.js ต่อไป */ }
   }
   loadStock();
