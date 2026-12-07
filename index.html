@@ -585,7 +585,7 @@
             <div class="bar1"><img src="assets/logo.jpg" alt=""><div><b>บ้านผ้าไหมชนบท</b><small>Messenger</small></div></div>
             <div class="msgs">
               <div class="card1"><div class="sw"></div><div>A-006 ผ้าไหมมัดหมี่ ฿3,490 / ผืน<small>banphamaichonabot.github.io</small></div></div>
-              <div class="bub">สวัสดีค่ะ สนใจผืนนี้ ยังมีของไหมคะ<br>รหัส A-006 ขอ 1 ผืน</div>
+              <div class="bub">สวัสดีค่ะ สนใจผืนนี้ ยังมีของไหมคะ<br>รหัส A-006 รับ 1 ผืน</div>
               <div class="reply">ยังอยู่ค่ะ ยอดรวมค่าส่ง...</div>
             </div>
             <div class="send"><span>Aa</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></i></div>
@@ -932,7 +932,7 @@
   }
   // ลิงก์รายผืน /p/รหัส/ มีรูปผ้าผืนนั้นฝังไว้ ส่งในแชทแล้ว Messenger จะโชว์รูปผ้าให้ร้านเห็นทันที
   const pageUrl = p => location.origin + location.pathname.replace(/[^/]*$/, '') + (p._stock ? 'p/' + encodeURIComponent(p.id) + '/' : '#p/' + encodeURIComponent(p.id));
-  const buyMsg = p => { const n = p.qty > 1 ? current_n : 1; const want = p.qty > 1 ? (n > 1 ? `ขอทั้งชุด ${n} ผืน รวม ${S.price(p.price*n)}` : `ขอ 1 ผืน ราคา ${S.price(p.price)}`) : `ราคา ${S.price(p.price)}`; return `สวัสดีค่ะ สนใจผืนนี้ ยังมีของไหมคะ\nรหัส ${p.id} ${p.name}\n${want}\n${pageUrl(p)}`; };
+  const buyMsg = p => { const n = p.qty > 1 ? current_n : 1; const want = p.qty > 1 ? (n > 1 ? `รับทั้งชุด ${n} ผืน รวม ${S.price(p.price*n)}` : `รับ 1 ผืน ราคา ${S.price(p.price)}`) : `ราคา ${S.price(p.price)}`; return `สวัสดีค่ะ สนใจผืนนี้ ยังมีของไหมคะ\nรหัส ${p.id} ${p.name}\n${want}\n${pageUrl(p)}`; };
   // มือถือ: m.me เด้งเข้าแอป Messenger พร้อมข้อความ
   // คอม: เปิดแชทใน facebook.com พร้อมข้อความ (ใช้บัญชี Facebook ที่ล็อกอินใน Chrome อยู่แล้ว ไม่ผ่าน messenger.com ที่ต้องล็อกอินซ้ำ)
   const isPhone = () => matchMedia('(pointer:coarse)').matches;
