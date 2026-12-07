@@ -171,7 +171,7 @@
     'บ้านผ้าไหมชนบท': 'Baan Pha Mai Chonnabot', 'สินค้าทั้งหมด': 'Shop all', 'เรื่องของเรา': 'Our story', 'ประวัติผ้าไหม': 'History', 'ประวัติผ้าไหมชนบท': 'History', 'วิธีซื้อ': 'How to buy',
     'ที่ตั้งร้าน': 'Visit', 'ค้นหาลายผ้า': 'Pattern finder', 'ใหม่': 'New', 'คำถาม': 'FAQ', 'ติดต่อร้าน': 'Contact', 'บ้านผ้าไหม': 'Baan Pha Mai', 'ชนบท': 'Chonnabot',
     'ผ้าไหมแท้ทอมือ 100% สืบสานภูมิปัญญาท้องถิ่น': '100% genuine handwoven silk, carrying on a local craft', 'อำเภอชนบท จังหวัดขอนแก่น': 'Chonnabot District, Khon Kaen, Thailand',
-    'ชมสินค้าทั้งหมด': 'Browse the shop', 'ค้นหาลายผ้าจากรูป': 'Find a pattern from a photo', 'ผู้ติดตาม': 'Followers on', 'ขายออนไลน์': 'Selling online', 'ตั้งแต่ปี': 'since',
+    'ชมสินค้าทั้งหมด': 'Browse the shop', 'ค้นหาลายผ้าจากรูป': 'Find a pattern from a photo', 'ผู้ติดตาม': 'Followers on', 'ขายออนไลน์': 'Selling online', 'ตั้งแต่ปี': ' since',
     'สินค้ามาใหม่': 'New arrivals', 'ผ้าไหมทอมือที่เพิ่งเข้าร้าน': 'Handwoven silk, just in', '← หน้าหลัก': '← Home', 'สินค้าในร้าน': 'In the shop',
     'ผ้าทอมือส่วนใหญ่มีเพียงผืนเดียว สอบถามหรือสั่งซื้อได้ผ่าน Messenger': 'Most handwoven pieces are one of a kind. Ask or order through Messenger.',
     'ทั้งหมด': 'All', 'ผ้าไหม': 'Silk', 'เสื้อผ้า': 'Clothing', 'กระเป๋า': 'Bags', 'ของที่ระลึก': 'Souvenirs', 'ทุกหมวด': 'All categories', 'ลงล่าสุด': 'Newest',
@@ -182,9 +182,9 @@
     'ผ้าไหมทอมือแท้': 'Genuine handwoven silk', 'รับตรงจากมือช่างทอชนบท': 'straight from Chonnabot weavers',
     'บ้านผ้าไหมชนบทรับผ้าไหมทอมือโดยตรงจากช่างทอในอำเภอชนบทและอำเภอใกล้เคียงกว่า 60 ราย รวมถึงกลุ่มวิสาหกิจชุมชนทอผ้า ทุกผืนติดป้ายรหัสและราคา และนำเสนอผ่านคลิปและไลฟ์ก่อนจำหน่าย': 'We buy handwoven silk directly from more than 60 weavers in Chonnabot and nearby districts, including community weaving enterprises. Every piece is tagged with a code and price, and shown in our clips and live streams before it is sold.',
     'ขั้นตอนการผลิตผ้าไหม': 'How the silk is made', 'ตั้งแต่เส้นไหมจนถึงมือลูกค้า': 'from thread to your hands', 'ที่บ้านช่างทอ ผืนหนึ่งทอหลายวัน': "At the weaver's home, one piece takes days", 'ที่ร้าน': 'at our shop',
-    'เตรียมเส้นไหม': 'Prepare the silk', 'รับเส้นไหม แล้วสาวให้พร้อม': 'Reel the thread ready for use', 'มัดหมี่': 'Mudmee tie', 'มัดเชือกตรงที่ไม่ให้สีติด': 'Tie off areas the dye must not reach',
+    'เตรียมเส้นไหม': 'Prepare the silk', 'รับเส้นไหม แล้วสาวให้พร้อม': 'Reel the thread ready for use', 'มัดหมี่': 'Tie the pattern', 'มัดเชือกตรงที่ไม่ให้สีติด': 'Tie off areas the dye must not reach',
     'ย้อมสี': 'Dye', 'มัดและย้อมซ้ำทีละสี': 'Tie and dye again, one colour at a time', 'ทอบนกี่': 'Weave on the loom', 'ปั่นหลอด แล้วทอทีละเส้น': 'Wind bobbins, then weave thread by thread',
-    'ร้านคัดผ้า': 'We inspect', 'ตรวจทุกผืน ติดป้ายรหัสและราคา': 'Every piece checked, coded and priced', 'ส่งถึงบ้าน': 'Delivered', 'แพ็กส่งทั่วประเทศ': 'Packed and shipped nationwide',
+    'ร้านคัดผ้า': 'Quality check', 'ตรวจทุกผืน ติดป้ายรหัสและราคา': 'Every piece checked, coded and priced', 'ส่งถึงบ้าน': 'Delivered to you', 'แพ็กส่งทั่วประเทศ': 'Packed and shipped nationwide',
     'ผ้าไหมมัดหมี่ชนบท': 'Chonnabot Mudmee Silk', 'มรดกภูมิปัญญาการทอผ้าของอำเภอชนบท': "Chonnabot's weaving heritage", 'อำเภอชนบทอยู่ทางใต้ของจังหวัดขอนแก่น': 'Chonnabot lies in the south of Khon Kaen province.',
     'ชาวบ้านทอผ้าไหมสืบต่อกันมากว่า 200 ปี': 'Villagers have woven silk here for more than 200 years,',
     'ความรู้ส่งต่อจากรุ่นปู่ย่าตายาย ตั้งแต่ปลูกหม่อน เลี้ยงไหม สาวเส้น ย้อมสี มัดลาย ไปจนถึงทอด้วยมือ': 'passing the craft down the generations: growing mulberry, raising silkworms, reeling, dyeing, tying patterns and weaving by hand.',
@@ -203,7 +203,7 @@
     'ผ้าไหมมัดหมี่ชนบท (GI) มาจากไหน': 'Where Chonnabot Mudmee Silk (GI) comes from', 'ต้องทอในอำเภอชนบทด้วยวิธีมัดย้อม และเส้นพุ่งต้องเป็นไหมพันธุ์ไทยที่ผลิตในขอนแก่น พื้นที่ครอบคลุมตำบลเหล่านี้': 'It must be tie-dyed and woven in Chonnabot District, with a weft of Thai-breed silk produced in Khon Kaen. The area covers these subdistricts:',
     'ลายที่คนรู้จัก เช่น ลายฟองน้ำ ของกลุ่มทอผ้าบ้านหัวฝาย ต.ปอแดง และลายแคนแก่นคูน ลายประจำจังหวัดขอนแก่น': 'Well-known patterns include Fong Nam from the Ban Hua Fai weaving group in Po Daeng, and Khaen Kaen Khun, the signature pattern of Khon Kaen.',
     'ขนาดผ้าตามมาตรฐาน GI': 'GI standard sizes', 'ขนาดขั้นต่ำของผ้าแต่ละแบบ (ภาพย่อตามสัดส่วนความยาว)': 'Minimum size of each type (bars drawn to scale by length)',
-    'ผ้าหน้านาง / ผ้าชุด': 'Dress length', 'ผ้าซิ่น': 'Sarong (sinh)', 'ผ้าคลุมไหล่': 'Shawl', 'ผ้าสไบ / ผ้าพันคอ': 'Sabai / scarf',
+    'ผ้าหน้านาง / ผ้าชุด': 'Dress-length fabric', 'ผ้าซิ่น': 'Sinh (tube skirt)', 'ผ้าคลุมไหล่': 'Shawl', 'ผ้าสไบ / ผ้าพันคอ': 'Sabai / scarf',
     'วิธีสั่งซื้อ': 'How to order', 'สั่งซื้อผ่าน Facebook Messenger': 'Order through Facebook Messenger', 'สั่งซื้อและจ่ายเงินในเว็บไซต์': 'Order and pay on the website',
     'สั่งทาง Messenger': 'Via Messenger', 'สั่งซื้อในเว็บ จ่ายด้วย QR': 'On the web, pay by QR', 'ไม่ต้องสมัครสมาชิก': 'No sign-up needed', 'เลือกหลายชิ้นในตะกร้าเดียว': 'Many pieces in one cart', 'ใช้ Messenger ที่มีอยู่แล้ว': 'Use the Messenger you already have',
     'เลือกสินค้าใส่ตะกร้า': 'Add pieces to your cart', 'ดูรูป สี ลาย และราคา กดปุ่มรูปถุงเพื่อเลือกได้หลายชิ้น สินค้าที่มีหลายผืนเลือกจำนวนได้ในตะกร้า': 'Check photos, colours, patterns and prices. Tap the bag button to pick several; choose quantities for sets in the cart.',
@@ -218,8 +218,8 @@
     'สแกน QR แล้วแนบสลิป': 'Scan the QR, attach the slip', 'สแกนด้วยแอปธนาคารไหนก็ได้ ยอดเงินขึ้นให้อัตโนมัติ โอนแล้วแนบสลิปในหน้าเดิม': 'Scan with any Thai banking app; the amount fills in automatically. Attach the slip on the same page.',
     'รอรับของ': 'Receive your order', 'ร้านตรวจยอด แพ็ก และส่งทั่วประเทศ เลขพัสดุขึ้นในลิงก์ติดตามออเดอร์': 'We verify the payment, pack and ship. The tracking number appears on your order link.',
     'ชำระเงิน': 'Payment', 'ออเดอร์ W2612070A1': 'Order W2612070A1', 'จองสินค้าไว้ให้อีก 14:52 นาที': 'Items held for 14:52 min', 'แนบสลิปโอนเงิน': 'Attach transfer slip', 'สแกนจ่ายได้ทันที ยอดเงินตรงกับออเดอร์': 'Scan to pay instantly, amount matches the order',
-    'แวะมาดูผ้า': 'Come see the silk', 'ที่บ้าน': 'at', 'หมู่': 'Moo', 'ถนนประจันตะเสน': 'Prachantasen Rd.', 'ตำบลศรีบุญเรือง': 'Si Bun Rueang', 'อำเภอชนบท': 'Chonnabot', 'จังหวัดขอนแก่น': 'Khon Kaen',
-    'ร้านเปิดทุกวัน': 'Open every day', 'ชมการทอผ้า': 'Watch the weaving', 'และเลือกผ้าจริงได้ที่ร้าน': 'and choose real pieces in store', 'แนะนำให้นัดล่วงหน้า': 'Please book ahead', 'ทาง Messenger': 'via Messenger',
+    'แวะมาดูผ้า': 'Come see the silk', 'ที่บ้าน': ' at our home', 'หมู่': 'Moo', 'ถนนประจันตะเสน': 'Prachantasen Rd.', 'ตำบลศรีบุญเรือง': 'Si Bun Rueang', 'อำเภอชนบท': 'Chonnabot', 'จังหวัดขอนแก่น': 'Khon Kaen',
+    'ร้านเปิดทุกวัน': 'Open every day.', 'ชมการทอผ้า': 'Watch the weaving', 'และเลือกผ้าจริงได้ที่ร้าน': ' and choose real pieces in person.', 'แนะนำให้นัดล่วงหน้า': 'Please book ahead', 'ทาง Messenger': ' on Messenger.',
     'นำทางด้วย Google Maps': 'Directions in Google Maps', 'นัดหมายเข้าชม': 'Book a visit', 'รีวิวจากลูกค้า': 'Customer reviews', 'เขียนรีวิว': 'Write a review',
     'ยังไม่มีรีวิวบนเว็บ ซื้อผ้าจากร้านแล้วเป็นยังไง เล่าให้คนอื่นฟังได้เลย': 'No reviews on the site yet. Bought from us? Tell others how it went.',
     'ชื่อที่แสดง': 'Display name', 'เล่าให้ฟังหน่อย': 'Your review', 'รหัสสินค้าที่ซื้อ (ถ้าจำได้)': 'Product code (if you remember)', 'ส่งรีวิว': 'Submit review', 'รีวิวจะขึ้นหน้าเว็บหลังร้านตรวจแล้ว': 'Reviews appear after we check them.',
@@ -312,11 +312,19 @@
     [/^สี(.+)$/, (m, s) => { const c = color(s); return c !== s ? cap(c) : null; }],
     [/^[\u0E00-\u0E7F]+$/, (m) => COLOR[m] ? cap(COLOR[m]) : translit(m)],
   ];
-  function addr(s) { const out = []; for (let t of s.split(/\s+/)) { if (!t) continue;
-      if (t === 'หมู่') { out.push('Moo'); continue; }
-      let suf = ''; if (/^ถนน/.test(t)) { t = t.slice(3); suf = ' Rd.'; } else t = t.replace(/^(ตำบล|อำเภอ|จังหวัด|ต\.|อ\.|จ\.)/, '');
-      if (!hasThai(t)) { out.push(t); continue; } const x = translit(t); if (!x) return null; out.push(x + suf + ','); }
-    return out.join(' ').replace(/,(\s*\d+)$/, '$1').replace(/,$/, '').replace(/Moo (\d+)/, 'Moo $1,'); }
+  function addr(s) { const out = []; let prov = '', zip = '';
+    for (let t of String(s).split(/\s+/)) { if (!t) continue;
+      if (t === 'หมู่' || t === 'ม.') { out.push('Moo'); continue; }
+      if (/^\d{5}$/.test(t)) { zip = t; continue; }
+      if (!hasThai(t)) { out.push(t); continue; }
+      let suf = '';
+      if (/^ถนน/.test(t)) { t = t.slice(3); suf = ' Road'; } else if (/^(ตำบล|ต\.|แขวง)/.test(t)) { t = t.replace(/^(ตำบล|ต\.|แขวง)/, ''); suf = ' Subdistrict'; }
+      else if (/^(อำเภอ|อ\.|เขต)/.test(t)) { t = t.replace(/^(อำเภอ|อ\.|เขต)/, ''); suf = ' District'; } else if (/^(จังหวัด|จ\.)/.test(t)) { t = t.replace(/^(จังหวัด|จ\.)/, ''); prov = translit(t); continue; }
+      out.push(translit(t) + suf + ','); }
+    let r = out.join(' ').replace(/^(\d+\S*) Moo (\d+)/, '$1 Moo $2,').replace(/,\s*$/, '');
+    if (prov) r += ', ' + prov + (zip ? ' ' + zip : ''); else if (zip) r += ' ' + zip;
+    return r + ', Thailand'; }
+  window.__trAddr = addr;
   const norm = s => s.replace(/\s+/g, ' ').trim();
   function tr(s) {
     const k = norm(s); if (!k || !hasThai(k)) return null;
@@ -346,6 +354,7 @@
   function start() {
     document.title = 'Baan Pha Mai Chonnabot · Handwoven Mudmee silk from Chonnabot, Khon Kaen';
     const bt = document.querySelector('.nav .brand .bt'); if (bt) { bt.innerHTML = 'Baan Pha Mai<span class="bt2"> Chonnabot</span>'; bt.setAttribute('data-noi18n', ''); }
+    document.querySelectorAll('.facts .num').forEach(e => { if (/^25\d\d$/.test(e.textContent.trim())) e.textContent = String(+e.textContent.trim() - 543); });
     document.querySelectorAll('.yr').forEach(e => e.childNodes.forEach(n => { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/\b(25\d\d)\b/g, (m, y) => String(y - 543)); }));
     document.querySelectorAll('[data-y]').forEach(e => e.setAttribute('data-y', e.getAttribute('data-y').replace(/พ\.ศ\.\s*(25\d\d)/, (m, y) => String(y - 543))));
     walk(document.body);

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script src="i18n.js?v=3"></script>
+<script src="i18n.js?v=4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
@@ -1139,8 +1139,9 @@
   document.querySelectorAll('.js-fb').forEach(a => a.href = SHOP.facebookUrl || chat);
   document.querySelectorAll('.js-tiktok').forEach(a => a.href = SHOP.tiktokUrl || 'https://www.tiktok.com/@home.silk_ch');
   const addr = SHOP.address || SHOP.location || 'อ.ชนบท จ.ขอนแก่น';
+  if (window.SILK_LANG === 'en' && window.__trAddr) { const ea = __trAddr(addr); $('#addr').setAttribute('data-noi18n', ''); $('#addr').innerHTML = ea.split(', ').map(w => `<span class="nw">${w.replace(/[&<>]/g, '')}</span>`).join(', '); $('#faddr').setAttribute('data-noi18n', ''); $('#faddr').textContent = ea; } else
   $('#addr').innerHTML = String(addr).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';').replace(/(ตำบล|อำเภอ|จังหวัด|ถนน)/g, ' $1').split(/\s+/).filter(Boolean).map(w => `<span class="nw">${w}</span>`).join(' ');
-  $('#faddr').textContent = addr;
+  if (window.SILK_LANG !== 'en') $('#faddr').textContent = addr;
   $('#yr').textContent = new Date().getFullYear();
   const extra = [];
   if (SHOP.phone) extra.push(`<a href="tel:${esc(SHOP.phone.replace(/[^0-9+]/g,''))}">โทร ${esc(SHOP.phone)}</a>`);
