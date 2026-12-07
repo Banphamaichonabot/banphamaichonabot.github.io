@@ -674,6 +674,23 @@
   .co .done{text-align:center;padding:20px 0 6px}.co .done .ic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-size:36px;background:#e6f4ea;color:#1d7a3a}
   .co .done.wait .ic{background:var(--note-bg);color:var(--note-ink)}.co .done h4{font-size:22px;margin:0 0 6px}.co .done p{margin:0;color:var(--ink-2)}
   .co .tbadge{align-self:flex-start;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:980px;background:var(--note-bg);color:var(--note-ink)}
+  .co .fe{color:var(--brand);font-size:13px;min-height:0}.co .fe:empty{display:none}.co input.bad,.co select.bad{border-color:var(--brand)}
+  .co select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg-2);border:1px solid transparent;border-radius:12px;padding:11px 13px}
+  .howseg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg-2);margin:-10px 0 26px}
+  .howseg[hidden]{display:none}
+  .howseg button{border:0;background:none;font:inherit;font-size:15px;padding:9px 18px;border-radius:999px;cursor:pointer;color:var(--ink-2)}
+  .howseg button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  [data-howp]{animation:fdUp .45s cubic-bezier(.2,.7,.2,1)}
+  .qrph .qrm{align-items:center;text-align:center;color:#111}
+  .qrph .amt{font-size:28px;font-weight:700}.qrph .amt small{display:block;font-size:11.5px;font-weight:400;color:#65676b}
+  .qrph .qrbox{width:150px;padding:12px;border-radius:14px;box-shadow:inset 0 0 0 1px #e4e6eb;display:grid;gap:6px;justify-items:center}
+  .qrph .qrbox i{width:120px;height:120px;background:
+    linear-gradient(#111 0 0) 0 0/36px 36px no-repeat,linear-gradient(#111 0 0) 100% 0/36px 36px no-repeat,linear-gradient(#111 0 0) 0 100%/36px 36px no-repeat,
+    repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/12px 12px;border-radius:4px;outline:6px solid #fff;outline-offset:-6px}
+  .qrph .qrbox span{font-size:12px;font-weight:700;color:#0e3c6e}
+  .qrph .tm{font-size:12px;color:#65676b}
+  .qrph .slipb{width:100%;background:#8a2b2e;color:#fff;border-radius:999px;padding:10px;font-size:13px;font-weight:600}
+  .co [hidden],.co label[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -849,7 +866,9 @@
 
   <section id="how" class="how">
     <div class="wrap">
-      <div class="head"><h2>วิธีสั่งซื้อ <span>สั่งซื้อผ่าน Facebook Messenger</span></h2></div>
+      <div class="head"><h2>วิธีสั่งซื้อ <span id="howSub">สั่งซื้อผ่าน Facebook Messenger</span></h2></div>
+      <div class="howseg" id="howSeg" role="tablist" hidden><button type="button" role="tab" data-how="fb" aria-selected="true">สั่งทาง Messenger</button><button type="button" role="tab" data-how="web" aria-selected="false">สั่งซื้อในเว็บ จ่ายด้วย QR</button></div>
+      <div data-howp="fb">
       <div class="no-need">
         <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" class="ic x"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/><path d="M3.5 3.5l17 17"/></svg>ไม่ต้องสมัครสมาชิก</span>
         <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" class="ic x"><path d="M3 4h2.4l2.2 10.5h10.2L20 7.5H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg>เลือกหลายชิ้นในตะกร้าเดียว</span>
@@ -874,6 +893,32 @@
           </div>
           <p class="cap">ระบบเตรียมรายการและยอดรวมไว้ให้ เพียงกดส่ง</p>
         </div>
+      </div>
+      </div>
+      <div data-howp="web" hidden>
+      <div class="no-need">
+        <span><svg class="ic x" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/><path d="M3.5 3.5l17 17"/></svg>ไม่ต้องสมัครสมาชิก</span>
+        <span><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>จ่ายด้วย QR พร้อมเพย์ ทุกธนาคาร</span>
+        <span><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg>ติดตามสถานะออเดอร์ได้เอง</span>
+      </div>
+      <div class="howbuy">
+        <ol>
+          <li><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div><div><h3><small>1</small>กด "ซื้อเลย" หรือใส่ตะกร้า</h3><p>ซื้อผืนเดียวกด "ซื้อเลย" ที่หน้าสินค้า ซื้อหลายชิ้นใส่ตะกร้าแล้วกด "สั่งซื้อและจ่ายด้วย QR พร้อมเพย์"</p></div></li>
+          <li><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><h3><small>2</small>กรอกที่อยู่จัดส่ง</h3><p>ชื่อ เบอร์มือถือ และที่อยู่ ใส่รหัสไปรษณีย์แล้วเลือกตำบลได้เลย ระบบจองสินค้าไว้ให้ระหว่างชำระเงิน</p></div></li>
+          <li class="fb"><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/></svg></div><div><h3><small>3</small>สแกน QR แล้วแนบสลิป</h3><p>สแกนด้วยแอปธนาคารไหนก็ได้ ยอดเงินขึ้นให้อัตโนมัติ โอนแล้วแนบสลิปในหน้าเดิม</p></div></li>
+          <li><div class="bi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></div><div><h3><small>4</small>รอรับของ</h3><p>ร้านตรวจยอด แพ็ก และส่งทั่วประเทศ เลขพัสดุขึ้นในลิงก์ติดตามออเดอร์</p></div></li>
+        </ol>
+        <div class="phone qrph">
+          <div class="ph-in" aria-hidden="true">
+            <div class="bar1"><img src="assets/logo.jpg" alt=""><div><b>ชำระเงิน</b><small>banphamaichonabot.github.io</small></div></div>
+            <div class="msgs qrm"><div class="amt">฿3,490<small>ออเดอร์ W2612070A1</small></div>
+              <div class="qrbox"><i></i><span>PromptPay</span></div>
+              <div class="tm">จองสินค้าไว้ให้อีก 14:52 นาที</div>
+              <div class="slipb">แนบสลิปโอนเงิน</div></div>
+          </div>
+          <p class="cap">สแกนจ่ายได้ทันที ยอดเงินตรงกับออเดอร์</p>
+        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -1686,7 +1731,10 @@
   const CO=$('#co'),TEST=/[?&]checkout=test\b/.test(location.search);let cur=null,tick=0;
   const saved=()=>{try{return JSON.parse(localStorage.getItem('silkOrders')||'[]')}catch(_){return[]}};
   const remember=o=>{try{const a=saved().filter(x=>x.id!==o.id);a.unshift({id:o.id,token:o.token});localStorage.setItem('silkOrders',JSON.stringify(a.slice(0,10)))}catch(_){}};
-  window.__coReady=()=>{const on=(window.__SILK_CO&&window.__SILK_CO.on)||TEST,g=$('#coGo');if(!g)return;g.hidden=!on;
+  const howSeg=$('#howSeg');if(howSeg)howSeg.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(!b)return;const k=b.dataset.how;
+    howSeg.querySelectorAll('[data-how]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-howp]').forEach(p=>p.hidden=p.dataset.howp!==k);
+    $('#howSub').textContent=k==='web'?'สั่งซื้อและจ่ายเงินในเว็บไซต์':'สั่งซื้อผ่าน Facebook Messenger'});
+  window.__coReady=()=>{const on=(window.__SILK_CO&&window.__SILK_CO.on)||TEST,g=$('#coGo');if(howSeg)howSeg.hidden=!on;if(!g)return;g.hidden=!on;
     if(on){$('#cartSend').classList.add('ghost');const n=document.querySelector('.cnote');if(n)n.textContent=TEST&&!(window.__SILK_CO||{}).on?'โหมดทดสอบ: ยังไม่เปิดให้ลูกค้าใช้':'จ่ายผ่าน QR พร้อมเพย์ได้เลย หรือส่งรายการให้ร้านทางแชทก็ได้'}};
   const head=(t,back)=>`<div class="co-h">${back?'<button class="round" type="button" data-co="back" aria-label="กลับ">‹</button>':''}<h3>${t}</h3><button class="round" type="button" data-co="x" aria-label="ปิด">✕</button></div>`;
   CO.addEventListener('click',e=>{const b=e.target.closest('[data-co]');if(!b)return;let a=b.dataset.co;if(a==='back'&&only){a='x';only=null}if(a==='back'||a==='x'){clearInterval(tick);CO.hidden=true;if(a==='x')window.__cartAPI&&__cartAPI.close()}
@@ -1698,21 +1746,51 @@
     let sub=0;const lines=rows.map(r=>{sub+=r.p.price*r.n;return`<div><span>${esc(r.p.name)} ×${r.n}</span><span>${fmt(r.p.price*r.n)}</span></div>`}).join('');
     let f={};try{f=JSON.parse(localStorage.getItem('silkShip')||'{}')}catch(_){}
     CO.innerHTML=head(only?'ซื้อเลย':'ที่อยู่จัดส่ง',true)+`<div class="co-b">${TEST&&!cfg.on?'<span class="tbadge">โหมดทดสอบ</span><label>PIN ร้าน (เฉพาะทดสอบ)<input id="coPin" type="password" inputmode="numeric" autocomplete="off"></label>':''}
-      <label>ชื่อผู้รับ<input id="coName" autocomplete="name" value="${esc(f.name||'')}"></label>
-      <label>เบอร์โทร<input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(f.phone||'')}"></label>
-      <label>ที่อยู่<textarea id="coAddr" rows="3" autocomplete="street-address" placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์">${esc(f.addr||'')}</textarea></label>
+      <label>ชื่อ-นามสกุลผู้รับ<input id="coName" autocomplete="name" value="${esc(f.name||'')}"><small class="fe" data-fe="coName"></small></label>
+      <label>เบอร์มือถือ (10 หลัก)<input id="coPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="08x-xxx-xxxx" value="${esc(f.phone||'')}"><small class="fe" data-fe="coPhone"></small></label>
+      <label>บ้านเลขที่ หมู่ ซอย ถนน<input id="coLine" autocomplete="address-line1" placeholder="เช่น 160 หมู่ 3 ถ.ประจันตะเสน" value="${esc(f.line||'')}"><small class="fe" data-fe="coLine"></small></label>
+      <label>รหัสไปรษณีย์<input id="coZip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="5 หลัก" value="${esc(f.zip||'')}"><small class="fe" data-fe="coZip"></small></label>
+      <label id="coAreaL" hidden>ตำบล / อำเภอ / จังหวัด<select id="coArea"></select><small class="fe" data-fe="coArea"></small></label>
       <label>หมายเหตุถึงร้าน (ถ้ามี)<input id="coNote" maxlength="300"></label>
       <div class="sum">${lines}<div><span>ค่าส่ง</span><span>${cfg.ship?fmt(cfg.ship):'ฟรี'}</span></div><div class="t"><span>รวม</span><span>${fmt(sub+(cfg.ship||0))}</span></div></div>
       <div class="pol">เปลี่ยนสินค้าได้ภายใน 7 วัน ถ้าเจอตำหนิที่ร้านไม่ได้แจ้ง ร้านคืนเงินเต็มจำนวน <a href="#policy" data-co="x">อ่านเงื่อนไขทั้งหมด</a></div>
       <label class="chk"><input type="checkbox" id="coOk"> <span>อ่านและยอมรับเงื่อนไขการเปลี่ยนคืนสินค้า และยินยอมให้ร้านใช้ชื่อ เบอร์ และที่อยู่นี้เพื่อจัดส่งเท่านั้น</span></label>
       <p class="err" id="coErr" role="alert"></p>
       <button class="pill" type="button" id="coNext">ไปหน้าชำระเงิน</button></div>`;
-    CO.hidden=false;$('#coNext').onclick=create}
-  async function create(){const e=$('#coErr'),v=id=>($('#'+id)||{}).value?.trim()||'';
-    const body={action:'order_create',name:v('coName'),phone:v('coPhone'),addr:v('coAddr'),note:v('coNote'),items:(only||__cartAPI.get()).map(r=>({id:r.id,n:r.n}))};
-    if(body.name.length<2)return e.textContent='ใส่ชื่อผู้รับ';if(body.phone.replace(/\D/g,'').length<9)return e.textContent='ใส่เบอร์โทรให้ครบ';if(body.addr.length<10)return e.textContent='ใส่ที่อยู่ให้ครบ';
+    CO.hidden=false;$('#coNext').onclick=create;
+    $('#coPhone').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,10);e.target.value=d.length>6?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.length>3?d.slice(0,3)+'-'+d.slice(3):d;chk('coPhone')});
+    $('#coZip').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,5);zipFill(f.area)});
+    ['coName','coLine','coArea'].forEach(id=>$('#'+id).addEventListener('change',()=>chk(id)));
+    ['coName','coPhone','coLine','coZip'].forEach(id=>$('#'+id).addEventListener('blur',()=>chk(id)));
+    if(f.zip)zipFill(f.area)}
+  /* ตรวจที่อยู่: รหัสไปรษณีย์ -> ตำบล/อำเภอ/จังหวัด จากฐานข้อมูลทั้งประเทศ */
+  let zipDB=null;const loadZip=()=>zipDB||(zipDB=fetch('/data/zip.json?v=1').then(r=>r.json()).catch(()=>{zipDB=null;return null}));
+  async function zipFill(keep){const z=$('#coZip').value,L=$('#coAreaL'),S=$('#coArea');if(z.length<5){L.hidden=true;S.innerHTML='';chk('coZip',true);return}
+    const db=await loadZip();const rows=db&&db[z];
+    if(db&&!rows){L.hidden=true;S.innerHTML='';fe('coZip','ไม่พบรหัสไปรษณีย์นี้ ตรวจอีกครั้ง');return}fe('coZip','');
+    if(!rows){L.hidden=true;return} // โหลดฐานข้อมูลไม่ได้ ให้ผ่านไปก่อน
+    S.innerHTML=(rows.length>1?'<option value="">เลือกตำบล</option>':'')+rows.map((r,i)=>`<option value="${i}">${esc(area(r))}</option>`).join('');
+    const k=keep!=null?rows.findIndex(r=>r.join('|')===keep):-1;if(k>=0)S.value=String(k);L.hidden=false;fe('coArea','')}
+  const bkk=r=>r[2]==='กรุงเทพมหานคร';
+  const area=r=>bkk(r)?`แขวง${r[0]} เขต${r[1]} ${r[2]}`:`ต.${r[0]} อ.${r[1]} จ.${r[2]}`;
+  function fe(id,msg){const el=document.querySelector(`[data-fe="${id}"]`),inp=$('#'+id);if(el)el.textContent=msg;if(inp)inp.classList.toggle('bad',!!msg)}
+  function chk(id,quiet){const v=($('#'+id)||{}).value||'';let m='';
+    if(id==='coName')m=v.trim().length<2?'ใส่ชื่อผู้รับ':/\d/.test(v)?'ชื่อไม่ควรมีตัวเลข':'';
+    if(id==='coPhone'){const d=v.replace(/\D/g,'');m=!d?'ใส่เบอร์มือถือ':d.length!==10?`เบอร์ต้องมี 10 หลัก (ตอนนี้ ${d.length} หลัก)`:!/^0[689]/.test(d)?'เบอร์มือถือต้องขึ้นต้นด้วย 06, 08 หรือ 09':''}
+    if(id==='coLine')m=v.trim().length<3?'ใส่บ้านเลขที่และรายละเอียดที่อยู่':!/\d/.test(v)?'ใส่บ้านเลขที่ด้วย':'';
+    if(id==='coZip')m=v.length!==5?'รหัสไปรษณีย์ต้องมี 5 หลัก':'';
+    if(id==='coArea')m=!$('#coAreaL').hidden&&$('#coArea').value===''?'เลือกตำบล':'';
+    if(!(quiet&&m))fe(id,m);return !m}
+  async function create(){const e=$('#coErr'),v=id=>($('#'+id)||{}).value?.trim()||'';e.textContent='';
+    if(v('coZip').length===5&&!$('#coArea').options.length)await zipFill();
+    const ok=['coName','coPhone','coLine','coZip','coArea'].map(id=>chk(id)).every(Boolean);
+    if(!ok){e.textContent='กรอกข้อมูลที่ขึ้นสีแดงให้ครบก่อน';const b=CO.querySelector('.bad');if(b)b.focus();return}
+    const db=await loadZip(),rows=db&&db[v('coZip')],r=rows&&rows[+$('#coArea').value];
+    if(db&&!r){fe('coZip','ตรวจรหัสไปรษณีย์อีกครั้ง');return}
+    const addr=r?`${v('coLine')} ${area(r)} ${v('coZip')}`:`${v('coLine')} ${v('coZip')}`;
+    const body={action:'order_create',name:v('coName'),phone:v('coPhone').replace(/\D/g,''),addr,note:v('coNote'),items:(only||__cartAPI.get()).map(r=>({id:r.id,n:r.n}))};
     if(!$('#coOk').checked)return e.textContent='กดยอมรับเงื่อนไขก่อน';
-    try{localStorage.setItem('silkShip',JSON.stringify({name:body.name,phone:body.phone,addr:body.addr}))}catch(_){}
+    try{localStorage.setItem('silkShip',JSON.stringify({name:body.name,phone:body.phone,line:v('coLine'),zip:v('coZip'),area:r?r.join('|'):''}))}catch(_){}
     const b=$('#coNext');b.disabled=true;b.textContent='กำลังจองสินค้า…';
     try{const o=await call(body,v('coPin'));cur=o;remember(o);pay()}
     catch(x){b.disabled=false;b.textContent='ไปหน้าชำระเงิน';
@@ -1728,6 +1806,14 @@
       <p class="err" id="coErr" role="alert"></p>
       <p class="timer">ลิงก์ติดตามออเดอร์ถูกบันทึกไว้ในเครื่องนี้แล้ว</p></div>`;
     CO.hidden=false;clearInterval(tick);const T=$('#coTimer');const run=()=>{const s=Math.max(0,Math.round((new Date(o.expires_at)-Date.now())/1000));T.innerHTML=s?`จองสินค้าไว้ให้อีก <b>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b> นาที`:'หมดเวลาจองแล้ว ถ้าโอนแล้วแนบสลิปได้ ระบบจะเช็กว่าของยังว่างอยู่';if(!s)clearInterval(tick)};run();tick=setInterval(run,1000);
+    $('#coSlip').onchange=e=>{const f=e.target.files[0];if(f)slip(f)};
+    clearInterval(poll);poll=setInterval(async()=>{if(CO.hidden||!cur||!document.querySelector('#coTimer')){clearInterval(poll);return}
+      try{const r=await call({action:'order_get',id:cur.id,token:cur.token});if(r.status==='cancelled'){clearInterval(poll);clearInterval(tick);cancelled()}else if(r.status==='paid'||r.status==='review'){clearInterval(poll);done({...cur,...r})}}catch(_){}},15000)}
+  let poll=0;
+  function cancelled(){CO.innerHTML=head('ร้านยกเลิกการจองแล้ว')+`<div class="co-b"><div class="done wait"><div class="ic">!</div><h4>สินค้าชิ้นนี้ไม่ว่างแล้ว</h4><p>ขออภัย ร้านยกเลิกการจองออเดอร์ ${esc(cur.id)} เพราะสินค้าถูกขายไปทางช่องทางอื่น</p></div>
+      <div class="pol">ถ้าโอนเงินไปแล้ว แนบสลิปด้านล่างได้เลย ร้านจะติดต่อกลับเพื่อคืนเงินหรือเสนอสินค้าที่ใกล้เคียง</div>
+      <label class="pill ghost" for="coSlip" id="coSlipL" style="cursor:pointer">แนบสลิป (กรณีโอนแล้ว)</label><input type="file" id="coSlip" accept="image/*" hidden><p class="err" id="coErr" role="alert"></p>
+      <a class="pill js-chat" href="https://m.me/Banpamaichonabot" target="_blank" rel="noopener">ทักร้านทาง Messenger</a></div>`;CO.hidden=false;
     $('#coSlip').onchange=e=>{const f=e.target.files[0];if(f)slip(f)}}
   function shrink(file){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.88))};im.onerror=no;im.src=URL.createObjectURL(file)})}
   async function slip(f){const L=$('#coSlipL'),e=$('#coErr');L.textContent='กำลังตรวจสลิป…';e.textContent='';
@@ -1735,13 +1821,14 @@
     catch(x){L.textContent='แนบสลิปโอนเงิน';e.textContent=x.code==='dup'?'สลิปนี้ถูกใช้ไปแล้ว':x.code==='expired'?'หมดเวลาจองและมีคนซื้อสินค้าบางชิ้นไปแล้ว ทักร้านทาง Messenger เพื่อคืนเงินหรือเลือกชิ้นอื่น':'ส่งสลิปไม่สำเร็จ ลองอีกครั้ง'}}
   function done(o){clearInterval(tick);const ok=o.status==='paid';if((ok||o.status==='review')&&!only){window.__cartAPI&&__cartAPI.clear()}only=null;
     CO.innerHTML=head(ok?'ชำระเงินแล้ว':'ได้รับสลิปแล้ว')+`<div class="co-b"><div class="done${ok?'':' wait'}"><div class="ic">${ok?'✓':'…'}</div>
-      <h4>${ok?'ขอบคุณที่สั่งซื้อ':'รอร้านตรวจสลิป'}</h4><p>${ok?'ร้านได้รับเงินแล้ว จะแพ็กและส่งเลขพัสดุให้ทางหน้านี้':o.note==='amount'?'ยอดในสลิปไม่ตรงกับยอดสั่งซื้อ ร้านจะติดต่อกลับ':'ร้านจะตรวจและยืนยันให้เร็วที่สุด'}</p></div>
+      <h4>${ok?'ขอบคุณที่สั่งซื้อ':'รอร้านตรวจสลิป'}</h4><p>${ok?'ร้านได้รับเงินแล้ว จะแพ็กและส่งเลขพัสดุให้ทางหน้านี้':o.note==='cancelled'?'ร้านได้รับสลิปแล้ว จะติดต่อกลับเพื่อคืนเงินหรือเสนอสินค้าที่ใกล้เคียง':o.note==='amount'?'ยอดในสลิปไม่ตรงกับยอดสั่งซื้อ ร้านจะติดต่อกลับ':'ร้านจะตรวจและยืนยันให้เร็วที่สุด'}</p></div>
       <div class="sum"><div><span>ออเดอร์</span><span>${esc(o.id)}</span></div><div><span>ยอด</span><span>${fmt(o.total)}</span></div>${o.tracking?`<div><span>เลขพัสดุ</span><span>${esc(o.tracking)}</span></div>`:''}</div>
       <a class="pill ghost" href="${location.pathname}#order=${encodeURIComponent(o.id)}.${encodeURIComponent(cur.token)}">ลิงก์ติดตามออเดอร์</a>
       <button class="pill" type="button" data-co="x">ปิด</button></div>`;CO.hidden=false}
-  const SL={pending:'รอชำระเงิน',review:'รอร้านตรวจสลิป',paid:'ชำระเงินแล้ว รอจัดส่ง',vrich:'กำลังแพ็กสินค้า',shipped:'ส่งแล้ว',cancelled:'ยกเลิก',expired:'หมดเวลาชำระ'};
+  const SL={pending:'รอชำระเงิน',review:'รอร้านตรวจสลิป',paid:'ชำระเงินแล้ว รอจัดส่ง',vrich:'กำลังแพ็กสินค้า',shipped:'ส่งแล้ว',cancelled:'ร้านยกเลิกการจอง',expired:'หมดเวลาชำระ'};
   async function track(id,token){try{const o=await call({action:'order_get',id,token});cur={...o,token};window.__cartAPI&&__cartAPI.open();
       if(o.status==='pending'){pay();return}
+      if(o.status==='cancelled'){cancelled();return}
       CO.innerHTML=head('ออเดอร์ '+esc(o.id))+`<div class="co-b"><div class="done${['paid','vrich','shipped'].includes(o.status)?'':' wait'}"><div class="ic">${o.status==='shipped'?'📦':['paid','vrich'].includes(o.status)?'✓':'…'}</div><h4>${SL[o.status]||o.status}</h4></div>
         <div class="sum">${(o.items||[]).map(x=>`<div><span>${esc(x.name)} ×${x.n}</span><span>${fmt(x.price*x.n)}</span></div>`).join('')}<div class="t"><span>รวม</span><span>${fmt(o.total)}</span></div>${o.tracking?`<div><span>เลขพัสดุ</span><span>${esc(o.tracking)}</span></div>`:''}</div>
         <button class="pill" type="button" data-co="x">ปิด</button></div>`;CO.hidden=false}catch(_){}}
