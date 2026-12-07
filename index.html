@@ -1626,8 +1626,12 @@
     if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(k-1)<.01)return;
     st.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${k})`},{transformOrigin:'0 0',transform:'none'}],{duration:700,easing:'cubic-bezier(.32,.72,0,1)'})}
   /* ทำงานเสร็จแล้วผลอยู่นอกจอ (มือถือ: ผลอยู่ใต้รูป) ให้เลื่อนลงไปให้เห็นผลเอง */
-  function fdReveal(){setTimeout(()=>{const el=$('#fdSide');if(!el||!el.firstElementChild)return;const r=el.getBoundingClientRect();
-    if(r.top>innerHeight*.55||r.top<56){const top=scrollY+r.top-72;window.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}},420)}
+  function fdReveal(){setTimeout(()=>{const el=$('#fdSide'),main=$('#fdMain'),st=main&&main.querySelector('.fd-stage');if(!el||!el.firstElementChild)return;
+    const sm=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',r=el.getBoundingClientRect(),sr=st?st.getBoundingClientRect():r;
+    if(r.left>=sr.right-10){ // คอม: ผลอยู่ข้างรูป ให้ทั้งรูปและผลอยู่กลางจอ
+      const m=main.getBoundingClientRect(),nav=56,avail=innerHeight-nav,top=scrollY+m.top-nav-Math.max(0,(avail-m.height)/2);
+      if(Math.abs(top-scrollY)>8)window.scrollTo({top:Math.max(0,top),behavior:sm});return}
+    if(r.top>innerHeight*.55||r.top<56)window.scrollTo({top:Math.max(0,scrollY+r.top-72),behavior:sm})},760)}
   async function run(file){
     const res=$('#fdRes'),side=$('#fdSide'),main=$('#fdMain'),ph=$('#fdPh'),url=URL.createObjectURL(file);
     ph.querySelectorAll('img').forEach(x=>x.remove());const im=document.createElement('img');im.onload=()=>{const r=im.naturalWidth/im.naturalHeight;if(r){const k=Math.max(.56,Math.min(1.78,r));ph.style.aspectRatio=String(k);ph.style.setProperty('--r',k)}};im.src=url;im.alt='รูปผ้าที่เลือก';ph.appendChild(im);ph.querySelector('.fd-idle').hidden=true;ph.classList.add('busy');
