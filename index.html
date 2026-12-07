@@ -538,6 +538,12 @@
   .cnote{margin:0;font-size:13px;color:var(--ink-2)}
   #cartSend{justify-content:center;gap:8px;min-height:50px}
   .cfoot .clear{border:0;background:none;color:var(--ink-2);font-size:14px;cursor:pointer;padding:6px}
+
+  /* ราคาโปร */
+  .was{color:var(--ink-2);font-weight:400;font-size:.85em}.now{color:#d70015}.off{font-style:normal;font-size:.72em;font-weight:700;color:#fff;background:#d70015;border-radius:980px;padding:1px 7px;vertical-align:middle}
+  .salebadge{position:absolute;left:10px;top:10px;z-index:2;background:#d70015;color:#fff;font-weight:700;font-size:13px;border-radius:980px;padding:3px 9px}
+  .salebar{display:block;margin-top:6px;font-size:14px;font-weight:500;color:#d70015}
+  #catChips button[data-c="sale"]{color:#d70015}
 </style>
 </head>
 <body>
@@ -929,6 +935,10 @@
   // ผ้ามาใหม่: เลื่อนซ้าย-ขวา ติดป้าย "ใหม่"
   const NEW_DAYS = 30;
   const isNew = p => p.created && (Date.now() - new Date(p.created)) < NEW_DAYS * 864e5;
+  /* ราคาโปร: แสดงราคาเดิมขีดฆ่า เปอร์เซ็นต์ที่ลด และราคาหลังลด */
+  const offPct = p => p.was > p.price ? Math.round((1 - p.price / p.was) * 100) : 0;
+  const endTxt = p => p.saleEnds ? 'ถึง ' + new Date(p.saleEnds).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' น.' : '';
+  const priceHTML = (p, unit) => offPct(p) ? `<s class="was">${S.price(p.was)}</s> <b class="now">${S.price(p.price)}</b>${unit || ''} <em class="off">-${offPct(p)}%</em>` : `${S.price(p.price)}${unit || ''}`;
   function buildTiles(){
   const open = ALL.filter(p => p.status !== 'sold');
   let list = open.filter(p => p._stock).sort((a, b) => String(b.created).localeCompare(String(a.created))).slice(0, 8);
@@ -938,7 +948,7 @@
     return `<div class="tile" data-open="${esc(p.id)}">
       <span class="kick">${isNew(p) ? 'ใหม่' : st.label}</span>
       <h3>${esc(p.name)}</h3>
-      <p class="num">${S.price(p.price)}${p.qty > 1 ? ' / ' + (p.unit || 'ผืน') : ''}</p>
+      <p class="num">${priceHTML(p, p.qty > 1 ? ' / ' + (p.unit || 'ผืน') : '')}</p>
       <div class="links"><a class="more tdet" href="#p/${encodeURIComponent(p.id)}">ดูรายละเอียด</a><a class="more tbuy js-chat" href="${esc(chat)}" target="_blank" rel="noopener">${p.status === 'reserve' ? 'จองผ่าน Messenger' : 'สั่งซื้อผ่าน Messenger'}</a></div>
       <div class="cloth">${media(p, 0)}</div>
       <a class="go" href="#p/${encodeURIComponent(p.id)}" aria-label="ดูรายละเอียด ${esc(p.name)}">›</a>
@@ -1039,7 +1049,8 @@
   $('#cat').innerHTML = `<option value="all">ทุกหมวด</option>` + cats.map(c => `<option>${esc(c)}</option>`).join('');
   const ORDER = ['ผ้าไหม','เสื้อผ้า','กระเป๋า','ของที่ระลึก'];
   const cn = c => ALL.filter(p => catOf(p) === c).length;
-  $('#catChips').innerHTML = [['all','ทั้งหมด'], ...ORDER.map(c => [c, c])].map(([k, l]) => { const n = k === 'all' ? ALL.length : cn(k); return `<button type="button" data-c="${esc(k)}" aria-pressed="${k === fCat}" class="${n ? '' : 'zero'}">${esc(l)}<span class="n">${n}</span></button>`; }).join('');
+  const nSale = ALL.filter(p => offPct(p) && p.status !== 'sold').length;
+  $('#catChips').innerHTML = [['all','ทั้งหมด'], ...(nSale ? [['sale','ลดราคา']] : []), ...ORDER.map(c => [c, c])].map(([k, l]) => { const n = k === 'all' ? ALL.length : k === 'sale' ? nSale : cn(k); return `<button type="button" data-c="${esc(k)}" aria-pressed="${k === fCat}" class="${n ? '' : 'zero'}">${esc(l)}<span class="n">${n}</span></button>`; }).join('');
   }
   buildFilters();
   $('#chips').addEventListener('click', e => {
@@ -1055,7 +1066,7 @@
   function list(){
     const qk = t => String(t || '').toLowerCase().replace(/\s+/g, '').replace(/[่้๊๋็์]/g, '');
     const toks = allOn ? fQ.trim().split(/\s+/).map(qk).filter(Boolean) : [];
-    let l = ALL.filter(p => (fStatus === 'all' || p.status === fStatus) && (fCat === 'all' || catOf(p) === fCat) && (!toks.length || (h => toks.every(t => h.includes(t) || h.includes(t.replace(/^(ลาย|สี)/, ''))))(qk([p.id, p.name, p.patName, p.color, catOf(p), p.material, p.short].join(' ')))));
+    let l = ALL.filter(p => (fStatus === 'all' || p.status === fStatus) && (fCat === 'all' || (fCat === 'sale' ? offPct(p) > 0 : catOf(p) === fCat)) && (!toks.length || (h => toks.every(t => h.includes(t) || h.includes(t.replace(/^(ลาย|สี)/, ''))))(qk([p.id, p.name, p.patName, p.color, catOf(p), p.material, p.short].join(' ')))));
     if (sort === 'low') l = [...l].sort((a,b) => (a.price||1e9) - (b.price||1e9));
     if (sort === 'high') l = [...l].sort((a,b) => (b.price||0) - (a.price||0));
     if (fStatus === 'all') l = [...l].sort((a,b) => (a.status==='sold') - (b.status==='sold'));
@@ -1071,12 +1082,12 @@
       const st = S.STATUS[p.status] || S.STATUS.available;
       const hasAlt = (p.images||[]).length > 1 || !(p.images||[]).length;
       return `<a class="item ${p.status==='sold'?'is-sold':''}" href="#p/${encodeURIComponent(p.id)}" data-reveal>
-        <div class="img">${media(p,0)}${hasAlt ? media(p,1,'alt') : ''}${p.status!=='sold'?`<button type="button" class="qadd" data-add="${esc(p.id)}" aria-label="ใส่ตะกร้า ${esc(p.id)}" title="ใส่ตะกร้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>`:''}</div>
+        <div class="img">${media(p,0)}${hasAlt ? media(p,1,'alt') : ''}${offPct(p)?`<span class="salebadge">-${offPct(p)}%</span>`:''}${p.status!=='sold'?`<button type="button" class="qadd" data-add="${esc(p.id)}" aria-label="ใส่ตะกร้า ${esc(p.id)}" title="ใส่ตะกร้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>`:''}</div>
         <div class="body">
           <span class="st ${st.cls}">${st.label} · ${esc(p.id)}</span>
           <h3>${esc(p.name)}</h3>
           ${p.short ? `<p class="short">${esc(p.short)}</p>` : ''}
-          <div class="foot"><span class="pr num">${S.price(p.price)}${p.qty > 1 ? '<small style="font-size:.7em;font-weight:500;opacity:.7"> / ' + (p.unit || 'ผืน') + '</small>' : ''}</span><span class="go">ดูรายละเอียด ›</span></div>
+          <div class="foot"><span class="pr num">${priceHTML(p, p.qty > 1 ? '<small style="font-size:.7em;font-weight:500;opacity:.7"> / ' + (p.unit || 'ผืน') + '</small>' : '')}</span><span class="go">ดูรายละเอียด ›</span></div>
         </div>
       </a>`;
     }).join('');
@@ -1097,7 +1108,7 @@
     $('#dCode').innerHTML = `${esc(p.id)}<span class="st ${st.cls}">${st.label}</span>`;
     $('#dTitle').textContent = p.name;
     const q = p.qty > 1 ? p.qty : 1;
-    $('#dPrice').textContent = q > 1 ? S.price(p.price) + ' / ' + (p.unit || 'ผืน') : S.price(p.price);
+    $('#dPrice').innerHTML = priceHTML(p, q > 1 ? ' / ' + esc(p.unit || 'ผืน') : '') + (offPct(p) ? `<span class="salebar">${esc(p.saleName || 'ลดราคา')}${endTxt(p) ? ' ' + endTxt(p) : ''}</span>` : '');
     current_n = 1;
     const pick = $('#dPick');
     pick.hidden = q < 2 || p.status === 'sold';
@@ -1190,7 +1201,7 @@
   }
   // ลิงก์รายผืน /p/รหัส/ มีรูปผ้าผืนนั้นฝังไว้ ส่งในแชทแล้ว Messenger จะโชว์รูปผ้าให้ร้านเห็นทันที
   const pageUrl = p => location.origin + location.pathname.replace(/[^/]*$/, '') + (p._stock ? 'p/' + encodeURIComponent(p.id) + '/' : '#p/' + encodeURIComponent(p.id));
-  const buyMsg = p => { const n = p.qty > 1 ? current_n : 1; const want = p.qty > 1 ? (n > 1 ? `รับทั้งชุด ${n} ผืน รวม ${S.price(p.price*n)}` : `รับ 1 ผืน ราคา ${S.price(p.price)}`) : `ราคา ${S.price(p.price)}`; return `สวัสดีค่ะ สนใจผืนนี้ ยังมีของไหมคะ\nรหัส ${p.id} ${p.name}\n${want}\n${pageUrl(p)}`; };
+  const buyMsg = p => { const n = p.qty > 1 ? current_n : 1; const want = p.qty > 1 ? (n > 1 ? `รับทั้งชุด ${n} ผืน รวม ${S.price(p.price*n)}` : `รับ 1 ผืน ราคา ${S.price(p.price)}`) : `ราคา ${S.price(p.price)}`; return `สวัสดีค่ะ สนใจผืนนี้ ยังมีของไหมคะ\nรหัส ${p.id} ${p.name}\n${want}${offPct(p) ? `\n(ราคาโปร ${p.saleName || ''} ลด ${offPct(p)}% จากปกติ ${S.price(p.was)})` : ''}\n${pageUrl(p)}`; };
   // มือถือ: m.me เด้งเข้าแอป Messenger พร้อมข้อความ
   // คอม: เปิดแชทใน facebook.com พร้อมข้อความ (ใช้บัญชี Facebook ที่ล็อกอินใน Chrome อยู่แล้ว ไม่ผ่าน messenger.com ที่ต้องล็อกอินซ้ำ)
   const isPhone = () => matchMedia('(pointer:coarse)').matches;
@@ -1221,7 +1232,7 @@
     if (x) x.n = Math.min(max, n || x.n); else cart.push({ id: p.id, n: Math.min(max, n || 1) });
     cartSave(); const c = cart.filter(live).length; toast(`ใส่ตะกร้าแล้ว ตอนนี้มี ${c} รายการ`); }
   function cartMsg(){ const rows = cart.map(x => [x, live(x)]).filter(r => r[1]); let tot = 0;
-    const lines = rows.map(([x, p], i) => { tot += p.price * x.n; return `${i + 1}) ${p.id} ${p.name} × ${x.n} ${p.unit || 'ผืน'} = ${S.price(p.price * x.n)}`; });
+    const lines = rows.map(([x, p], i) => { tot += p.price * x.n; return `${i + 1}) ${p.id} ${p.name} × ${x.n} ${p.unit || 'ผืน'} = ${S.price(p.price * x.n)}${offPct(p) ? ` (ราคาโปร ลด ${offPct(p)}%)` : ''}`; });
     const link = location.origin + location.pathname + '#cart=' + rows.map(([x]) => encodeURIComponent(x.id) + (x.n > 1 ? '.' + x.n : '')).join(',');
     return { text: `สวัสดีค่ะ สนใจสั่งซื้อ ${rows.length} รายการ\n${lines.join('\n')}\nรวม ${S.price(tot)} (ยังไม่รวมค่าส่ง)\nดูรายการ: ${link}`, tot, n: rows.reduce((a, [x]) => a + x.n, 0), rows: rows.length }; }
   function cartUrl(text){ if (!isPhone() && SHOP.pageId) return `https://www.facebook.com/messages/t/${SHOP.pageId}/?text=${encodeURIComponent(text)}`;
@@ -1237,7 +1248,7 @@
       const img = p && p.images && p.images[0];
       return `<div class="ci ${ok ? '' : 'gone'}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<img alt="">'}
         <div><h3>${esc(p ? p.name : x.id)}</h3><div class="cc">รหัส ${esc(x.id)}</div>
-        <div class="pr num">${ok ? S.price(p.price * x.n) : 'สินค้านี้ขายแล้ว'}</div>
+        <div class="pr num">${ok ? (offPct(p) ? `<s class="was">${S.price(p.was * x.n)}</s> ${S.price(p.price * x.n)} <em class="off">-${offPct(p)}%</em>` : S.price(p.price * x.n)) : 'สินค้านี้ขายแล้ว'}</div>
         ${ok && !shared && (p.qty || 1) > 1 ? `<div class="qty" role="group" aria-label="จำนวน"><button type="button" data-q="-1" data-id="${esc(x.id)}" aria-label="ลดจำนวน">−</button><span>${x.n} / ${p.qty} ${p.unit || 'ผืน'}</span><button type="button" data-q="1" data-id="${esc(x.id)}" aria-label="เพิ่มจำนวน">+</button></div>` : (ok && x.n > 1 ? `<div class="cc">${x.n} ${p.unit || 'ผืน'}</div>` : '')}</div>
         ${shared ? '' : `<button class="rm" type="button" data-rm="${esc(x.id)}">ลบ</button>`}</div>`; }).join('');
     $('#cartCount').textContent = `${n} ชิ้น`; $('#cartTotal').textContent = S.price(tot);
@@ -1294,7 +1305,7 @@
     const name = (sub ? sub + (lay ? ' ' + lay : '') : head) + (i.color_main ? ' สี' + i.color_main : '') + set;
     const post = String(i.post || '').trim();
     return {
-      id: i.code, name, category: cat, unit, price: Number(i.price) || 0, status: 'available',
+      id: i.code, name, category: cat, unit, price: Number(i.sale_price) || Number(i.price) || 0, was: i.sale_price ? Number(i.price) || 0 : 0, saleName: i.sale_name || '', saleEnds: i.sale_ends || '', status: 'available',
       qty: Number(i.qty) || 1, short: (Number(i.qty) > 1 ? `ราคา${unit}ละ ${S.price(i.price)} มี ${i.qty} ${unit} ซื้อ${unit}เดียวหรือทั้งชุดก็ได้ ` : '') + (post.split('\n')[0] || [i.tech, i.silk].filter(Boolean).join(' ')),
       details: post || [i.tech, i.dye, (i.suits || []).length ? 'เหมาะสำหรับ ' + i.suits.join(' ') : ''].filter(Boolean).join('\n'),
       material: fabric ? [i.silk, i.tech, i.dye].filter(x => x && x !== 'ไม่ระบุ').join(' ') : 'ไหมแท้', subtype: i.subtype || '', detail: i.detail || '', size: i.size || '', color: i.color_main || '', weaver: '',
