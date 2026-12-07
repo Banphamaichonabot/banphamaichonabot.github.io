@@ -1000,7 +1000,7 @@
   }
 
   function render(){
-    const l = list(), grid = $('#grid');
+    let l = list(); const grid = $('#grid');
     if (!l.length){ grid.innerHTML = `<div class="empty" style="grid-column:1/-1">ยังไม่มีสินค้าในหมวดนี้ กรุณาเลือกหมวดอื่นหรือติดต่อร้าน</div>`; return; }
     const total = l.length; if (!allOn) l = l.slice(0, HOME_N);
     const ab = $('#allBtn'); if (ab) ab.textContent = `ดูสินค้าทั้งหมด (${ALL.filter(p => p.status !== 'sold').length})`;
