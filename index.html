@@ -132,11 +132,14 @@
   .tiles::-webkit-scrollbar{display:none}
   .tiles .tile{flex:0 0 min(84%,420px);scroll-snap-align:start;background:var(--tbg,var(--bg-2));transition:background-color .6s var(--ease)}
   html[data-theme="dark"] .tiles .tile{background:var(--tbg-d,var(--bg-2))}
-  .tiles .tile .links{gap:12px;align-items:center}
-  .tiles .tile .links .det{color:var(--ink);font-weight:500;opacity:.8}
-  .tiles .tile .links .det:hover{opacity:1}
-  .tiles .tile .links .buy{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border-radius:999px;background:var(--brand);color:#fff;font-size:15px;font-weight:600;transition:background .2s}
+  .tiles .tile .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,360px);margin-top:20px}
+  .tiles .tile .links a{display:flex;align-items:center;justify-content:center;height:42px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none}
+  .tiles .tile .links a::after{content:none}
+  .tiles .tile .links .det{color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 35%,transparent);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+  .tiles .tile .links .det:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .tiles .tile .links .buy{background:var(--brand);color:#fff}
   .tiles .tile .links .buy:hover{background:var(--brand-hover)}
+  @media (max-width:420px){.tiles .tile .links a{font-size:14px;padding:0 10px}}
   @media (max-width:820px){.tiles{padding:12px 16px 18px;scroll-padding:0 16px}}
   .newtag{position:absolute;top:20px;left:20px;z-index:2;background:var(--brand);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.02em;padding:4px 12px;border-radius:6px}
   .newdots{display:flex;justify-content:center;gap:7px;padding:2px 0 6px}.newdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--rule);cursor:pointer;transition:width .3s var(--ease),background .3s}
@@ -157,6 +160,10 @@
   /* ร้าน */
   .shop{background:var(--bg-2)}
   .seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
+  .cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule);margin-bottom:18px}.cats::-webkit-scrollbar{display:none}
+  .cats button{flex:none;border:0;background:none;padding:10px 14px 12px;font-size:16px;font-weight:500;color:var(--ink-2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .cats button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--brand)}
+  .cats button .n{font-size:13px;color:var(--ink-2);margin-left:4px}
   .chip{height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--card);cursor:pointer;font-size:14px;color:var(--ink);box-shadow:0 0 0 1px var(--rule) inset;transition:background .2s,color .2s,box-shadow .2s}
   .chip:hover{box-shadow:0 0 0 1px var(--ink-2) inset}
   .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
@@ -456,7 +463,7 @@
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/logo.jpg" alt="">บ้านผ้าไหมชนบท</a>
     <nav aria-label="เมนูหลัก">
-      <a href="#shop">ผ้าทั้งหมด</a>
+      <a href="#shop">สินค้าทั้งหมด</a>
       <a href="#story">เรื่องของเรา</a>
       <a href="#history">ประวัติผ้าไหมชนบท</a>
       <a href="#how">วิธีซื้อ</a>
@@ -499,11 +506,12 @@
 
   <section id="shop" class="shop" style="margin-top:110px">
     <div class="wrap">
-      <div class="head"><h2>ผ้าทั้งหมด <span>ผ้าทอมือส่วนใหญ่มีเพียงผืนเดียว สอบถามหรือสั่งซื้อได้ผ่าน Messenger</span></h2></div>
+      <div class="head"><h2>สินค้าทั้งหมด <span>ผ้าทอมือส่วนใหญ่มีเพียงผืนเดียว สอบถามหรือสั่งซื้อได้ผ่าน Messenger</span></h2></div>
+      <div class="cats" id="catChips" role="group" aria-label="หมวดสินค้า"></div>
       <div class="seg" role="group" aria-label="กรองสินค้า">
         <div id="chips" style="display:contents"></div>
         <span class="spacer"></span>
-        <select id="cat" aria-label="หมวดหมู่"></select>
+        <select id="cat" aria-label="หมวดหมู่" hidden></select>
         <select id="sort" aria-label="เรียงลำดับ">
           <option value="new">ลงล่าสุด</option>
           <option value="low">ราคาต่ำไปสูง</option>
@@ -685,7 +693,7 @@
     <div class="fcols">
       <div class="fb"><img src="assets/logo.jpg" alt=""><div><b>บ้านผ้าไหมชนบท</b><span id="faddr"></span></div></div>
       <div><b>ติดตาม</b><a class="js-fb" href="#" target="_blank" rel="noopener">Facebook</a><br><a class="js-tiktok" href="#" target="_blank" rel="noopener">TikTok @home.silk_ch</a></div>
-      <div><b>สินค้า</b><a href="#shop">ผ้าทั้งหมด</a><br><a href="#how">วิธีซื้อ</a><br><a href="#finder">ค้นหาลายผ้าจากรูป</a><br><a href="#faq">คำถาม</a></div>
+      <div><b>สินค้า</b><a href="#shop">สินค้าทั้งหมด</a><br><a href="#how">วิธีซื้อ</a><br><a href="#finder">ค้นหาลายผ้าจากรูป</a><br><a href="#faq">คำถาม</a></div>
       <div id="extraContact"><b>ติดต่อ</b><a class="js-chat" href="#" target="_blank" rel="noopener">Messenger</a></div>
     </div>
     <div class="legal">
@@ -827,8 +835,8 @@
       ${isNew(p) ? '<span class="newtag">ใหม่</span>' : ''}
       <span class="kick ${st.cls}">${st.label}</span>
       <h3>${esc(p.name)}</h3>
-      <p class="num">${S.price(p.price)}${p.qty > 1 ? ' / ผืน' : ''}</p>
-      <div class="links"><a class="more det" href="#p/${encodeURIComponent(p.id)}">ดูรายละเอียด</a><a class="buy js-chat" href="${esc(chat)}" target="_blank" rel="noopener">${p.status === 'reserve' ? 'จองผ่าน Messenger' : 'สั่งซื้อผ่าน Messenger'}</a></div>
+      <p class="num">${S.price(p.price)}${p.qty > 1 ? ' / ' + (p.unit || 'ผืน') : ''}</p>
+      <div class="links"><a class="det" href="#p/${encodeURIComponent(p.id)}">ดูรายละเอียด</a><a class="buy js-chat" href="${esc(chat)}" target="_blank" rel="noopener">${p.status === 'reserve' ? 'จองสินค้า' : 'สั่งซื้อ'}</a></div>
       <div class="cloth">${media(p, 0)}</div>
     </div>`;
   }).join('');
@@ -894,7 +902,10 @@
   }).join('');
   const cats = [...new Set(ALL.map(p => p.category).filter(Boolean))];
   $('#cat').innerHTML = `<option value="all">ทุกหมวด</option>` + cats.map(c => `<option>${esc(c)}</option>`).join('');
-  $('#cat').style.display = cats.length < 2 ? 'none' : '';
+  const ORDER = ['ผ้ามัดหมี่','ผ้าผืน','เสื้อผ้า','กระเป๋า','ของที่ระลึก'];
+  const cs = ORDER.filter(c => cats.includes(c)).concat(cats.filter(c => !ORDER.includes(c)));
+  $('#catChips').innerHTML = cs.length < 2 ? '' : [['all','ทั้งหมด'], ...cs.map(c => [c, c])].map(([k, l]) => `<button type="button" data-c="${esc(k)}" aria-pressed="${k === fCat}">${esc(l)}<span class="n">${k === 'all' ? ALL.length : ALL.filter(p => p.category === k).length}</span></button>`).join('');
+  $('#catChips').hidden = cs.length < 2;
   }
   buildFilters();
   $('#chips').addEventListener('click', e => {
@@ -904,6 +915,7 @@
     render();
   });
   $('#cat').onchange = e => { fCat = e.target.value; render(); };
+  $('#catChips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; fCat = b.dataset.c; $('#catChips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
   $('#sort').onchange = e => { sort = e.target.value; render(); };
 
   function list(){
@@ -946,11 +958,11 @@
     $('#dCode').innerHTML = `${esc(p.id)}<span class="st ${st.cls}">${st.label}</span>`;
     $('#dTitle').textContent = p.name;
     const q = p.qty > 1 ? p.qty : 1;
-    $('#dPrice').textContent = q > 1 ? S.price(p.price) + ' / ผืน' : S.price(p.price);
+    $('#dPrice').textContent = q > 1 ? S.price(p.price) + ' / ' + (p.unit || 'ผืน') : S.price(p.price);
     current_n = 1;
     const pick = $('#dPick');
     pick.hidden = q < 2 || p.status === 'sold';
-    pick.innerHTML = q < 2 ? '' : [1, q].map(n => `<button type="button" data-n="${n}" aria-pressed="${n===1}"><b>${n===1?'1 ผืน':'ทั้งชุด '+n+' ผืน'}</b>${S.price(p.price*n)}</button>`).join('');
+    pick.innerHTML = q < 2 ? '' : [1, q].map(n => `<button type="button" data-n="${n}" aria-pressed="${n===1}"><b>${n===1?'1 '+(p.unit||'ผืน'):'ทั้งชุด '+n+' '+(p.unit||'ผืน')}</b>${S.price(p.price*n)}</button>`).join('');
     pick.onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; current_n = +b.dataset.n; pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#dBuy').href = buyUrl(p); };
     $('#dShort').textContent = p.short || '';
     const specs = [['หมวด',p.category],['วัสดุ',p.material],['ขนาด',p.size],['สี',p.color],['ช่างทอ',p.weaver]].filter(r => r[1]);
@@ -1061,12 +1073,16 @@
   const STOCK_IMG = p => 'https://hokoxlnjplkaxufsutsl.supabase.co/storage/v1/object/public/silk/' + String(p).split('/').map(encodeURIComponent).join('/');
   function fromStock(i){
     const mudmee = /มัดหมี่/.test(i.tech || '');
-    const set = Number(i.qty) > 1 ? ` (มี ${i.qty} ผืน)` : '';
-    const name = (i.pattern ? 'ผ้าไหมลาย' + String(i.pattern).replace(/^ลาย/, '') : mudmee ? 'ผ้าไหมมัดหมี่' : 'ผ้าไหมทอมือ') + (i.color_main ? ' สี' + i.color_main : '') + set;
+    const cat = i.category || (mudmee ? 'ผ้ามัดหมี่' : 'ผ้าผืน'), fabric = cat === 'ผ้ามัดหมี่' || cat === 'ผ้าผืน';
+    const unit = fabric ? 'ผืน' : 'ชิ้น';
+    const set = Number(i.qty) > 1 ? ` (มี ${i.qty} ${unit})` : '';
+    const lay = i.pattern ? 'ลาย' + String(i.pattern).replace(/^ลาย/, '') : '';
+    const head = fabric ? (lay ? 'ผ้าไหม' + lay : mudmee ? 'ผ้าไหมมัดหมี่' : 'ผ้าไหมทอมือ') : ({'เสื้อผ้า':'เสื้อผ้าไหม','กระเป๋า':'กระเป๋าผ้าไหม','ของที่ระลึก':'ของที่ระลึกผ้าไหม'}[cat] || cat) + (lay ? ' ' + lay : '');
+    const name = head + (i.color_main ? ' สี' + i.color_main : '') + set;
     const post = String(i.post || '').trim();
     return {
-      id: i.code, name, category: mudmee ? 'ผ้ามัดหมี่' : 'ผ้าผืน', price: Number(i.price) || 0, status: 'available',
-      qty: Number(i.qty) || 1, short: (Number(i.qty) > 1 ? `ราคาผืนละ ${S.price(i.price)} มี ${i.qty} ผืน ซื้อผืนเดียวหรือทั้งชุดก็ได้ ` : '') + (post.split('\n')[0] || [i.tech, i.silk].filter(Boolean).join(' ')),
+      id: i.code, name, category: cat, unit, price: Number(i.price) || 0, status: 'available',
+      qty: Number(i.qty) || 1, short: (Number(i.qty) > 1 ? `ราคา${unit}ละ ${S.price(i.price)} มี ${i.qty} ${unit} ซื้อ${unit}เดียวหรือทั้งชุดก็ได้ ` : '') + (post.split('\n')[0] || [i.tech, i.silk].filter(Boolean).join(' ')),
       details: post || [i.tech, i.dye, (i.suits || []).length ? 'เหมาะสำหรับ ' + i.suits.join(' ') : ''].filter(Boolean).join('\n'),
       material: [i.silk, i.tech, i.dye].filter(Boolean).join(' '), size: i.size || '', color: i.color_main || '', weaver: '',
       pattern: mudmee ? 'mudmee' : 'gold', patName: i.pattern || '', created: i.created_at || '', images: [i.img_path, ...(i.extra_paths || [])].filter(Boolean).map(STOCK_IMG), tiktok: '', _stock: true
