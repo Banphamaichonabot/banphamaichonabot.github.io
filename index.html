@@ -51,7 +51,7 @@
   .theme-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   @media (max-width:1060px){.nav .theme-btn{margin-left:auto}.nav .theme-btn + .pill{margin-left:6px}}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth;scrollbar-gutter:stable;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
   h1,h2,h3{margin:0;font-weight:600;line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
   p{margin:0}
@@ -1672,7 +1672,15 @@
   b.addEventListener('click',function(){var v=silkTheme.get(),n=ORDER[(ORDER.indexOf(v)+1)%3];silkTheme.set(n);draw();say('สีหน้าเว็บ: '+N[n])});
   draw();
   // เปิดหน้าเว็บ (หรือเปิดจากลิงก์ผ้าในแชท) ให้อยู่บนสุด
-  var h=location.hash,moved=false;['touchstart','wheel','keydown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});var top=function(){if(moved)return;var h2=location.hash;if(h2&&h2.indexOf('#p/')!==0)return;var de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';window.scrollTo(0,0);de.scrollTop=0;document.body.scrollTop=0;de.style.scrollBehavior=sb};
+  var h=location.hash,moved=false;
+  // รีเฟรชหน้า: ถ้าลิงก์ค้าง #ส่วนต่างๆ (จากการกดเมนู) ให้ล้างทิ้งแล้วกลับขึ้นบนสุด
+  var ROUTE=/^#(p\/|finder$|all$|order=|cart=)/;
+  try{var nv=performance.getEntriesByType('navigation')[0];if(nv&&nv.type==='reload'&&h&&!ROUTE.test(h)){history.replaceState(null,'',location.pathname+location.search);h=''}}catch(_){}
+  // กดเมนูไปส่วนต่างๆ: เลื่อนไปนุ่มๆ โดยไม่ต่อ # ท้ายลิงก์ (รีเฟรชแล้วจะไม่เด้งลงไป)
+  document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var href=a.getAttribute('href');
+    if(href.length<2||ROUTE.test(href)||document.body.classList.contains('fd-mode')||document.body.classList.contains('all-mode'))return;var el=document.getElementById(href.slice(1));if(!el||el.closest('#sheet,#cart,#srch'))return;
+    e.preventDefault();if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    if(location.hash&&!ROUTE.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});['touchstart','wheel','keydown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});var top=function(){if(moved)return;var h2=location.hash;if(h2&&h2.indexOf('#p/')!==0)return;var de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';window.scrollTo(0,0);de.scrollTop=0;document.body.scrollTop=0;de.style.scrollBehavior=sb};
   if(!h||h.indexOf('#p/')===0){top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',function(){top();setTimeout(top,350);setTimeout(top,1200)},{once:true})}
   // แอป Messenger/Safari บน iPhone เก็บหน้าเดิมไว้ในหน่วยความจำ เปิดลิงก์เดิมซ้ำจะได้หน้าเดิมที่เลื่อนค้างไว้: ให้กลับขึ้นบนสุด
   addEventListener('pageshow',function(e){if(e.persisted){moved=false;top()}});
