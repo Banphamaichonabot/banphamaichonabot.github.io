@@ -472,11 +472,28 @@
   .fd-main.done .fd-side{display:block}
   .fd-side > *{animation:fdSideIn .7s cubic-bezier(.32,.72,0,1) .18s both}
   @keyframes fdSideIn{from{opacity:0;transform:translateX(40px)}}
-  .fd-side .fd-top{flex-direction:column;align-items:flex-start;gap:18px;background:none;padding:0;border-radius:0}
-  .fd-side .fd-ring{width:150px;height:150px}.fd-side .fd-ring b{width:124px;height:124px;font-size:34px}
-  .fd-side .fd-top small{font-size:16px}.fd-side .fd-top h3{font-size:clamp(30px,4vw,44px)}
-  .fd-side .fd-note{font-size:13px;color:var(--ink-2);margin:18px 0 0}
-  @media (max-width:820px){.fd-main.done{grid-template-columns:1fr;max-width:520px;gap:28px}.fd-side .fd-top{align-items:center;text-align:center}.fd-side .fd-alt{justify-content:center}.fd-side .fd-note{text-align:center}}
+  .fd-main.done{align-items:center}
+  .fd-frame{width:min(100%,calc(66vh * var(--r,1.3333)));margin:0 auto}
+  .fd-card{background:var(--bg-2);border-radius:28px;padding:30px 30px 28px}
+  .fd-k{font-size:15px;color:var(--ink-2)}
+  .fd-card h3{font-size:clamp(30px,3.6vw,42px);line-height:1.15;margin:4px 0 14px}
+  .fd-conf{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+  .fd-conf span{font-size:15px;font-weight:600;padding:4px 12px;border-radius:980px;background:var(--bg);color:var(--ink-2)}
+  .fd-conf.hi span{color:#1d7a3a}.fd-conf.mid span{color:var(--note-ink)}.fd-conf.lo span{color:var(--brand)}
+  .fd-conf b{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .fd-bars{display:grid;gap:10px;padding:18px 0}
+  .fd-row{display:grid;grid-template-columns:minmax(0,9em) 1fr 3.2em;gap:12px;align-items:center;font-size:14px;color:var(--ink-2)}
+  .fd-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fd-row b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+  .fd-row i{height:8px;border-radius:8px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+  .fd-row em{display:block;height:100%;width:0;border-radius:8px;background:color-mix(in srgb,var(--ink) 30%,transparent);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .fd-row.top{color:var(--ink)}.fd-row.top em{background:var(--brand)}
+  .fd-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0 4px;border-top:1px solid var(--rule)}
+  .fd-facts > div{background:var(--bg);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+  .fd-facts small{font-size:12.5px;color:var(--ink-2)}.fd-facts b{font-size:20px;font-weight:600;min-height:28px;display:flex;align-items:center}.fd-facts span{font-size:13px;color:var(--ink-2)}
+  .fd-sw{display:inline-block;width:44px;height:24px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .fd-go{margin-top:18px;width:100%;justify-content:center}
+  .fd-side .fd-note{font-size:13px;color:var(--ink-2);margin:12px 4px 0}
+  @media (max-width:820px){.fd-main.done{grid-template-columns:1fr;max-width:520px;gap:28px}.fd-side .fd-note{text-align:center}.fd-card{padding:24px 20px}}
   .fd-drop{display:block;cursor:pointer}
   .fd-frame{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:28px;background:var(--bg-2);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,aspect-ratio .4s cubic-bezier(.2,.7,.2,1)}
   .fd-drop:hover .fd-frame,.fd-drop.over .fd-frame{transform:scale(1.015);box-shadow:0 18px 40px rgba(0,0,0,.10)}
@@ -515,7 +532,7 @@
   .fd-again{display:block;margin:28px auto 0;width:max-content}
   @media (max-width:560px){.fd-top{flex-direction:column;text-align:center}.fd-alt{justify-content:center}.fd-btns label{min-width:0;flex:1}}
   .fd-res:empty{display:none}
-  @media (prefers-reduced-motion:reduce){.fd-side > *,.fd-idle svg,.fd-frame.busy .fd-scan,.fd-res > *,.fd-sim a,.fd-frame img{animation:none}}
+  @media (prefers-reduced-motion:reduce){.fd-row em{transition:none}.fd-side > *,.fd-idle svg,.fd-frame.busy .fd-scan,.fd-res > *,.fd-sim a,.fd-frame img{animation:none}}
   @media (max-width:1060px){.nav .srch-btn{margin-left:auto}.nav .srch-btn + .theme-btn{margin-left:0}}
   /* ค้นหา: แผงเลื่อนลงจากด้านบนแบบ apple.com ฉากหลังค่อยๆ มัวลง เนื้อหาค่อยๆ ไหลเข้ามา */
   .srch{position:fixed;inset:52px 0 0;z-index:80;overflow:hidden;background:rgba(0,0,0,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .4s ease,backdrop-filter .4s ease,-webkit-backdrop-filter .4s ease}
@@ -1420,7 +1437,7 @@
   const pct=p=>Math.round(p*100)+'%', fmt=n=>'฿'+Number(n||0).toLocaleString('en-US');
   // สีเฉลี่ยกลางรูป -> Lab
   function lab(img){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d',{willReadFrequently:true});const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,m=Math.min(w,h)*.6;
-    x.drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;
+    x.drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;lab.rgb=[r/n,g/n,b/n].map(Math.round);
     const f=v=>{v/=255;return v>.04045?Math.pow((v+.055)/1.055,2.4):v/12.92},R=f(r/n),G=f(g/n),B=f(b/n);
     let X=(R*.4124+G*.3576+B*.1805)/.95047,Y=R*.2126+G*.7152+B*.0722,Z=(R*.0193+G*.1192+B*.9505)/1.08883;const t=v=>v>.008856?Math.cbrt(v):7.787*v+16/116;X=t(X);Y=t(Y);Z=t(Z);
     return [116*Y-16,500*(X-Y),200*(Y-Z)]}
@@ -1436,17 +1453,30 @@
     st.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${k})`},{transformOrigin:'0 0',transform:'none'}],{duration:700,easing:'cubic-bezier(.32,.72,0,1)'})}
   async function run(file){
     const res=$('#fdRes'),side=$('#fdSide'),main=$('#fdMain'),ph=$('#fdPh'),url=URL.createObjectURL(file);
-    ph.querySelectorAll('img').forEach(x=>x.remove());const im=document.createElement('img');im.onload=()=>{const r=im.naturalWidth/im.naturalHeight;if(r)ph.style.aspectRatio=String(Math.max(.75,Math.min(1.78,r)))};im.src=url;im.alt='รูปผ้าที่เลือก';ph.appendChild(im);ph.querySelector('.fd-idle').hidden=true;ph.classList.add('busy');
+    ph.querySelectorAll('img').forEach(x=>x.remove());const im=document.createElement('img');im.onload=()=>{const r=im.naturalWidth/im.naturalHeight;if(r){const k=Math.max(.56,Math.min(1.78,r));ph.style.aspectRatio=String(k);ph.style.setProperty('--r',k)}};im.src=url;im.alt='รูปผ้าที่เลือก';ph.appendChild(im);ph.querySelector('.fd-idle').hidden=true;ph.classList.add('busy');
     const wait='<p class="fd-msg">กำลังดูลายผ้า… ครั้งแรกอาจใช้เวลาสักครู่</p>';
     if(main.classList.contains('done')){side.innerHTML=wait;res.innerHTML=''}else res.innerHTML=wait;
     try{
       const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img),t=r.model[0],sure=t.p>=0.45;
-      let html=`<div class="fd-top"><div class="fd-ring" style="--p:0"><b>${pct(t.p)}</b></div><div><small>${sure?'น่าจะเป็น':'ใกล้เคียงที่สุด'}</small><h3>${esc(/^ลาย/.test(t.pattern)?t.pattern:'ลาย'+t.pattern)}</h3>
-        <div class="fd-alt">${r.model.slice(1,3).filter(x=>x.p>=0.05).map(x=>`<span>${esc(x.pattern)} ${pct(x.p)}</span>`).join('')}</div>
-        ${sure?'':'<p class="fd-warn">ยังไม่แน่ใจนัก ลายนี้อาจยังไม่มีในระบบ ลองถ่ายใหม่ให้เห็นลายเต็มกรอบ</p>'}</div></div>`;
-      side.innerHTML=html+'<p class="fd-note">ผลนี้เป็นการประเมินเบื้องต้น สอบถามร้านเพื่อยืนยันได้</p>';fdFlip(main,true);
+      const nm=x=>/^ลาย/.test(x)?x:'ลาย'+x,bare=x=>String(x||'').replace(/^ลาย/,'');
+      const lv=t.p>=.7?['สูง','hi']:t.p>=.45?['ปานกลาง','mid']:['ต่ำ','lo'];
+      const same=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&bare(p.patName)===bare(t.pattern));
+      const pr=same.map(p=>+p.price).filter(Boolean),rng=pr.length?(Math.min(...pr)===Math.max(...pr)?fmt(pr[0]):fmt(Math.min(...pr))+' – '+fmt(Math.max(...pr))):'';
+      const [cr,cg,cb]=lab.rgb||[180,160,170];
+      let html=`<div class="fd-card">
+        <small class="fd-k">${sure?'น่าจะเป็น':'ใกล้เคียงที่สุด'}</small>
+        <h3>${esc(nm(t.pattern))}</h3>
+        <div class="fd-conf ${lv[1]}"><span>ความมั่นใจ${lv[0]}</span><b>${pct(t.p)}</b></div>
+        <div class="fd-bars">${r.model.slice(0,3).filter((x,i)=>!i||x.p>=.03).map((x,i)=>`<div class="fd-row${i?'':' top'}"><span>${esc(nm(x.pattern))}</span><i><em data-w="${Math.round(x.p*100)}"></em></i><b>${pct(x.p)}</b></div>`).join('')}</div>
+        <div class="fd-facts">
+          <div><small>ในร้านตอนนี้</small><b>${same.length?same.length+' ผืน':'ยังไม่มี'}</b>${rng?`<span>${rng}</span>`:''}</div>
+          <div><small>โทนสีในรูป</small><b><i class="fd-sw" style="background:rgb(${cr},${cg},${cb})"></i></b><span>ใช้หาผืนสีใกล้กัน</span></div>
+        </div>
+        ${sure?'':'<p class="fd-warn">ยังไม่แน่ใจนัก ลายนี้อาจยังไม่มีในระบบ ลองถ่ายใหม่ให้เห็นลายเต็มกรอบ</p>'}
+        <a class="pill fd-go" href="#fdRes">ดูผืนที่คล้ายกัน</a>
+      </div>`;
+      side.innerHTML=html+'<p class="fd-note">ผลนี้เป็นการประเมินเบื้องต้น สอบถามร้านเพื่อยืนยันได้</p>';fdFlip(main,true);setTimeout(()=>side.querySelectorAll('.fd-row em').forEach((e,i)=>setTimeout(()=>e.style.width=e.dataset.w+'%',i*120)),350);side.querySelector('.fd-go').onclick=e=>{e.preventDefault();$('#fdRes').scrollIntoView({behavior:'smooth',block:'start'})};
       res.innerHTML='<h4>ผืนในร้านที่คล้ายกัน</h4><div id="fdSim"><p class="fd-msg">กำลังหาผืนที่คล้ายกัน…</p></div>';
-      requestAnimationFrame(()=>{const ring=side.querySelector('.fd-ring');let v=0;const to=Math.round(t.p*100),st=performance.now();const step=n=>{v=Math.min(to,Math.round(to*Math.min(1,(n-st)/900)));ring.style.setProperty('--p',v);if(v<to)requestAnimationFrame(step)};requestAnimationFrame(step)});
       const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&(p.images||[]).length);
       if(!items.length){$('#fdSim').innerHTML='<p class="fd-msg">ขณะนี้ยังไม่มีสินค้าให้เทียบ ติดต่อร้านได้เลย</p>';return}
       const top=t.pattern,out=[];
