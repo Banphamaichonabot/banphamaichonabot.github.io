@@ -1058,7 +1058,7 @@
     pick.innerHTML = q < 2 ? '' : [1, q].map(n => `<button type="button" data-n="${n}" aria-pressed="${n===1}"><b>${n===1?'1 '+(p.unit||'ผืน'):'ทั้งชุด '+n+' '+(p.unit||'ผืน')}</b>${S.price(p.price*n)}</button>`).join('');
     pick.onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; current_n = +b.dataset.n; pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#dBuy').href = buyUrl(p); };
     $('#dShort').textContent = p.short || '';
-    const specs = [['หมวด',p.category],['วัสดุ',p.material],['ขนาด',p.size],['สี',p.color],['ช่างทอ',p.weaver]].filter(r => r[1]);
+    const specs = [['หมวด',p.category],['ชนิด',p.subtype],['รายละเอียด',p.detail],['วัสดุ',p.material],['ขนาด',p.size],['สี',p.color],['ช่างทอ',p.weaver]].filter(r => r[1]);
     $('#dSpecs').innerHTML = specs.map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
     $('#dSpecs').style.display = specs.length ? '' : 'none';
     $('#dDesc').innerHTML = (p.details||'').split(/\n+/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
@@ -1181,17 +1181,18 @@
   function fromStock(i){
     const mudmee = /มัดหมี่/.test(i.tech || '');
     const cat = catName(i.category), fabric = cat === 'ผ้าไหม';
-    const unit = fabric ? 'ผืน' : 'ชิ้น';
+    const unit = fabric ? 'ผืน' : ({'เสื้อผ้า':'ตัว','กระเป๋า':'ใบ'}[cat] || 'ชิ้น');
     const set = Number(i.qty) > 1 ? ` (มี ${i.qty} ${unit})` : '';
     const lay = i.pattern ? 'ลาย' + String(i.pattern).replace(/^ลาย/, '') : '';
     const head = fabric ? (lay ? 'ผ้าไหม' + lay : mudmee ? 'ผ้าไหมมัดหมี่' : 'ผ้าไหมทอมือ') : ({'เสื้อผ้า':'เสื้อผ้าไหม','กระเป๋า':'กระเป๋าผ้าไหม','ของที่ระลึก':'ของที่ระลึกผ้าไหม'}[cat] || cat) + (lay ? ' ' + lay : '');
-    const name = head + (i.color_main ? ' สี' + i.color_main : '') + set;
+    const st = String(i.subtype || '').trim(), sub = !fabric && st && st !== 'อื่นๆ' ? ({'เสื้อผ้า': st + 'ผ้าไหม', 'กระเป๋า': 'กระเป๋า' + st.replace(/^กระเป๋า/, '') + 'ผ้าไหม', 'ของที่ระลึก': st + 'ผ้าไหม'}[cat] || '') : '';
+    const name = (sub ? sub + (lay ? ' ' + lay : '') : head) + (i.color_main ? ' สี' + i.color_main : '') + set;
     const post = String(i.post || '').trim();
     return {
       id: i.code, name, category: cat, unit, price: Number(i.price) || 0, status: 'available',
       qty: Number(i.qty) || 1, short: (Number(i.qty) > 1 ? `ราคา${unit}ละ ${S.price(i.price)} มี ${i.qty} ${unit} ซื้อ${unit}เดียวหรือทั้งชุดก็ได้ ` : '') + (post.split('\n')[0] || [i.tech, i.silk].filter(Boolean).join(' ')),
       details: post || [i.tech, i.dye, (i.suits || []).length ? 'เหมาะสำหรับ ' + i.suits.join(' ') : ''].filter(Boolean).join('\n'),
-      material: [i.silk, i.tech, i.dye].filter(Boolean).join(' '), size: i.size || '', color: i.color_main || '', weaver: '',
+      material: fabric ? [i.silk, i.tech, i.dye].filter(x => x && x !== 'ไม่ระบุ').join(' ') : 'ไหมแท้', subtype: i.subtype || '', detail: i.detail || '', size: i.size || '', color: i.color_main || '', weaver: '',
       pattern: mudmee ? 'mudmee' : 'gold', patName: i.pattern || '', created: i.created_at || '', images: [i.img_path, ...(i.extra_paths || [])].filter(Boolean).map(STOCK_IMG), tiktok: '', _stock: true
     };
   }
