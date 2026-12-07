@@ -622,6 +622,53 @@
   .salebadge{position:absolute;left:10px;top:10px;z-index:2;background:#d70015;color:#fff;font-weight:700;font-size:13px;border-radius:980px;padding:3px 9px}
   .salebar{display:block;margin-top:6px;font-size:14px;font-weight:500;color:#d70015}
   #catChips button[data-c="sale"]{color:#d70015}
+  /* รีวิว */
+  .rv{padding-top:56px;padding-bottom:20px}
+  .rv-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.rv-head h2{margin:0;flex:1 1 auto}
+  .rv-score{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink-2)}.rv-score b{font-size:22px;color:var(--ink)}
+  .rv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .rv-card{background:var(--bg-2);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px}
+  .rv-card .st{color:#e0a100;letter-spacing:2px;font-size:15px}.rv-card p{margin:0;line-height:1.6;white-space:pre-line}
+  .rv-card .who{font-size:13.5px;color:var(--ink-2);margin-top:auto}.rv-card .who a{color:var(--brand)}
+  .rv-card .rep{font-size:14px;background:var(--bg);border-radius:12px;padding:10px 12px;color:var(--ink-2)}.rv-card .rep b{color:var(--ink)}
+  .rv-empty{grid-column:1/-1;text-align:center;color:var(--ink-2);background:var(--bg-2);border-radius:18px;padding:30px 20px;margin:0}
+  .rv-more{grid-column:1/-1;justify-self:center}
+  .rv-dlg{border:0;border-radius:22px;padding:0;width:min(460px,calc(100% - 28px));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+  .rv-dlg::backdrop{background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .rv-dlg form{display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px}
+  .rv-dh{display:flex;align-items:center;justify-content:space-between}.rv-dh h3{margin:0;font-size:21px}
+  .rv-dlg label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-2)}
+  .rv-dlg input,.rv-dlg textarea,.co input,.co textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg-2);border:1px solid transparent;border-radius:12px;padding:11px 13px;resize:vertical}
+  .rv-dlg input:focus,.rv-dlg textarea:focus,.co input:focus,.co textarea:focus{outline:none;border-color:var(--brand)}
+  .rv-stars{display:flex;gap:4px}.rv-stars button{border:0;background:none;font-size:34px;line-height:1;color:color-mix(in srgb,var(--ink) 18%,transparent);cursor:pointer;padding:0 2px;transition:transform .15s}
+  .rv-stars button.on{color:#e0a100}.rv-stars button:hover{transform:scale(1.12)}
+  .rv-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .rv-err{color:var(--brand);font-size:14px;margin:0;min-height:0}.rv-err:empty{display:none}
+  .rv-fine{font-size:12.5px;color:var(--ink-2);margin:0;text-align:center}
+  .rv-dlg .pill{justify-content:center;min-height:48px}
+  /* ชำระเงินในเว็บ */
+  .co-go{justify-content:center;min-height:50px;margin-bottom:8px}
+  .co{position:absolute;inset:0;background:var(--bg);z-index:3;display:flex;flex-direction:column;overflow:auto;animation:coIn .35s cubic-bezier(.32,.72,0,1)}
+  @keyframes coIn{from{transform:translateX(30px);opacity:0}}
+  .co[hidden]{display:none}
+  .co-h{display:flex;align-items:center;gap:10px;padding:18px 20px 10px}.co-h h3{margin:0;font-size:20px;flex:1}
+  .co-b{padding:6px 20px 24px;display:flex;flex-direction:column;gap:12px}
+  .co label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-2)}
+  .co .sum{background:var(--bg-2);border-radius:14px;padding:12px 14px;font-size:14px;display:grid;gap:4px}
+  .co .sum div{display:flex;justify-content:space-between;gap:10px}.co .sum .t{font-weight:700;font-size:17px;border-top:1px solid var(--rule);padding-top:8px;margin-top:4px}
+  .co .pol{font-size:13px;color:var(--ink-2);background:var(--bg-2);border-radius:12px;padding:10px 12px}.co .pol a{color:var(--brand)}
+  .co .chk{flex-direction:row;align-items:flex-start;gap:10px;color:var(--ink)}.co .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand)}
+  .co .pill{justify-content:center;min-height:50px}
+  .co label.pill{flex-direction:row;color:#fff;font-size:17px;align-items:center}.co label.pill.ghost{color:var(--brand)}
+  .co .err{color:var(--brand);font-size:14px;margin:0}.co .err:empty{display:none}
+  .co .qr{background:#fff;border-radius:18px;padding:16px;display:grid;place-items:center;gap:6px;color:#111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .co .qr svg{width:min(240px,70vw);height:auto}.co .qr .pp{font-weight:700;color:#0e3c6e;letter-spacing:.02em}
+  .co .amt{text-align:center;font-size:34px;font-weight:700;letter-spacing:-.01em}.co .amt small{display:block;font-size:14px;font-weight:400;color:var(--ink-2)}
+  .co .timer{text-align:center;font-size:14px;color:var(--ink-2)}.co .timer b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .co .steps{font-size:14px;color:var(--ink-2);margin:0;padding-left:20px;line-height:1.7}
+  .co .done{text-align:center;padding:20px 0 6px}.co .done .ic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-size:36px;background:#e6f4ea;color:#1d7a3a}
+  .co .done.wait .ic{background:var(--note-bg);color:var(--note-ink)}.co .done h4{font-size:22px;margin:0 0 6px}.co .done p{margin:0;color:var(--ink-2)}
+  .co .tbadge{align-self:flex-start;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:980px;background:var(--note-bg);color:var(--note-ink)}
 </style>
 </head>
 <body>
@@ -841,6 +888,27 @@
     </div>
   </section>
 
+  <section id="reviews" class="rv">
+    <div class="wrap">
+      <div class="rv-head"><h2>รีวิวจากลูกค้า</h2><div class="rv-score" id="rvScore" hidden></div>
+        <button type="button" class="pill ghost" id="rvWrite">เขียนรีวิว</button></div>
+      <div class="rv-list" id="rvList"><p class="rv-empty">ยังไม่มีรีวิวบนเว็บ ซื้อผ้าจากร้านแล้วเป็นยังไง เล่าให้คนอื่นฟังได้เลย</p></div>
+    </div>
+  </section>
+  <dialog class="rv-dlg" id="rvDlg">
+    <form method="dialog" id="rvForm">
+      <div class="rv-dh"><h3>เขียนรีวิว</h3><button class="round" value="x" type="submit" aria-label="ปิด" formnovalidate>✕</button></div>
+      <div class="rv-stars" id="rvStars" role="radiogroup" aria-label="ให้คะแนน"></div>
+      <label>ชื่อที่แสดง<input id="rvName" maxlength="40" required placeholder="เช่น คุณน้อย ขอนแก่น"></label>
+      <label>เล่าให้ฟังหน่อย<textarea id="rvBody" maxlength="600" rows="4" required placeholder="ผ้าเป็นยังไง สีตรงไหม ใส่ไปงานไหน"></textarea></label>
+      <label>รหัสสินค้าที่ซื้อ (ถ้าจำได้)<input id="rvItem" maxlength="20" placeholder="เช่น A-006"></label>
+      <input id="rvHp" tabindex="-1" autocomplete="off" aria-hidden="true" class="rv-hp">
+      <p class="rv-err" id="rvErr" role="alert"></p>
+      <button class="pill" type="button" id="rvSend">ส่งรีวิว</button>
+      <p class="rv-fine">รีวิวจะขึ้นหน้าเว็บหลังร้านตรวจแล้ว</p>
+    </form>
+  </dialog>
+
   <section id="faq" style="padding-top:40px">
     <div class="wrap">
       <div class="head" style="text-align:center"><h2 style="margin:0 auto">คำถามที่พบบ่อย</h2></div>
@@ -848,6 +916,7 @@
         <details><summary>สั่งซื้อยังไง ค่าส่งเท่าไหร่<i></i></summary><p>กดปุ่มรูปถุงที่ผ้าที่ชอบ (เลือกได้หลายผืน) แล้วกดส่งรายการให้ร้านทาง Messenger หรือพิมพ์รหัสสินค้า เช่น A-006 ในแชทก็ได้ ร้านจะเช็กว่ายังมีของ แล้วแจ้งยอดรวม ค่าส่ง และวิธีชำระเงินในแชท ส่งได้ทั่วประเทศ ถ้าสินค้ากำลังลดราคา จะได้ราคาลดตามช่วงเวลาที่แสดง</p></details>
         <details><summary>เป็นผ้าไหมแท้ไหม<i></i></summary><p>ทุกชิ้นในร้านเป็นไหมแท้ ทอมือโดยชาวบ้านอำเภอชนบท จังหวัดขอนแก่น</p></details>
         <details><summary>จองผ้าหรือสั่งตัดชุดได้ไหม<i></i></summary><p>ได้ทั้งสองอย่าง ผืนที่ขึ้นว่า “เปิดจอง” คือผ้าที่กำลังทอ ทักจองได้เลย ทอเสร็จร้านจะแจ้งและส่งให้ ส่วนการตัดชุด เลือกผ้าแล้วส่งแบบและขนาดมาทาง Messenger ราคาขึ้นอยู่กับแบบ</p></details>
+        <details id="policy"><summary>เปลี่ยนหรือคืนสินค้าได้ไหม<i></i></summary><p>ทุกชิ้นร้านตรวจและถ่ายรูปจริงก่อนส่ง ถ้าได้รับแล้วเจอตำหนิที่ร้านไม่ได้แจ้งไว้ หรือได้ของผิด แจ้งร้านภายใน 7 วันหลังได้รับ พร้อมรูปหรือคลิปตอนแกะพัสดุ ร้านคืนเงินเต็มจำนวนหรือเปลี่ยนให้ และออกค่าส่งเอง<br><br>ถ้าเปลี่ยนใจหรือไม่ถูกใจ เปลี่ยนเป็นชิ้นอื่นที่ราคาใกล้เคียงกันได้ภายใน 7 วัน ของต้องอยู่สภาพเดิม ไม่ผ่านการใช้ ซัก หรือตัด และลูกค้าเป็นผู้ส่งคืน ถ้าต้องการคืนเงิน ทักร้านเพื่อตกลงกันเป็นกรณีไป อาจมีการหักค่าดำเนินการบางส่วน</p></details>
         <details><summary>ดูแลผ้าไหมยังไง<i></i></summary><p>ซักมือด้วยน้ำเย็นกับแชมพูอ่อนๆ ไม่บิด ตากในที่ร่ม รีดไฟอ่อนจากด้านใน เก็บแบบม้วนห่อกระดาษไว้ในที่แห้ง</p></details>
         <details><summary>รู้ได้ยังไงว่ากำลังคุยกับร้านจริง<i></i></summary><p>เพจ Facebook ของร้านมีเพจเดียวคือ <a class="js-fb" href="https://www.facebook.com/Banpamaichonabot" target="_blank" rel="noopener">facebook.com/Banpamaichonabot</a> และ TikTok คือ @home.silk_ch ก่อนโอนเงินทุกครั้ง ดูให้แน่ใจว่าคุยอยู่ในแชทของเพจนี้</p></details>
       </div>
@@ -869,7 +938,7 @@
     <div class="fcols">
       <div class="fb"><img src="assets/logo.jpg" alt=""><div><b>บ้านผ้าไหมชนบท</b><span id="faddr"></span></div></div>
       <div><b>ติดตาม</b><a class="js-fb" href="#" target="_blank" rel="noopener">Facebook</a><br><a class="js-tiktok" href="#" target="_blank" rel="noopener">TikTok @home.silk_ch</a></div>
-      <div><b>สินค้า</b><a href="#all">สินค้าทั้งหมด</a><br><a href="#how">วิธีซื้อ</a><br><a href="#finder">ค้นหาลายผ้าจากรูป</a><br><a href="#faq">คำถาม</a></div>
+      <div><b>สินค้า</b><a href="#all">สินค้าทั้งหมด</a><br><a href="#how">วิธีซื้อ</a><br><a href="#finder">ค้นหาลายผ้าจากรูป</a><br><a href="#reviews">รีวิว</a><br><a href="#faq">คำถาม</a></div>
       <div id="extraContact"><b>ติดต่อ</b><a class="js-chat" href="#" target="_blank" rel="noopener">Messenger</a></div>
     </div>
     <div class="legal">
@@ -928,8 +997,10 @@
       <div class="csum"><span id="cartCount"></span><b class="num" id="cartTotal"></b></div>
       <p class="cnote">ยังไม่รวมค่าจัดส่ง ร้านจะตรวจสินค้าและแจ้งยอดรวมในแชท</p>
       <a class="pill" id="cartSend" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg>ส่งรายการให้ร้านทาง Messenger</a>
+      <button class="pill co-go" type="button" id="coGo" hidden>สั่งซื้อและจ่ายด้วย QR พร้อมเพย์</button>
       <button class="clear" type="button" id="cartClear">ล้างตะกร้า</button>
     </div>
+    <div class="co" id="co" hidden></div>
   </aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1312,7 +1383,7 @@
     if (current) { const inC = cart.some(x => x.id === current.id); $('#dCart').classList.toggle('in', inC); $('#dCartText').textContent = inC ? 'อยู่ในตะกร้าแล้ว ดูตะกร้า' : 'ใส่ตะกร้า'; } }
   function cartAdd(p, n){ if (!p || p.status === 'sold') return; const max = Math.max(1, p.qty || 1), x = cart.find(c => c.id === p.id);
     if (x) x.n = Math.min(max, n || x.n); else cart.push({ id: p.id, n: Math.min(max, n || 1) });
-    cartSave(); const c = cart.filter(live).length; toast(`ใส่ตะกร้าแล้ว ตอนนี้มี ${c} รายการ`); }
+    cartSave(); window.__track && __track('cart', p.id); const c = cart.filter(live).length; toast(`ใส่ตะกร้าแล้ว ตอนนี้มี ${c} รายการ`); }
   function cartMsg(){ const rows = cart.map(x => [x, live(x)]).filter(r => r[1]); let tot = 0;
     const lines = rows.map(([x, p], i) => { tot += p.price * x.n; return `${i + 1}) ${p.id} ${p.name} × ${x.n} ${p.unit || 'ผืน'} = ${S.price(p.price * x.n)}${offPct(p) ? ` (ราคาโปร ลด ${offPct(p)}%)` : ''}`; });
     const link = location.origin + location.pathname + '#cart=' + rows.map(([x]) => encodeURIComponent(x.id) + (x.n > 1 ? '.' + x.n : '')).join(',');
@@ -1347,7 +1418,8 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && $('#cart').classList.contains('open')) cartClose(); });
   $('#cartClear').onclick = () => { if (shared){ for (const x of shared) if (live(x)) { const c = cart.find(y => y.id === x.id); if (c) c.n = x.n; else cart.push({ ...x }); } shared = null; cartSave(); cartRender(); toast('ใส่รายการลงตะกร้าแล้ว'); return; }
     cart = []; cartSave(); cartRender(); };
-  $('#cartSend').addEventListener('click', e => { const m = cartMsg(); if (!m.rows) { e.preventDefault(); return; }
+  window.__cartAPI = { get: () => cart.filter(live).map(x => ({ id: x.id, n: x.n, p: live(x) })), clear(){ cart = []; cartSave(); cartRender(); }, render: () => cartRender(), close: () => cartClose(), open: () => cartOpen() };
+  $('#cartSend').addEventListener('click', e => { const m = cartMsg(); if (!m.rows) { e.preventDefault(); return; } window.__track && __track('chat', 'cart');
     copy(m.text); const u = cartUrl(m.text); $('#cartSend').href = u; if (isPhone()){ e.preventDefault(); location.href = u; }
     toast('เตรียมรายการไว้ในแชทแล้ว กรุณากดส่ง'); });
   $('#cartSend').addEventListener('pointerdown', () => { const m = cartMsg(); if (m.rows) $('#cartSend').href = cartUrl(m.text); });
@@ -1399,7 +1471,7 @@
       const r = await fetch(STOCK_API, {method:'POST', headers:{'content-type':'application/json', apikey: STOCK_KEY}, body: JSON.stringify({action:'shop'})});
       if (!r.ok) return;
       const j = await r.json(), live = (j.items || []).map(fromStock), ids = new Set(live.map(p => p.id));
-      ALL = [...live, ...STATIC.filter(p => !ids.has(p.id))]; window.__SILK_ALL = ALL;
+      ALL = [...live, ...STATIC.filter(p => !ids.has(p.id))]; window.__SILK_ALL = ALL; window.__SILK_CO = j.checkout || null; if (window.__coReady) window.__coReady();
       buildTiles(); buildFilters(); render(); observe(); route(); if (window.__fdStats) window.__fdStats(); if (window.__cartReady) window.__cartReady();
     } catch (e) { /* ใช้สินค้าจาก products.js ต่อไป */ }
   }
@@ -1552,6 +1624,120 @@
   if(!h||h.indexOf('#p/')===0){top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',function(){top();setTimeout(top,350);setTimeout(top,1200)},{once:true})}
   // แอป Messenger/Safari บน iPhone เก็บหน้าเดิมไว้ในหน่วยความจำ เปิดลิงก์เดิมซ้ำจะได้หน้าเดิมที่เลื่อนค้างไว้: ให้กลับขึ้นบนสุด
   addEventListener('pageshow',function(e){if(e.persisted){moved=false;top()}});
+})();
+</script>
+<script>
+/* ===== สถิติ / รีวิว / สั่งซื้อและจ่ายเงินในเว็บ ===== */
+(function(){
+  const API='https://hokoxlnjplkaxufsutsl.supabase.co/functions/v1/silk-api',KEY='sb_publishable_QpJ4XNEF2CZii9cbcTShdg_ZQiMosLl';
+  const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=n=>'฿'+Number(n||0).toLocaleString('en-US');
+  async function call(body,pin){const h={'content-type':'application/json',apikey:KEY};if(pin)h['x-shop-pin']=pin;
+    const r=await fetch(API,{method:'POST',headers:h,body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:j.error,data:j});return j}
+
+  /* --- ตัวนับ (ไม่เก็บข้อมูลส่วนตัว นับแค่จำนวน) --- */
+  const seen=new Set();
+  window.__track=(kind,key)=>{key=String(key||'').trim();if(!key)return;const k=kind+'|'+key;if(kind!=='search'&&kind!=='search0'&&seen.has(k))return;seen.add(k);
+    try{fetch(API,{method:'POST',headers:{'content-type':'application/json',apikey:KEY},body:JSON.stringify({action:'track',kind,key}),keepalive:true})}catch(_){}};
+  const viewHash=()=>{const m=/^#p\/(.+)$/.exec(location.hash);if(m)__track('view',decodeURIComponent(m[1]))};
+  addEventListener('hashchange',viewHash);viewHash();
+  const si=$('#srchIn');let st=0,lastQ='';
+  if(si)si.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>{const q=si.value.trim().toLowerCase();if(q.length<2||q===lastQ)return;lastQ=q;__track(document.querySelectorAll('#srchRes a').length?'search':'search0',q)},1500)});
+  document.addEventListener('click',e=>{if(e.target.closest('.js-chat'))__track('chat','contact')});
+
+  /* --- รีวิว --- */
+  let rvAll=[],rvShow=6,rate=0;
+  const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+  function rvRender(){const L=$('#rvList');if(!rvAll.length)return;
+    const avg=rvAll.reduce((a,r)=>a+r.rating,0)/rvAll.length;const sc=$('#rvScore');sc.hidden=false;sc.innerHTML=`<b>${avg.toFixed(1)}</b><span style="color:#e0a100">${stars(Math.round(avg))}</span><span>${rvAll.length} รีวิว</span>`;
+    L.innerHTML=rvAll.slice(0,rvShow).map(r=>`<article class="rv-card"><div class="st" aria-label="${r.rating} ดาว">${stars(r.rating)}</div><p>${esc(r.body)}</p>${r.reply?`<div class="rep"><b>ร้านตอบ:</b> ${esc(r.reply)}</div>`:''}<div class="who">${esc(r.name)} · ${new Date(r.created_at).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})}${r.item_id?` · <a href="#p/${encodeURIComponent(r.item_id)}">${esc(r.item_id)}</a>`:''}</div></article>`).join('')
+      +(rvAll.length>rvShow?'<button type="button" class="pill ghost rv-more" id="rvMore">ดูรีวิวเพิ่ม</button>':'');
+    const m=$('#rvMore');if(m)m.onclick=()=>{rvShow+=9;rvRender()}}
+  call({action:'reviews'}).then(j=>{rvAll=j.reviews||[];rvRender()}).catch(()=>{});
+  const dlg=$('#rvDlg'),SB=$('#rvStars');
+  SB.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="false" aria-label="${i} ดาว" data-r="${i}">★</button>`).join('');
+  const paint=n=>SB.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.r<=n);b.setAttribute('aria-checked',+b.dataset.r===rate)});
+  SB.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rate=+b.dataset.r;paint(rate)});
+  SB.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)paint(+b.dataset.r)});SB.addEventListener('mouseleave',()=>paint(rate));
+  $('#rvWrite').onclick=()=>{$('#rvErr').textContent='';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
+  $('#rvSend').onclick=async()=>{const e=$('#rvErr'),name=$('#rvName').value.trim(),body=$('#rvBody').value.trim();
+    if(!rate)return e.textContent='เลือกจำนวนดาวก่อน';if(name.length<2)return e.textContent='ใส่ชื่อที่จะแสดง';if(body.length<5)return e.textContent='เขียนเล่าอีกนิด';
+    const b=$('#rvSend');b.disabled=true;b.textContent='กำลังส่ง…';
+    try{await call({action:'review_add',name,body,rating:rate,item_id:$('#rvItem').value.trim(),hp:$('#rvHp').value});
+      $('#rvForm').innerHTML='<div class="rv-dh"><h3>ขอบคุณสำหรับรีวิว</h3><button class="round" value="x" type="submit" aria-label="ปิด">✕</button></div><p style="margin:0;color:var(--ink-2)">ร้านจะตรวจและขึ้นรีวิวบนหน้าเว็บเร็วๆ นี้</p>'}
+    catch(x){e.textContent=x.code==='busy'?'ตอนนี้มีรีวิวเข้ามาเยอะ ลองใหม่อีกครั้งภายหลัง':'ส่งไม่สำเร็จ ลองอีกครั้ง';b.disabled=false;b.textContent='ส่งรีวิว'}};
+
+  /* --- QR พร้อมเพย์ (มาตรฐาน EMVCo) --- */
+  const tlv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+  function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+  function ppPayload(id,amount){id=String(id).replace(/\D/g,'');const t=id.length===10?['01','0066'+id.slice(1)]:id.length===13?['02',id]:['03',id];
+    const p=tlv('00','01')+tlv('01','12')+tlv('29',tlv('00','A000000677010111')+tlv(t[0],t[1]))+tlv('58','TH')+tlv('53','764')+tlv('54',Number(amount).toFixed(2))+'6304';return p+crc16(p)}
+  window.__ppPayload=ppPayload;
+  let qrLib=null;const loadQR=()=>qrLib||(qrLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';s.onload=()=>ok(window.qrcode);s.onerror=no;document.head.appendChild(s)}));
+
+  /* --- สั่งซื้อ --- */
+  const CO=$('#co'),TEST=/[?&]checkout=test\b/.test(location.search);let cur=null,tick=0;
+  const saved=()=>{try{return JSON.parse(localStorage.getItem('silkOrders')||'[]')}catch(_){return[]}};
+  const remember=o=>{try{const a=saved().filter(x=>x.id!==o.id);a.unshift({id:o.id,token:o.token});localStorage.setItem('silkOrders',JSON.stringify(a.slice(0,10)))}catch(_){}};
+  window.__coReady=()=>{const on=(window.__SILK_CO&&window.__SILK_CO.on)||TEST,g=$('#coGo');if(!g)return;g.hidden=!on;
+    if(on){$('#cartSend').classList.add('ghost');const n=document.querySelector('.cnote');if(n)n.textContent=TEST&&!(window.__SILK_CO||{}).on?'โหมดทดสอบ: ยังไม่เปิดให้ลูกค้าใช้':'จ่ายผ่าน QR พร้อมเพย์ได้เลย หรือส่งรายการให้ร้านทางแชทก็ได้'}};
+  const head=(t,back)=>`<div class="co-h">${back?'<button class="round" type="button" data-co="back" aria-label="กลับ">‹</button>':''}<h3>${t}</h3><button class="round" type="button" data-co="x" aria-label="ปิด">✕</button></div>`;
+  CO.addEventListener('click',e=>{const b=e.target.closest('[data-co]');if(!b)return;const a=b.dataset.co;if(a==='back'||a==='x'){clearInterval(tick);CO.hidden=true;if(a==='x')window.__cartAPI&&__cartAPI.close()}
+    if(a==='new'){clearInterval(tick);CO.hidden=true;cur=null}});
+  function form(){const rows=window.__cartAPI?__cartAPI.get():[];if(!rows.length)return;const cfg=window.__SILK_CO||{ship:0};
+    let sub=0;const lines=rows.map(r=>{sub+=r.p.price*r.n;return`<div><span>${esc(r.p.name)} ×${r.n}</span><span>${fmt(r.p.price*r.n)}</span></div>`}).join('');
+    let f={};try{f=JSON.parse(localStorage.getItem('silkShip')||'{}')}catch(_){}
+    CO.innerHTML=head('ที่อยู่จัดส่ง',true)+`<div class="co-b">${TEST&&!cfg.on?'<span class="tbadge">โหมดทดสอบ</span><label>PIN ร้าน (เฉพาะทดสอบ)<input id="coPin" type="password" inputmode="numeric" autocomplete="off"></label>':''}
+      <label>ชื่อผู้รับ<input id="coName" autocomplete="name" value="${esc(f.name||'')}"></label>
+      <label>เบอร์โทร<input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(f.phone||'')}"></label>
+      <label>ที่อยู่<textarea id="coAddr" rows="3" autocomplete="street-address" placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์">${esc(f.addr||'')}</textarea></label>
+      <label>หมายเหตุถึงร้าน (ถ้ามี)<input id="coNote" maxlength="300"></label>
+      <div class="sum">${lines}<div><span>ค่าส่ง</span><span>${cfg.ship?fmt(cfg.ship):'ฟรี'}</span></div><div class="t"><span>รวม</span><span>${fmt(sub+(cfg.ship||0))}</span></div></div>
+      <div class="pol">เปลี่ยนสินค้าได้ภายใน 7 วัน ถ้าเจอตำหนิที่ร้านไม่ได้แจ้ง ร้านคืนเงินเต็มจำนวน <a href="#policy" data-co="x">อ่านเงื่อนไขทั้งหมด</a></div>
+      <label class="chk"><input type="checkbox" id="coOk"> <span>อ่านและยอมรับเงื่อนไขการเปลี่ยนคืนสินค้า และยินยอมให้ร้านใช้ชื่อ เบอร์ และที่อยู่นี้เพื่อจัดส่งเท่านั้น</span></label>
+      <p class="err" id="coErr" role="alert"></p>
+      <button class="pill" type="button" id="coNext">ไปหน้าชำระเงิน</button></div>`;
+    CO.hidden=false;$('#coNext').onclick=create}
+  async function create(){const e=$('#coErr'),v=id=>($('#'+id)||{}).value?.trim()||'';
+    const body={action:'order_create',name:v('coName'),phone:v('coPhone'),addr:v('coAddr'),note:v('coNote'),items:__cartAPI.get().map(r=>({id:r.id,n:r.n}))};
+    if(body.name.length<2)return e.textContent='ใส่ชื่อผู้รับ';if(body.phone.replace(/\D/g,'').length<9)return e.textContent='ใส่เบอร์โทรให้ครบ';if(body.addr.length<10)return e.textContent='ใส่ที่อยู่ให้ครบ';
+    if(!$('#coOk').checked)return e.textContent='กดยอมรับเงื่อนไขก่อน';
+    try{localStorage.setItem('silkShip',JSON.stringify({name:body.name,phone:body.phone,addr:body.addr}))}catch(_){}
+    const b=$('#coNext');b.disabled=true;b.textContent='กำลังจองสินค้า…';
+    try{const o=await call(body,v('coPin'));cur=o;remember(o);pay()}
+    catch(x){b.disabled=false;b.textContent='ไปหน้าชำระเงิน';
+      e.textContent=x.code==='stock'?'มีบางชิ้นเพิ่งขายไปหรือติดจองอยู่: '+(x.data.short||[]).map(s=>s.id).join(', ')+' ลองเอาออกจากตะกร้าแล้วสั่งใหม่':x.code==='closed'?'ยังไม่เปิดสั่งซื้อในเว็บ (ใส่ PIN ร้านเพื่อทดสอบ)':x.code==='nopay'?'ร้านยังไม่ได้ตั้งค่าพร้อมเพย์':'สั่งซื้อไม่สำเร็จ ลองอีกครั้ง'}}
+  async function pay(){const o=cur;const q=await loadQR().catch(()=>null);let svg='<p>โหลด QR ไม่ได้</p>';
+    if(q&&o.promptpay){const g=q(0,'M');g.addData(ppPayload(o.promptpay,o.total));g.make();svg=g.createSvgTag({cellSize:6,margin:2,scalable:true})}
+    CO.innerHTML=head('ชำระเงิน')+`<div class="co-b">${o.test?'<span class="tbadge">โหมดทดสอบ ไม่ตัดสต็อกจริง</span>':''}
+      <div class="amt">${fmt(o.total)}<small>ออเดอร์ ${esc(o.id)}</small></div>
+      <div class="qr">${svg}<span class="pp">PromptPay</span></div>
+      <p class="timer" id="coTimer"></p>
+      <ol class="steps"><li>บันทึกรูป QR หรือสแกนด้วยแอปธนาคาร</li><li>โอนยอด <b>${fmt(o.total)}</b> ให้ตรง</li><li>แนบสลิปด้านล่าง ระบบจะตรวจให้</li></ol>
+      <label class="pill" for="coSlip" id="coSlipL" style="cursor:pointer">แนบสลิปโอนเงิน</label><input type="file" id="coSlip" accept="image/*" hidden>
+      <p class="err" id="coErr" role="alert"></p>
+      <p class="timer">ลิงก์ติดตามออเดอร์ถูกบันทึกไว้ในเครื่องนี้แล้ว</p></div>`;
+    CO.hidden=false;clearInterval(tick);const T=$('#coTimer');const run=()=>{const s=Math.max(0,Math.round((new Date(o.expires_at)-Date.now())/1000));T.innerHTML=s?`จองสินค้าไว้ให้อีก <b>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b> นาที`:'หมดเวลาจองแล้ว ถ้าโอนแล้วแนบสลิปได้ ระบบจะเช็กว่าของยังว่างอยู่';if(!s)clearInterval(tick)};run();tick=setInterval(run,1000);
+    $('#coSlip').onchange=e=>{const f=e.target.files[0];if(f)slip(f)}}
+  function shrink(file){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.88))};im.onerror=no;im.src=URL.createObjectURL(file)})}
+  async function slip(f){const L=$('#coSlipL'),e=$('#coErr');L.textContent='กำลังตรวจสลิป…';e.textContent='';
+    try{const r=await call({action:'order_slip',id:cur.id,token:cur.token,slip:await shrink(f)});cur={...cur,...r};done(r)}
+    catch(x){L.textContent='แนบสลิปโอนเงิน';e.textContent=x.code==='dup'?'สลิปนี้ถูกใช้ไปแล้ว':x.code==='expired'?'หมดเวลาจองและมีคนซื้อสินค้าบางชิ้นไปแล้ว ทักร้านทาง Messenger เพื่อคืนเงินหรือเลือกชิ้นอื่น':'ส่งสลิปไม่สำเร็จ ลองอีกครั้ง'}}
+  function done(o){clearInterval(tick);const ok=o.status==='paid';if(ok||o.status==='review'){window.__cartAPI&&__cartAPI.clear()}
+    CO.innerHTML=head(ok?'ชำระเงินแล้ว':'ได้รับสลิปแล้ว')+`<div class="co-b"><div class="done${ok?'':' wait'}"><div class="ic">${ok?'✓':'…'}</div>
+      <h4>${ok?'ขอบคุณที่สั่งซื้อ':'รอร้านตรวจสลิป'}</h4><p>${ok?'ร้านได้รับเงินแล้ว จะแพ็กและส่งเลขพัสดุให้ทางหน้านี้':o.note==='amount'?'ยอดในสลิปไม่ตรงกับยอดสั่งซื้อ ร้านจะติดต่อกลับ':'ร้านจะตรวจและยืนยันให้เร็วที่สุด'}</p></div>
+      <div class="sum"><div><span>ออเดอร์</span><span>${esc(o.id)}</span></div><div><span>ยอด</span><span>${fmt(o.total)}</span></div>${o.tracking?`<div><span>เลขพัสดุ</span><span>${esc(o.tracking)}</span></div>`:''}</div>
+      <a class="pill ghost" href="${location.pathname}#order=${encodeURIComponent(o.id)}.${encodeURIComponent(cur.token)}">ลิงก์ติดตามออเดอร์</a>
+      <button class="pill" type="button" data-co="x">ปิด</button></div>`;CO.hidden=false}
+  const SL={pending:'รอชำระเงิน',review:'รอร้านตรวจสลิป',paid:'ชำระเงินแล้ว รอจัดส่ง',vrich:'กำลังแพ็กสินค้า',shipped:'ส่งแล้ว',cancelled:'ยกเลิก',expired:'หมดเวลาชำระ'};
+  async function track(id,token){try{const o=await call({action:'order_get',id,token});cur={...o,token};window.__cartAPI&&__cartAPI.open();
+      if(o.status==='pending'){pay();return}
+      CO.innerHTML=head('ออเดอร์ '+esc(o.id))+`<div class="co-b"><div class="done${['paid','vrich','shipped'].includes(o.status)?'':' wait'}"><div class="ic">${o.status==='shipped'?'📦':['paid','vrich'].includes(o.status)?'✓':'…'}</div><h4>${SL[o.status]||o.status}</h4></div>
+        <div class="sum">${(o.items||[]).map(x=>`<div><span>${esc(x.name)} ×${x.n}</span><span>${fmt(x.price*x.n)}</span></div>`).join('')}<div class="t"><span>รวม</span><span>${fmt(o.total)}</span></div>${o.tracking?`<div><span>เลขพัสดุ</span><span>${esc(o.tracking)}</span></div>`:''}</div>
+        <button class="pill" type="button" data-co="x">ปิด</button></div>`;CO.hidden=false}catch(_){}}
+  const om=/#order=([^.]+)\.(\w+)/.exec(location.hash);if(om)setTimeout(()=>track(decodeURIComponent(om[1]),om[2]),600);
+  $('#coGo').onclick=form;
+  if(window.__SILK_CO!==undefined)window.__coReady();
 })();
 </script>
 </body>
