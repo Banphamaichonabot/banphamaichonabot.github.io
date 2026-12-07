@@ -1512,7 +1512,7 @@
     const post = String(i.post || '').trim();
     return {
       id: i.code, name, category: cat, unit, price: Number(i.sale_price) || Number(i.price) || 0, was: i.sale_price ? Number(i.price) || 0 : 0, saleName: i.sale_name || '', saleEnds: i.sale_ends || '', status: 'available',
-      qty: Number(i.qty) || 1, short: (Number(i.qty) > 1 ? `ราคา${unit}ละ ${S.price(i.price)} มี ${i.qty} ${unit} ซื้อ${unit}เดียวหรือทั้งชุดก็ได้ ` : '') + (post.split('\n')[0] || [i.tech, i.silk].filter(Boolean).join(' ')),
+      qty: Number(i.qty) || 1, short: (Number(i.qty) > 1 ? `ราคา${unit}ละ ${S.price(i.price)} มี ${i.qty} ${unit} ซื้อ${unit}เดียวหรือทั้งชุดก็ได้ ` : '') + (post.split('\n')[0] || [i.tech, i.silk].filter(x => x && x !== 'ไม่ระบุ').join(' ')),
       details: post || [i.tech, i.dye].filter(x => x && x !== 'ไม่ระบุ').concat([ (i.suits || []).length ? 'เหมาะสำหรับ ' + i.suits.join(' ') : '']).filter(Boolean).join('\n'),
       material: fabric ? [i.silk, i.tech, i.dye].filter(x => x && x !== 'ไม่ระบุ').join(' ') : 'ไหมแท้', subtype: i.subtype || '', detail: i.detail || '', size: i.size || '', color: i.color_main || '', weaver: '',
       pattern: mudmee ? 'mudmee' : 'gold', patName: i.pattern || '', created: i.created_at || '', images: [i.img_path, ...(i.extra_paths || [])].filter(Boolean).map(STOCK_IMG), tiktok: '', _stock: true
@@ -1758,7 +1758,7 @@
       <p class="err" id="coErr" role="alert"></p>
       <button class="pill" type="button" id="coNext">ไปหน้าชำระเงิน</button></div>`;
     CO.hidden=false;$('#coNext').onclick=create;
-    $('#coPhone').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,10);e.target.value=d.length>6?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.length>3?d.slice(0,3)+'-'+d.slice(3):d;chk('coPhone')});
+    $('#coPhone').addEventListener('input',e=>{const el=e.target,pos=el.selectionStart??el.value.length,before=el.value.slice(0,pos).replace(/\D/g,'').length;const d=el.value.replace(/\D/g,'').slice(0,10);const v=d.length>6?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.length>3?d.slice(0,3)+'-'+d.slice(3):d;el.value=v;let c=0,k=0;while(k<v.length&&c<before){if(/\d/.test(v[k]))c++;k++}try{el.setSelectionRange(k,k)}catch(_){}chk('coPhone')});
     $('#coZip').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,5);zipFill(f.area)});
     ['coName','coLine','coArea'].forEach(id=>$('#'+id).addEventListener('change',()=>chk(id)));
     ['coName','coPhone','coLine','coZip'].forEach(id=>$('#'+id).addEventListener('blur',()=>chk(id)));
