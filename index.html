@@ -605,6 +605,18 @@
   .sheet .buy .addcart.in{color:var(--accent-ink);border-color:currentColor}
   .item .qadd{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1d1d1f;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;z-index:2}
   .item .qadd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.item .qadd.in{background:var(--brand);color:#fff}
+  /* แถบลอยด้านล่าง: เตือนว่ามีของในตะกร้ารอชำระเงิน */
+  .cbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;width:min(520px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:9px 9px 9px 12px;border-radius:22px;
+    background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 .5px color-mix(in srgb,var(--ink) 14%,transparent);
+    transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s,visibility 0s .5s;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+  .cbar.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s}
+  body:has(.sheet.open) .cbar.on,body:has(.cart.open) .cbar.on,body:has(.srch:not([hidden])) .cbar.on{transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden}
+  .cbar .th{display:flex;flex:none}.cbar .th img,.cbar .th i{width:40px;height:40px;border-radius:10px;object-fit:cover;background:var(--bg-2);border:2px solid var(--card);margin-left:-14px}.cbar .th :first-child{margin-left:0}
+  .cbar .tx{flex:1;min-width:0;line-height:1.3}.cbar .tx b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbar .tx span{font-size:13px;color:var(--ink-2)}
+  .cbar .go2{flex:none;border:0;border-radius:999px;background:var(--brand);color:#fff;font:600 14.5px var(--sans);padding:11px 18px;cursor:pointer}
+  .cbar.bump{animation:cbump .5s cubic-bezier(.32,1.4,.5,1)}@keyframes cbump{40%{transform:translate(-50%,0) scale(1.04)}}
+  body.has-cbar .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+  body.has-cbar footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   .cart{position:fixed;inset:0;z-index:90;visibility:hidden;transition:visibility 0s .5s}.cart.open{visibility:visible;transition:none}
   .cart .scrim{position:absolute;inset:0;background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .4s ease}.cart.open .scrim{opacity:1}
   .cpanel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s cubic-bezier(.32,.72,0,1);box-shadow:-8px 0 30px rgba(0,0,0,.15)}
@@ -1054,6 +1066,7 @@
   </div>
 </div>
 
+<div class="cbar" id="cbar" role="button" tabindex="0" aria-label="ดูตะกร้าสินค้า"><div class="th" id="cbarTh"></div><div class="tx"><b id="cbarT"></b><span id="cbarS"></span></div><button type="button" class="go2" tabindex="-1">ดูตะกร้า</button></div>
 <div class="cart" id="cart" aria-hidden="true">
   <div class="scrim" data-cclose></div>
   <aside class="cpanel" role="dialog" aria-modal="true" aria-labelledby="cartH">
@@ -1445,8 +1458,21 @@
   const findP = id => ALL.find(p => p.id === id);
   const live = x => { const p = findP(x.id); return p && p.status !== 'sold' ? p : null; };
   function cartBadge(){ const n = cart.filter(live).reduce((a, x) => a + x.n, 0), b = $('#cartN'); b.hidden = !n; b.textContent = n;
+    cbarUpdate(n);
     document.querySelectorAll('.qadd').forEach(q => q.classList.toggle('in', cart.some(x => x.id === q.dataset.add)));
     if (current) { const inC = cart.some(x => x.id === current.id); $('#dCart').classList.toggle('in', inC); $('#dCartText').textContent = inC ? 'อยู่ในตะกร้าแล้ว ดูตะกร้า' : 'ใส่ตะกร้า'; } }
+  let cbarN = -1;
+  function cbarUpdate(n){ const bar = $('#cbar'); if (!bar) return; const rows = cart.map(x => [x, live(x)]).filter(r => r[1]);
+    const tot = rows.reduce((a, [x, p]) => a + p.price * x.n, 0);
+    bar.classList.toggle('on', !!n); document.body.classList.toggle('has-cbar', !!n);
+    if (!n) { cbarN = 0; return; }
+    $('#cbarTh').innerHTML = rows.slice(0, 3).map(([, p]) => p.images && p.images[0] ? `<img src="${esc(p.images[0])}" alt="">` : '<i></i>').join('');
+    $('#cbarT').textContent = `ในตะกร้า ${n} ชิ้น`;
+    $('#cbarS').textContent = `รอชำระเงิน · รวม ${S.price(tot)}`;
+    if (cbarN > 0 && n > cbarN) { bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
+    cbarN = n; }
+  $('#cbar').addEventListener('click', () => cartOpen());
+  $('#cbar').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cartOpen(); } });
   function cartAdd(p, n){ if (!p || p.status === 'sold') return; const max = Math.max(1, p.qty || 1), x = cart.find(c => c.id === p.id);
     if (x) x.n = Math.min(max, n || x.n); else cart.push({ id: p.id, n: Math.min(max, n || 1) });
     cartSave(); window.__track && __track('cart', p.id); const c = cart.filter(live).length; toast(`ใส่ตะกร้าแล้ว ตอนนี้มี ${c} รายการ`); }
