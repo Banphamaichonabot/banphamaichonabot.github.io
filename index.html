@@ -147,7 +147,7 @@
   .tiles .tile .cloth{width:calc(100% + 52px);margin:18px -26px 0;flex:1 1 0;min-height:0;aspect-ratio:auto;border-radius:0;box-shadow:none;transform:none}
   .tiles .tile .cloth::after{content:none}
   .tiles .tile:hover .cloth img{transform:scale(1.04)}
-  .tiles .tile .cloth img{transition:transform .8s var(--ease)}
+  .tiles .tile .cloth img{transition:transform .8s var(--ease);object-position:50% 35%}
   .tiles .tile .go{position:absolute;right:16px;bottom:16px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:#1d1d1f;display:grid;place-items:center;font-size:20px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.18)}
   @media (max-width:820px){.tiles{gap:14px;padding:14px 16px 30px;scroll-padding:0 16px}}
   .newtag{position:absolute;top:20px;left:20px;z-index:2;background:var(--brand);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.02em;padding:4px 12px;border-radius:6px}
@@ -867,7 +867,7 @@
       <a class="go" href="#p/${encodeURIComponent(p.id)}" aria-label="ดูรายละเอียด ${esc(p.name)}">›</a>
     </div>`;
   }).join('');
-  list.forEach((p, i) => { const url = (p.images || [])[0]; tint(rail.children[i], url); fabricOnly(rail.children[i] && rail.children[i].querySelector('.cloth img'), url); });
+  list.forEach((p, i) => { const url = (p.images || [])[0]; tint(rail.children[i], url); const ci = rail.children[i] && rail.children[i].querySelector('.cloth img'); if (ci && p._stock) ci.dataset.stock = '1'; fabricOnly(ci, url); });
   $('#newDots').innerHTML = list.length > 1 ? list.map((p, i) => `<button type="button" aria-label="ผืนที่ ${i + 1}"${i ? '' : ' class="on"'}></button>`).join('') : '';
   newSync();
   }
@@ -885,7 +885,8 @@
       // ป้ายที่ระบบแปะมุมล่างขวา (กรอบขาว) ถ้ามี ให้ตัดส่วนล่างตั้งแต่ขอบบนของป้ายลงไป
       let bottom = sh, white = 0, tot = 0; const ty = Math.round(sh * .776);
       for (let x = Math.round(sw * .66); x < sw * .94; x++) for (let y = ty - 2; y <= ty + 2; y++) { const [r, gg, b] = px(x, Math.min(sh - 1, Math.max(0, y))); tot++; if (r > 225 && gg > 225 && b > 225) white++; }
-      if (white / tot > .18) bottom = Math.round(sh * .76);
+      // รูปจากระบบคลังติดป้ายรหัส/ราคาไว้มุมล่างขวาเสมอ (ทั้งแบบแปะในรูปและป้ายจริงบนผ้า): ตัดช่วงล่างออกทุกรูป
+      if (white / tot > .18 || img.dataset.stock === '1') bottom = Math.round(sh * .76);
       // แยกเนื้อผ้าออกจากพื้น: พื้นกระเบื้องสีอ่อนและสีจืด ผ้ามีสีหรือเข้มกว่า
       const isCloth = (x, y) => { const [r, gg, b] = px(x, y), mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), v = mx / 255, sat = mx ? (mx - mn) / mx : 0; return !(sat < .2 && v > .5); };
       const rowOk = y => { let n = 0; for (let x = 0; x < sw; x++) if (isCloth(x, y)) n++; return n / sw > .6; };
