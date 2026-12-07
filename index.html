@@ -911,7 +911,7 @@
   }).join('');
   const cats = [...new Set(ALL.map(p => p.category).filter(Boolean))];
   $('#cat').innerHTML = `<option value="all">ทุกหมวด</option>` + cats.map(c => `<option>${esc(c)}</option>`).join('');
-  const ORDER = ['ผ้ามัดหมี่','ผ้าผืน','เสื้อผ้า','กระเป๋า','ของที่ระลึก'];
+  const ORDER = ['ผ้ามัดหมี่','เสื้อผ้า','กระเป๋า','ของที่ระลึก'];
   const cs = ORDER.filter(c => cats.includes(c)).concat(cats.filter(c => !ORDER.includes(c)));
   $('#catChips').innerHTML = cs.length < 2 ? '' : [['all','ทั้งหมด'], ...cs.map(c => [c, c])].map(([k, l]) => `<button type="button" data-c="${esc(k)}" aria-pressed="${k === fCat}">${esc(l)}<span class="n">${k === 'all' ? ALL.length : ALL.filter(p => p.category === k).length}</span></button>`).join('');
   $('#catChips').hidden = cs.length < 2;
@@ -1082,7 +1082,7 @@
   const STOCK_IMG = p => 'https://hokoxlnjplkaxufsutsl.supabase.co/storage/v1/object/public/silk/' + String(p).split('/').map(encodeURIComponent).join('/');
   function fromStock(i){
     const mudmee = /มัดหมี่/.test(i.tech || '');
-    const cat = i.category || (mudmee ? 'ผ้ามัดหมี่' : 'ผ้าผืน'), fabric = cat === 'ผ้ามัดหมี่' || cat === 'ผ้าผืน';
+    const cat = (!i.category || i.category === 'ผ้าผืน') ? 'ผ้ามัดหมี่' : i.category, fabric = cat === 'ผ้ามัดหมี่';
     const unit = fabric ? 'ผืน' : 'ชิ้น';
     const set = Number(i.qty) > 1 ? ` (มี ${i.qty} ${unit})` : '';
     const lay = i.pattern ? 'ลาย' + String(i.pattern).replace(/^ลาย/, '') : '';
