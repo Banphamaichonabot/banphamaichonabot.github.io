@@ -227,6 +227,7 @@
     [/(หมู่|ตำบล|อำเภอ|จังหวัด|ถนน)/, (m) => addr(m)],
     [/^เบอร์ต้องมี 10 หลัก \(ตอนนี้ (\d+) หลัก\)$/, (m, n) => `Mobile number needs 10 digits (now ${n})`], [/^รับ (\d+) ผืน ราคา (.+)$/, (m, n, a) => `Take ${n} piece${n > 1 ? 's' : ''}: ${a}`],
     [/^(.+) ลด (\d+)% จากปกติ (.+)$/, (m, a, n, b) => `${a}, ${n}% off the usual ${b}`], [/^ถึง (.+)$/, (m, d) => `until ${d}`],
+    [/^· (.+)$/, (m, x) => { const y = tr(x); return y ? '· ' + y : null; }],
     [/^ดูรายละเอียด (.+)$/, (m, x) => `View details: ${x}`], [/^ผืนที่ (\d+)$/, (m, n) => `Item ${n}`],
     [/^ไม่พบสินค้าที่ตรงกับ "(.*)".*$/, (m, q) => `Nothing matches "${q}". Try another word or ask us on Messenger.`],
     [/^(.+) · (.+)$/, (m, a, b) => { const x = tr(a) || a, y = tr(b) || b; return hasThai(x + y) ? null : x + ' · ' + y; }],
@@ -269,6 +270,8 @@
   function start() {
     document.title = 'Baan Pha Mai Chonnabot · Handwoven Mudmee silk from Chonnabot, Khon Kaen';
     const bt = document.querySelector('.nav .brand .bt'); if (bt) { bt.innerHTML = 'Baan Pha Mai<span class="bt2"> Chonnabot</span>'; bt.setAttribute('data-noi18n', ''); }
+    document.querySelectorAll('.yr').forEach(e => e.childNodes.forEach(n => { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/\b(25\d\d)\b/g, (m, y) => String(y - 543)); }));
+    document.querySelectorAll('[data-y]').forEach(e => e.setAttribute('data-y', e.getAttribute('data-y').replace(/พ\.ศ\.\s*(25\d\d)/, (m, y) => String(y - 543))));
     walk(document.body);
     new MutationObserver(ms => { for (const m of ms) {
       if (m.type === 'characterData') { if (!SKIP.test(m.target.parentNode && m.target.parentNode.nodeName)) doText(m.target); }

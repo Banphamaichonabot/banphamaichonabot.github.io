@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script src="i18n.js?v=1"></script>
+<script src="i18n.js?v=2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
@@ -1620,7 +1620,7 @@
     const recent=m.updated&&(Date.now()-new Date(m.updated))<30*864e5?(m.new_labels||[]).map(norm):[];
     document.querySelectorAll('.fdN').forEach(e=>e.textContent=' '+known.size+' ');
     const news=[...new Set([...recent,...fresh])];
-    let h=known.size?`<span>รู้จัก <b>${known.size}</b> ลาย</span>`:'';
+    const EN=window.SILK_LANG==='en';let h=known.size?(EN?`<span>Knows <b>${known.size}</b> patterns</span>`:`<span>รู้จัก <b>${known.size}</b> ลาย</span>`):'';
     if(news.length)h+=`<span class="new" title="${esc(news.map(x=>'ลาย'+x).join(', '))}">ลายใหม่ ${news.length} ลาย</span>`;
     $('#fdStat').innerHTML=h;
     const b=$('#aiBadge'),sig=news.join('|');let seen='';try{seen=localStorage.getItem('silkAiSeen')||''}catch(_){}
