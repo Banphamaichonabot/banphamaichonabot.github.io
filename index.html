@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
+<script src="i18n.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
@@ -85,14 +86,29 @@
   .nav .wrap{display:flex;align-items:center;gap:12px;height:52px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;white-space:nowrap}
   .brand img{width:30px;height:30px;border-radius:8px}
-  .nav nav{display:flex;gap:18px;margin-left:auto;margin-right:12px}
-  .nav nav a{font-size:13px;color:var(--ink-2);transition:color .2s;white-space:nowrap}
+  .nav nav{display:flex;gap:4px;margin-left:auto;margin-right:8px}
+  .nav nav a{font-size:13px;color:var(--ink-2);transition:color .2s,box-shadow .3s,background-color .3s;white-space:nowrap;padding:5px 10px;border-radius:999px;box-shadow:0 0 0 1px transparent inset}
+  .nav nav a.on{color:var(--ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent) inset}
+  @media (max-width:1180px){.nav nav{gap:0}.nav nav a{padding:5px 8px;font-size:12.5px}}
   .nav .pill,.nav .brand{white-space:nowrap;flex:none}
   @media (max-width:370px){#themeBtn{display:none}}
   @media (max-width:480px){.nav .wrap{gap:4px;padding:0 14px}.nav .pill{padding:0 12px}.nav .brand{font-size:14px;gap:8px}}
   .nav nav a:hover{color:var(--ink)}
+  .lang{--i:0;position:relative;display:inline-grid;grid-template-columns:1fr 1fr;flex:none;padding:2px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);isolation:isolate}
+  .lang::before{content:"";position:absolute;z-index:-1;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.14);transform:translateX(calc(var(--i)*100%));transition:transform .35s cubic-bezier(.32,1.25,.5,1)}
+  html[lang=en] .lang{--i:1}
+  .lang button{border:0;background:none;font:600 11.5px var(--sans);letter-spacing:.02em;color:var(--ink-2);padding:5px 9px;border-radius:999px;cursor:pointer;min-width:30px}
+  html[lang=th] .lang [data-lang=th],html[lang=en] .lang [data-lang=en]{color:var(--ink)}
+  @media (max-width:480px){.lang button{padding:5px 7px;min-width:26px;font-size:11px}}
+  @media (min-width:901px) and (max-width:1180px){.nav .brand .bt{display:none}}
+  @media (max-width:600px){.nav .lang{display:none}}
+  .lang-m{display:none}
+  .nbadge{margin-left:4px}
+  @media (max-width:480px){.bt2{display:none}}
+  @media (max-width:600px){.hero{position:relative}.lang-m{display:inline-grid;position:absolute;top:10px;right:14px;z-index:2}}
+  .legal .lang{margin-left:auto}
   .nav .pill{min-height:32px;padding:0 14px;font-size:13.5px}
-  @media (max-width:1060px){.nav nav{display:none}.nav .pill{margin-left:auto}}
+  @media (max-width:900px){.nav nav{display:none}.nav .pill{margin-left:auto}}
 
   /* hero */
   .hero{text-align:center;padding:64px 0 0}
@@ -553,7 +569,7 @@
   @media (max-width:560px){.fd-top{flex-direction:column;text-align:center}.fd-alt{justify-content:center}.fd-btns label{min-width:0;flex:1}}
   .fd-res:empty{display:none}
   @media (prefers-reduced-motion:reduce){.fd-row em{transition:none}.fd-side > *,.fd-idle svg,.fd-frame.busy .fd-scan,.fd-res > *,.fd-sim a,.fd-frame img{animation:none}}
-  @media (max-width:1060px){.nav .srch-btn{margin-left:auto}.nav .srch-btn + .theme-btn{margin-left:0}}
+  @media (max-width:900px){.nav .srch-btn{margin-left:auto}.nav .srch-btn + .theme-btn{margin-left:0}}
   /* ค้นหา: แผงเลื่อนลงจากด้านบนแบบ apple.com ฉากหลังค่อยๆ มัวลง เนื้อหาค่อยๆ ไหลเข้ามา */
   .srch{position:fixed;inset:52px 0 0;z-index:80;overflow:hidden;background:rgba(0,0,0,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .4s ease,backdrop-filter .4s ease,-webkit-backdrop-filter .4s ease}
   body.srch-on .nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
@@ -573,6 +589,8 @@
   .srch .bar{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:10px}
   .srch .bar svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round}
   .srch input{flex:1;border:0;background:transparent;color:var(--ink);font:500 22px/1.3 var(--sans);outline:none;min-width:0}
+  .srch .x[hidden]{display:none}
+  .srch input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
   .srch .x{border:0;background:var(--bg-2);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;flex:none}
   .srch .hint{font-size:13px;color:var(--ink-2);margin:14px 0 6px}
   .srch .quick{display:flex;flex-wrap:wrap;gap:8px}.srch .quick button{border:0;background:var(--bg-2);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
@@ -727,11 +745,11 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#"><img src="assets/logo.jpg" alt="">บ้านผ้าไหมชนบท</a>
+    <a class="brand" href="#"><img src="assets/logo.jpg" alt=""><span class="bt">บ้านผ้าไหมชนบท</span></a>
     <nav aria-label="เมนูหลัก">
       <a href="#all">สินค้าทั้งหมด</a>
       <a href="#story">เรื่องของเรา</a>
-      <a href="#history">ประวัติผ้าไหมชนบท</a>
+      <a href="#history">ประวัติผ้าไหม</a>
       <a href="#how">วิธีซื้อ</a>
       <a href="#visit">ที่ตั้งร้าน</a>
       <a href="#finder" id="navAi">ค้นหาลายผ้า<b class="nbadge" id="aiBadge" hidden>ใหม่</b></a>
@@ -739,6 +757,7 @@
     </nav>
     <button type="button" class="theme-btn srch-btn" id="searchBtn" aria-label="ค้นหาสินค้า" title="ค้นหาสินค้า"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
     <button type="button" class="theme-btn cart-btn" id="cartBtn" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="cartN" hidden>0</b></button>
+    <div class="lang" role="group" aria-label="ภาษา / Language" data-noi18n><button type="button" data-lang="th">TH</button><button type="button" data-lang="en">EN</button></div>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="สีหน้าเว็บ: ตามเครื่อง" title="สีหน้าเว็บ: ตามเครื่อง"></button>
     <a class="pill js-chat" href="#" target="_blank" rel="noopener">ติดต่อร้าน</a>
   </div>
@@ -746,6 +765,7 @@
 
 <main>
   <section class="hero" style="padding-bottom:0">
+    <div class="lang lang-m" role="group" aria-label="ภาษา / Language" data-noi18n><button type="button" data-lang="th">TH</button><button type="button" data-lang="en">EN</button></div>
     <div class="wrap intro">
       <img class="logo-big" src="assets/logo.jpg" alt="โลโก้บ้านผ้าไหมชนบท">
       <h1>บ้านผ้าไหม<span>ชนบท</span></h1>
@@ -1093,7 +1113,7 @@
   const S = window.Silk, esc = S.esc;
   const SHOP = window.SHOP || {};
   SHOP.pageId = SHOP.pageId || '105918017571930';   // รหัสเพจ บ้านผ้าไหมชนบท (ใช้เปิดแชทบนคอม)
-  const STATIC = (window.PRODUCTS || []).filter(p => p && p.id && !p.hidden);
+  const STATIC = (window.PRODUCTS || []).filter(p => p && p.id && !p.hidden).map(p => window.__i18nP ? __i18nP({ ...p }) : p);
   let ALL = STATIC.slice();
   const $ = s => document.querySelector(s);
 
@@ -1565,7 +1585,7 @@
     try {
       const r = await fetch(STOCK_API, {method:'POST', headers:{'content-type':'application/json', apikey: STOCK_KEY}, body: JSON.stringify({action:'shop'})});
       if (!r.ok) return;
-      const j = await r.json(), live = (j.items || []).map(fromStock), ids = new Set(live.map(p => p.id));
+      const j = await r.json(), live = (j.items || []).map(i => { const p = fromStock(i); return window.__i18nP ? __i18nP(p, i) : p; }), ids = new Set(live.map(p => p.id));
       ALL = [...live, ...STATIC.filter(p => !ids.has(p.id))]; window.__SILK_ALL = ALL; window.__SILK_CO = j.checkout || null; if (window.__coReady) window.__coReady();
       buildTiles(); buildFilters(); render(); observe(); route(); if (window.__fdStats) window.__fdStats(); if (window.__cartReady) window.__cartReady();
     } catch (e) { /* ใช้สินค้าจาก products.js ต่อไป */ }
@@ -1714,7 +1734,7 @@
 </script>
 <div class="srch" id="srch" hidden role="dialog" aria-label="ค้นหาสินค้า">
   <div class="panel"><div class="box">
-    <div class="bar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="srchIn" type="search" placeholder="ค้นหา ชื่อลาย สี หรือรหัสสินค้า" autocomplete="off" enterkeyhint="search"><button type="button" class="x" id="srchX" aria-label="ปิด">×</button></div>
+    <div class="bar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="srchIn" type="search" placeholder="ค้นหา ชื่อลาย สี หรือรหัสสินค้า" autocomplete="off" enterkeyhint="search"><button type="button" class="x" id="srchX" aria-label="ล้างคำค้นหา" title="ล้างคำค้นหา" hidden>×</button></div>
     <div id="srchQuick"></div>
     <div class="res" id="srchRes"></div>
   </div></div>
@@ -1729,14 +1749,14 @@
   function quick(){const ps=all(),pat=[...new Set(ps.map(p=>p.patName).filter(Boolean))].slice(0,6),col=[...new Set(ps.map(p=>p.color).filter(Boolean))].slice(0,6);
     const chips=[...pat.map(x=>x.startsWith('ลาย')?x:'ลาย'+x),...col.map(x=>'สี'+x)];
     $('#srchQuick').innerHTML=chips.length?'<p class="hint">ค้นหายอดนิยม</p><div class="quick">'+chips.map(c=>`<button type="button">${esc(c)}</button>`).join('')+'</div>':''}
-  function run(){const q=inp.value.trim();if(!q){res.innerHTML='';box.querySelector('.box').classList.remove('wide');$('#srchQuick').hidden=false;return}$('#srchQuick').hidden=true;
+  function run(){const q=inp.value.trim();$('#srchX').hidden=!inp.value;if(!q){res.innerHTML='';box.querySelector('.box').classList.remove('wide');$('#srchQuick').hidden=false;return}$('#srchQuick').hidden=true;
     const toks=q.split(/\s+/).map(key).filter(Boolean),out=all().filter(p=>{const hay=key([p.id,p.name,p.patName,p.color,p.category,p.material,p.short].join(' '));return toks.every(t=>hay.includes(t.replace(/^ลาย/,'').replace(/^สี/,''))||hay.includes(t))});
     box.querySelector('.box').classList.toggle('wide',out.length>0);
     res.innerHTML=out.length?`<p class="cnt" style="grid-column:1/-1">พบ ${out.length} รายการ</p>`+out.slice(0,30).map((p,i)=>`<a href="#p/${encodeURIComponent(p.id)}" style="animation-delay:${Math.min(i,8)*.04}s">${(p.images||[])[0]?`<img src="${esc(p.images[0])}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span class="t"><b>${esc(p.name)}</b><small>${esc(p.id)}${p.category?' · '+esc(p.category):''}</small><em>${p.was&&p.was>p.price?`<s>${fmt(p.was)}</s><i>${fmt(p.price)}</i>`:fmt(p.price)}</em></span></a>`).join(''):`<p class="none">ไม่พบสินค้าที่ตรงกับ "${esc(q)}" ลองค้นด้วยคำอื่น หรือสอบถามทางร้านผ่าน Messenger</p>`}
   let shutT=0;
   function open(){clearTimeout(shutT);box.hidden=false;document.body.style.overflow='hidden';quick();run();void box.offsetWidth;box.classList.add('open');document.body.classList.add('srch-on');setTimeout(()=>inp.focus({preventScroll:true}),60)}
   function close(){if(box.hidden)return;box.classList.remove('open');document.body.classList.remove('srch-on');document.body.style.overflow='';const slow=!matchMedia('(prefers-reduced-motion: reduce)').matches;shutT=setTimeout(()=>{box.hidden=true},slow?600:0)}
-  $('#searchBtn').addEventListener('click',()=>box.hidden||!box.classList.contains('open')?open():close());$('#srchX').addEventListener('click',close);
+  $('#searchBtn').addEventListener('click',()=>box.hidden||!box.classList.contains('open')?open():close());$('#srchX').addEventListener('click',()=>{inp.value='';run();inp.focus()});
   inp.addEventListener('input',run);
   $('#srchQuick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;inp.value=b.textContent;run()});
   res.addEventListener('click',e=>{if(e.target.closest('a'))close()});
@@ -1962,5 +1982,17 @@
   if(window.__SILK_CO!==undefined)window.__coReady();
 })();
 </script>
+<script>
+/* เมนูบน: ใส่กรอบบางๆ ที่หัวข้อของส่วนที่กำลังดูอยู่ */
+(function(){const links=[...document.querySelectorAll('.nav nav a')],map={shop:'#all',reviews:'#all',story:'#story',history:'#history',how:'#how',visit:'#visit',faq:'#faq'};
+  const ids=Object.keys(map).filter(id=>document.getElementById(id));
+  function set(h){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h))}
+  function upd(){const b=document.body;if(b.classList.contains('fd-mode'))return set('#finder');if(b.classList.contains('all-mode'))return set('#all');
+    const line=innerHeight*.35;let cur=null;for(const id of ids){const r=document.getElementById(id).getBoundingClientRect();if(r.top<=line&&r.bottom>line){cur=id;break}}
+    set(cur?map[cur]:null)}
+  let t=0;addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;upd()})},{passive:true});addEventListener('hashchange',()=>setTimeout(upd,60));addEventListener('resize',upd);
+  new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:['class']});setTimeout(upd,300);})();
+</script>
+<script>document.querySelectorAll('.lang [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==(window.SILK_LANG||'th'))window.__setLang(b.dataset.lang)}));</script>
 </body>
 </html>
