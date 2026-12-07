@@ -381,6 +381,13 @@
   .faq summary i::after{transform:rotate(90deg)}
   .faq details[open] summary i::after{transform:rotate(0)}
   .faq details p{padding:0 40px 24px 0;color:var(--ink-2)}
+  .faq{interpolate-size:allow-keywords}
+  .faq details::details-content{block-size:0;overflow:hidden;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}
+  .faq details[open]::details-content{block-size:auto}
+  .faq summary:hover{color:var(--brand)}
+  .faq details p a{color:var(--brand)}
+  .faq-more{text-align:center;color:var(--ink-2);margin:28px 0 0;font-size:16px}.faq-more a{color:var(--brand);font-weight:600}
+  @media (prefers-reduced-motion:reduce){.faq details::details-content{transition:none}}
 
   /* ปิดท้าย */
   .final{text-align:center;padding:120px 0}
@@ -838,13 +845,18 @@
     <div class="wrap">
       <div class="head" style="text-align:center"><h2 style="margin:0 auto">คำถามที่พบบ่อย</h2></div>
       <div class="faq">
-        <details><summary>สินค้าในเว็บไซต์ยังมีจำหน่ายหรือไม่<i></i></summary><p>สินค้าที่มีรหัส (เช่น A-006) เชื่อมกับคลังสินค้าของร้าน เมื่อจำหน่ายแล้วจะนำออกจากเว็บไซต์โดยอัตโนมัติ บางรายการอาจจำหน่ายผ่านไลฟ์ก่อน กรุณาแจ้งรหัสสินค้าเพื่อตรวจสอบ</p></details>
-        <details><summary>การจองผ้าที่อยู่ระหว่างการทอ<i></i></summary><p>สินค้าที่ระบุว่า “เปิดจอง” คือผ้าที่อยู่ระหว่างการทอ จองได้ผ่าน Messenger เมื่อทอเสร็จทางร้านจะแจ้งและจัดส่งให้</p></details>
-        <details><summary>บริการตัดชุด<i></i></summary><p>ทางร้านรับตัดเสื้อผ้าไหม เลือกผ้าแล้วแจ้งแบบและขนาดผ่าน Messenger ราคาขึ้นอยู่กับแบบ และมีบริการอัดผ้ากาวผืนละ 130 บาท</p></details>
-        <details><summary>ค่าจัดส่ง<i></i></summary><p>สินค้าบางรายการรวมค่าจัดส่งหรือจัดส่งฟรีตามที่ระบุในโพสต์ รายการอื่นสอบถามค่าจัดส่งได้ผ่าน Messenger ทางร้านจัดส่งทั่วประเทศ</p></details>
-        <details><summary>การดูแลรักษาผ้าไหม<i></i></summary><p>ซักมือด้วยน้ำเย็นและแชมพูอ่อน ไม่บิดผ้า ตากในที่ร่ม รีดด้วยไฟอ่อนด้านใน และเก็บโดยม้วนห่อกระดาษในที่แห้ง</p></details>
-        <details><summary>ตรวจสอบช่องทางทางการของร้านได้อย่างไร<i></i></summary><p>เพจ Facebook ทางการของร้านมีเพียงเพจเดียว คือ <a class="js-fb" href="https://www.facebook.com/Banpamaichonabot" target="_blank" rel="noopener">facebook.com/Banpamaichonabot</a> เปิดมาตั้งแต่ ธ.ค. 2562 มีผู้ติดตามกว่า 61,000 คน เพจที่ใช้ชื่อหรือรูปภาพของร้านนอกเหนือจากนี้ไม่ใช่ช่องทางของบ้านผ้าไหมชนบท TikTok ทางการของร้านคือ @home.silk_ch กรุณาตรวจสอบว่ากำลังติดต่อผ่านแชทของเพจนี้ก่อนโอนเงินทุกครั้ง</p></details>
+        <details><summary>สั่งซื้อยังไง<i></i></summary><p>กดปุ่มรูปถุงที่ผ้าที่ชอบ เลือกได้หลายผืน แล้วกด “ส่งรายการให้ร้านทาง Messenger” หรือพิมพ์รหัสสินค้า (เช่น A-006) ในแชทก็ได้ ร้านจะเช็กของ แล้วแจ้งยอดรวม ค่าส่ง และวิธีชำระเงินในแชท</p></details>
+        <details><summary>ผ้าที่เห็นในเว็บยังมีอยู่ไหม<i></i></summary><p>เว็บเชื่อมกับคลังของร้าน ผืนไหนขายแล้วจะหายจากเว็บเอง แต่บางผืนอาจขายในไลฟ์ไปก่อนไม่กี่นาที ร้านจะยืนยันในแชทว่ายังมีของก่อนให้ชำระเงินทุกครั้ง</p></details>
+        <details><summary>เป็นผ้าไหมแท้ไหม<i></i></summary><p>ทุกชิ้นในร้านเป็นไหมแท้ ทอมือโดยชาวบ้านอำเภอชนบท จังหวัดขอนแก่น ทั้งผ้าผืน เสื้อผ้า กระเป๋า และของที่ระลึก</p></details>
+        <details><summary>ราคาที่ลดในเว็บ ได้ราคานั้นจริงไหม<i></i></summary><p>ได้จริงตามช่วงเวลาที่แสดงบนสินค้า ถ้าส่งรายการจากตะกร้าระหว่างช่วงโปร ข้อความที่ส่งถึงร้านจะเป็นราคาลดให้เลย</p></details>
+        <details><summary>ค่าส่งเท่าไหร่<i></i></summary><p>บางรายการรวมค่าส่งหรือส่งฟรีตามที่ระบุไว้ รายการอื่นร้านจะแจ้งค่าส่งในแชทพร้อมยอดรวม ส่งได้ทั่วประเทศ</p></details>
+        <details><summary>จองผ้าที่ยังทอไม่เสร็จได้ไหม<i></i></summary><p>ได้ ผืนที่ขึ้นว่า “เปิดจอง” คือผ้าที่กำลังทออยู่ ทักจองทาง Messenger ได้เลย ทอเสร็จเมื่อไหร่ร้านจะแจ้งและส่งให้</p></details>
+        <details><summary>รับตัดชุดไหม<i></i></summary><p>รับตัดเสื้อผ้าไหม เลือกผ้าแล้วส่งแบบและขนาดมาทาง Messenger ราคาขึ้นอยู่กับแบบ และมีบริการอัดผ้ากาวผืนละ 130 บาท</p></details>
+        <details><summary>ค้นหาลายผ้าจากรูปใช้ยังไง<i></i></summary><p>ถ่ายหรือเลือกรูปผ้าที่ชอบใน <a href="#finder">ค้นหาลายผ้าจากรูป</a> ระบบจะบอกว่าน่าจะเป็นลายอะไร พร้อมผืนในร้านที่ลายหรือสีใกล้กัน รูปจะไม่ถูกอัปโหลด ผลเป็นการประเมินเบื้องต้น ถามร้านเพื่อยืนยันได้</p></details>
+        <details><summary>ดูแลผ้าไหมยังไง<i></i></summary><p>ซักมือด้วยน้ำเย็นกับแชมพูอ่อนๆ ไม่บิด ตากในที่ร่ม รีดไฟอ่อนจากด้านใน และเก็บแบบม้วนห่อกระดาษไว้ในที่แห้ง</p></details>
+        <details><summary>รู้ได้ยังไงว่ากำลังคุยกับร้านจริง<i></i></summary><p>เพจ Facebook ของร้านมีเพจเดียวคือ <a class="js-fb" href="https://www.facebook.com/Banpamaichonabot" target="_blank" rel="noopener">facebook.com/Banpamaichonabot</a> เปิดตั้งแต่ ธ.ค. 2562 และ TikTok คือ @home.silk_ch เพจอื่นที่ใช้ชื่อหรือรูปของร้านไม่ใช่ร้านเรา ก่อนโอนเงินทุกครั้ง ดูให้แน่ใจว่าคุยอยู่ในแชทของเพจนี้</p></details>
       </div>
+      <p class="faq-more">ไม่เจอคำตอบที่หา? <a class="js-chat" href="#" target="_blank" rel="noopener">ถามร้านทาง Messenger</a></p>
     </div>
   </section>
 
