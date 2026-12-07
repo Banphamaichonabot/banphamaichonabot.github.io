@@ -1625,6 +1625,9 @@
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=st.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top,k=a.width/b.width;
     if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(k-1)<.01)return;
     st.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${k})`},{transformOrigin:'0 0',transform:'none'}],{duration:700,easing:'cubic-bezier(.32,.72,0,1)'})}
+  /* ทำงานเสร็จแล้วผลอยู่นอกจอ (มือถือ: ผลอยู่ใต้รูป) ให้เลื่อนลงไปให้เห็นผลเอง */
+  function fdReveal(){setTimeout(()=>{const el=$('#fdSide');if(!el||!el.firstElementChild)return;const r=el.getBoundingClientRect();
+    if(r.top>innerHeight*.55||r.top<56){const top=scrollY+r.top-72;window.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}},420)}
   async function run(file){
     const res=$('#fdRes'),side=$('#fdSide'),main=$('#fdMain'),ph=$('#fdPh'),url=URL.createObjectURL(file);
     ph.querySelectorAll('img').forEach(x=>x.remove());const im=document.createElement('img');im.onload=()=>{const r=im.naturalWidth/im.naturalHeight;if(r){const k=Math.max(.56,Math.min(1.78,r));ph.style.aspectRatio=String(k);ph.style.setProperty('--r',k)}};im.src=url;im.alt='รูปผ้าที่เลือก';ph.appendChild(im);ph.querySelector('.fd-idle').hidden=true;ph.classList.add('busy');
@@ -1647,7 +1650,7 @@
         side.innerHTML=`<div class="fd-card fd-nf"><small class="fd-k">ขั้นที่ 1 · ตรวจรูป</small><h3>รูปนี้ไม่น่าใช่ผ้าไหม</h3>
           <p>ระบบไม่เห็นผืนผ้าในรูปนี้ ลองถ่ายใหม่ให้ผ้าเต็มกรอบ แสงสว่าง ไม่มีคนหรือของอื่นบัง</p>
           <div class="fd-nfb"><button type="button" class="pill" id="fdRetry">เลือกรูปใหม่</button><button type="button" class="pill ghost" id="fdForce">เป็นผ้าไหม ลองดูลายต่อ</button></div></div>`;
-        res.innerHTML='';fdFlip(main,true);
+        res.innerHTML='';fdFlip(main,true);fdReveal();
         $('#fdRetry').onclick=()=>$('#fdFile').click();
         $('#fdForce').onclick=async()=>{try{window.__track&&__track('finder','force')}catch(_){}ph.classList.add('busy');try{await stage2()}catch(e){side.innerHTML='<p class="fd-msg">ดูลายจากรูปนี้ไม่ได้ ลองเลือกรูปใหม่อีกครั้ง</p>'}finally{ph.classList.remove('busy')}};
         try{window.__track&&__track('finder','notfabric')}catch(_){}
@@ -1676,7 +1679,7 @@
         ${sure?'':'<p class="fd-warn">ยังไม่แน่ใจนัก ลายนี้อาจยังไม่มีในระบบ ลองถ่ายใหม่ให้เห็นลายเต็มกรอบ</p>'}
         <a class="pill fd-go" href="#fdRes">ดูผืนที่คล้ายกัน</a>
       </div>`;
-      side.innerHTML=html+'<p class="fd-note">ผลนี้เป็นการประเมินเบื้องต้น สอบถามร้านเพื่อยืนยันได้</p>';fdFlip(main,true);setTimeout(()=>side.querySelectorAll('.fd-row em').forEach((e,i)=>setTimeout(()=>e.style.width=e.dataset.w+'%',i*120)),350);side.querySelector('.fd-go').onclick=e=>{e.preventDefault();$('#fdRes').scrollIntoView({behavior:'smooth',block:'start'})};
+      side.innerHTML=html+'<p class="fd-note">ผลนี้เป็นการประเมินเบื้องต้น สอบถามร้านเพื่อยืนยันได้</p>';fdFlip(main,true);fdReveal();setTimeout(()=>side.querySelectorAll('.fd-row em').forEach((e,i)=>setTimeout(()=>e.style.width=e.dataset.w+'%',i*120)),350);side.querySelector('.fd-go').onclick=e=>{e.preventDefault();$('#fdRes').scrollIntoView({behavior:'smooth',block:'start'})};
       res.innerHTML='<h4>ผืนในร้านที่คล้ายกัน</h4><div id="fdSim"><p class="fd-msg">กำลังหาผืนที่คล้ายกัน…</p></div>';
       if(!vecs.length){$('#fdSim').innerHTML='<p class="fd-msg">ขณะนี้ยังไม่มีสินค้าให้เทียบ ติดต่อร้านได้เลย</p>';return}
       const top=t.pattern,out=[];
