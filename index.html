@@ -484,10 +484,11 @@
   .fd-empty{background:var(--card);border-radius:var(--r);padding:26px;color:var(--ink-2)}
   @media (max-width:1060px){.nav .srch-btn{margin-left:auto}.nav .srch-btn + .theme-btn{margin-left:0}}
   /* ค้นหา: แผงเลื่อนลงจากด้านบนแบบ apple.com ฉากหลังค่อยๆ มัวลง เนื้อหาค่อยๆ ไหลเข้ามา */
-  .srch{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .4s ease,backdrop-filter .4s ease,-webkit-backdrop-filter .4s ease}
+  .srch{position:fixed;inset:52px 0 0;z-index:80;overflow:hidden;background:rgba(0,0,0,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .4s ease,backdrop-filter .4s ease,-webkit-backdrop-filter .4s ease}
+  body.srch-on .nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
   .srch.open{background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   .srch:not(.open) .box > *{transition-delay:0s;transition-duration:.2s}
-  .srch .panel{background:var(--bg);display:flex;justify-content:center;padding:70px 16px 44px;max-height:100%;overflow-y:auto;box-shadow:0 18px 40px rgba(0,0,0,.08);
+  .srch .panel{background:var(--bg);display:flex;justify-content:center;padding:22px 16px 44px;max-height:100%;overflow-y:auto;box-shadow:0 18px 40px rgba(0,0,0,.08);
     transform:translate3d(0,-100%,0);transition:transform .6s cubic-bezier(.32,.72,0,1);will-change:transform}
   .srch.open .panel{transform:none}
   .srch .box > *{opacity:0;transform:translateY(-18px);transition:opacity .4s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -1429,9 +1430,9 @@
     const toks=q.split(/\s+/).map(key).filter(Boolean),out=all().filter(p=>{const hay=key([p.id,p.name,p.patName,p.color,p.category,p.material,p.short].join(' '));return toks.every(t=>hay.includes(t.replace(/^ลาย/,'').replace(/^สี/,''))||hay.includes(t))});
     res.innerHTML=out.length?out.slice(0,30).map(p=>`<a href="#p/${encodeURIComponent(p.id)}">${(p.images||[])[0]?`<img src="${esc(p.images[0])}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span><b>${esc(p.name)}</b><small>${esc(p.id)}${p.category?' · '+esc(p.category):''}</small></span><em>${fmt(p.price)}</em></a>`).join(''):`<p class="none">ไม่พบสินค้าที่ตรงกับ "${esc(q)}" ลองค้นด้วยคำอื่น หรือสอบถามทางร้านผ่าน Messenger</p>`}
   let shutT=0;
-  function open(){clearTimeout(shutT);box.hidden=false;document.body.style.overflow='hidden';quick();run();void box.offsetWidth;box.classList.add('open');setTimeout(()=>inp.focus({preventScroll:true}),60)}
-  function close(){if(box.hidden)return;box.classList.remove('open');document.body.style.overflow='';const slow=!matchMedia('(prefers-reduced-motion: reduce)').matches;shutT=setTimeout(()=>{box.hidden=true},slow?600:0)}
-  $('#searchBtn').addEventListener('click',open);$('#srchX').addEventListener('click',close);
+  function open(){clearTimeout(shutT);box.hidden=false;document.body.style.overflow='hidden';quick();run();void box.offsetWidth;box.classList.add('open');document.body.classList.add('srch-on');setTimeout(()=>inp.focus({preventScroll:true}),60)}
+  function close(){if(box.hidden)return;box.classList.remove('open');document.body.classList.remove('srch-on');document.body.style.overflow='';const slow=!matchMedia('(prefers-reduced-motion: reduce)').matches;shutT=setTimeout(()=>{box.hidden=true},slow?600:0)}
+  $('#searchBtn').addEventListener('click',()=>box.hidden||!box.classList.contains('open')?open():close());$('#srchX').addEventListener('click',close);
   inp.addEventListener('input',run);
   $('#srchQuick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;inp.value=b.textContent;run()});
   res.addEventListener('click',e=>{if(e.target.closest('a'))close()});
