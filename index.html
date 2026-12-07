@@ -679,7 +679,7 @@
   .co .fe{color:var(--brand);font-size:13px;min-height:0}.co .fe:empty{display:none}.co input.bad,.co select.bad{border-color:var(--brand)}
   .co select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg-2);border:1px solid transparent;border-radius:12px;padding:11px 13px}
   /* segmented control แบบ iOS: แผ่นขาวเลื่อนตามด้วยสปริง กดค้างแล้วหดเล็กน้อย */
-  .howseg{--i:0;position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border-radius:999px;background:var(--bg-2);margin:-10px 0 26px;isolation:isolate;-webkit-tap-highlight-color:transparent;user-select:none}
+  .howseg{--i:0;position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border-radius:999px;background:var(--bg-2);margin:-6px 0 22px;isolation:isolate;-webkit-tap-highlight-color:transparent;user-select:none}
   .howseg[hidden]{display:none}
   .howseg::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/2);border-radius:999px;background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04),0 0 0 .5px rgba(0,0,0,.04);transform:translateX(calc(var(--i) * 100%)) scale(var(--sc,1));transition:transform .38s cubic-bezier(.32,1.25,.5,1)}
   .howseg.press::before{--sc:.95;transition-duration:.2s}
@@ -688,6 +688,10 @@
   .howseg button[aria-selected=true]{color:var(--ink);font-weight:600}
   .howseg button:active:not([aria-selected=true]){opacity:.55}
   .howwrap{position:relative;overflow:hidden;transition:height .45s cubic-bezier(.32,.72,0,1)}
+  .howwrap{padding:10px 12px;margin:-10px -12px}
+  .howwrap .no-need{margin-top:0}
+  .howwrap.sw [data-howp] *{animation:none!important;transition:none!important}
+  .howwrap [data-howp]{will-change:opacity,transform,filter}
   @media (max-width:600px){.howseg{display:grid;width:100%}.howseg button{padding:9px 8px;font-size:14px}}
   @media (prefers-reduced-motion:reduce){.howseg::before,.howwrap{transition:none}}
   .qrph .qrm{align-items:center;text-align:center;color:#111}
@@ -1777,12 +1781,14 @@
       const out=panes.find(p=>!p.hidden),inn=panes.find(p=>p.dataset.howp===k);
       $('#howSub').textContent=k==='web'?'สั่งซื้อและจ่ายเงินในเว็บไซต์':'สั่งซื้อผ่าน Facebook Messenger';
       if(RM||!out||!inn.animate){panes.forEach(p=>p.hidden=p!==inn);return}
-      const h0=wrap.offsetHeight;inn.hidden=false;
-      out.style.cssText='position:absolute;left:0;right:0;top:0';
-      const h1=inn.offsetHeight;wrap.style.height=h0+'px';wrap.offsetHeight;wrap.style.height=h1+'px';
-      const o={duration:450,easing:EZ};
-      inn.animate([{transform:`translateX(${dir*100}%)`},{transform:'none'}],o);
-      out.animate([{transform:'none',opacity:1},{transform:`translateX(${-dir*30}%)`,opacity:.4}],o).onfinish=()=>{out.hidden=true;out.style.cssText='';wrap.style.height=''};
+      // เบลอ + เลื่อนออก แล้วค่อยเลื่อนเข้า + คมชัด (ทีละอัน ไม่ซ้อนกัน)
+      const tok=(go.t=(go.t||0)+1);panes.forEach(p=>p.getAnimations().forEach(x=>x.cancel()));
+      const h0=wrap.offsetHeight;wrap.style.height=h0+'px';wrap.classList.add('sw');
+      const a1=out.animate([{opacity:1,filter:'blur(0)',transform:'none'},{opacity:0,filter:'blur(10px)',transform:`translateX(${-dir*36}px)`}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+      a1.onfinish=()=>{if(tok!==go.t)return;out.hidden=true;a1.cancel();inn.hidden=false;
+        const h1=inn.offsetHeight;wrap.style.height=h1+'px';
+        const a2=inn.animate([{opacity:0,filter:'blur(10px)',transform:`translateX(${dir*36}px)`},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});
+        a2.onfinish=()=>{if(tok!==go.t)return;wrap.style.height='';wrap.classList.remove('sw')}};
     };
     howSeg.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(b)go(b.dataset.how)});
     // ลากนิ้ว/เมาส์บนแถบเพื่อเลื่อนแผ่นขาวเหมือน iOS
