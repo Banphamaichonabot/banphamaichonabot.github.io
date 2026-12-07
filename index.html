@@ -78,7 +78,7 @@
   .hero-media .frame > div{overflow:hidden;border-radius:calc(14px * (1 - var(--p,0)))}
   .hero-media .frame > div:nth-child(even) img{transform:translateY(calc(-4% * var(--p,0))) scale(1.1)}
   .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.12 - .12 * var(--p,0)))}
-  @media (max-width:700px){.hero-media .frame{aspect-ratio:4/5;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}}
+  @media (max-width:700px){.hero-media .frame{aspect-ratio:2/3;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}}
   .facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:760px;margin:48px auto 0;padding:0 16px;text-align:center}
   .facts b{display:block;font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
   .facts span{font-size:14px;color:var(--ink-2)}
@@ -708,11 +708,11 @@
   } else {
     // รูปผ้าจริงจากเพจ Facebook ของร้าน (เก็บไว้ในคลังรูปของร้านบน Supabase)
     heroFrame.innerHTML = [
-      ['hero1','ผ้าไหมมัดหมี่สีชมพูบานเย็น'],
-      ['hero2','ผ้าไหมมัดหมี่ลายขอสีม่วง'],
-      ['hero3','ผ้าไหมมัดหมี่สีม่วงลายดอก'],
-      ['hero4','ผ้าไหมทอมือของร้านบ้านผ้าไหมชนบท']
-    ].map(([id,alt]) => `<div><img src="${siteImg(id)}" alt="${alt}"></div>`).join('');
+      ['hero1','ผ้าไหมมัดหมี่พื้นส้มและพื้นม่วงอ่อน จัดแสดงพร้อมกงปั่นไหม'],
+      ['hero2','ผ้าไหมมัดหมี่พื้นเขียวมะกอก เชิงผ้าลายนาค'],
+      ['hero3','ผ้าไหมมัดหมี่พื้นน้ำเงินม่วง และผ้าผืนลายต่าง ๆ'],
+      ['hero4','ผ้าไหมมัดหมี่พื้นเหลือง ในตู้จัดแสดงของร้าน']
+    ].map(([id,alt]) => `<div><img src="assets/${id}.jpg?v=2" alt="${alt}" decoding="async"></div>`).join('');
   }
   if (SHOP.storyImage) $('#storyImg').src = SHOP.storyImage;
 
