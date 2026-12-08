@@ -288,6 +288,7 @@
     'ยังไม่เห็นลายที่ระบบรู้จักชัดๆ สอบถามร้านเพื่อยืนยันชื่อลายได้': "No pattern we know is clearly visible. Ask us to confirm.",
     'เช่น 160 หมู่ 3 ถ.ประจันตะเสน': 'e.g. 160 Moo 3, Prachantasen Rd.',
     'น้ำไหล': 'Nam Lai', 'รวมดาว': 'Ruam Dao', '2 ตะกอ': '2-heddle', '3 ตะกอ': '3-heddle', 'ผ้าหน้านาง': 'Na Nang', 'ผ้าไหมทั้งหมด': 'All silk',
+    'ราคา': 'Price', 'ต่ำสุด': 'Min', 'สูงสุด': 'Max', 'ช่วงราคา': 'Price range', 'ราคาต่ำสุด': 'Minimum price', 'ราคาสูงสุด': 'Maximum price', 'ล้างช่วงราคา': 'Clear price range', 'ไม่มีสินค้าในช่วงราคานี้ ลองขยายช่วงราคา': 'Nothing in this price range. Try widening it.',
     'ความมั่นใจสูง': 'High confidence', 'ความมั่นใจปานกลาง': 'Medium confidence', 'ความมั่นใจต่ำ': 'Low confidence', 'รูปผ้าที่เลือก': 'Selected photo',
     // สั่งซื้อในเว็บ
     'ชื่อ-นามสกุล': 'Full name', 'ชื่อผู้รับ': 'Recipient name', 'เบอร์มือถือ': 'Mobile number', 'ที่อยู่': 'Address', 'รหัสไปรษณีย์': 'Postcode', 'ตำบล / อำเภอ': 'Subdistrict / district', 'แขวง / เขต': 'Subdistrict / district',

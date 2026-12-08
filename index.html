@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script src="i18n.js?v=13"></script>
+<script src="i18n.js?v=14"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
@@ -203,6 +203,14 @@
   .chip .n{opacity:.55;margin-left:5px;font-size:12.5px}
   .seg select{height:36px;border-radius:999px;border:0;box-shadow:0 0 0 1px var(--rule) inset;background:var(--card);padding:0 14px;font:inherit;font-size:14px;color:var(--ink)}
   .seg .spacer{flex:1}
+.prange{display:inline-flex;align-items:center;gap:4px;height:36px;border-radius:999px;box-shadow:0 0 0 1px var(--rule) inset;background:var(--card);padding:0 6px 0 14px;font-size:14px;color:var(--ink)}
+.seg .prange~.spacer{flex:1 1 0;flex-basis:0}
+@media(max-width:480px){.prange{padding-left:8px}.prange input{width:60px}.prange .pl{display:none}}
+.prange .pl{color:var(--ink-2);margin-right:4px}.prange .dash{color:var(--ink-2)}
+.prange input{width:76px;border:0;background:none;font:inherit;font-size:14px;color:var(--ink);text-align:center;padding:4px 2px;-moz-appearance:textfield}
+.prange input::-webkit-outer-spin-button,.prange input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.prange input:focus{outline:none}.prange:focus-within{box-shadow:0 0 0 2px var(--brand) inset}
+.prange button{border:0;background:var(--rule);color:var(--ink);width:22px;height:22px;border-radius:50%;font-size:11px;cursor:pointer;margin-left:2px}
   @media (max-width:600px){.seg .spacer{flex-basis:100%}}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
@@ -813,6 +821,7 @@
       <div class="subcats allonly" id="subChips" hidden role="group" aria-label="ประเภทผ้าไหม"></div>
       <div class="seg allonly" role="group" aria-label="กรองสินค้า">
         <div id="chips" style="display:contents"></div>
+        <div class="prange" role="group" aria-label="ช่วงราคา"><span class="pl">ราคา</span><input id="pMin" type="number" inputmode="numeric" min="0" step="100" placeholder="ต่ำสุด" aria-label="ราคาต่ำสุด"><span class="dash">–</span><input id="pMax" type="number" inputmode="numeric" min="0" step="100" placeholder="สูงสุด" aria-label="ราคาสูงสุด"><button type="button" id="pClr" aria-label="ล้างช่วงราคา" hidden>✕</button></div>
         <span class="spacer"></span>
         <select id="cat" aria-label="หมวดหมู่" hidden></select>
         <select id="sort" aria-label="เรียงลำดับ">
@@ -1304,7 +1313,7 @@
   });
 
   // ตัวกรอง
-  let fStatus = 'all', fCat = 'all', fSub = 'all', sort = 'new', fQ = '', allOn = false;
+  let pMin = 0, pMax = 0, fStatus = 'all', fCat = 'all', fSub = 'all', sort = 'new', fQ = '', allOn = false;
   /* หมวดย่อยของผ้าไหม: ดูจากชื่อลาย ประเภทผ้า เทคนิค (ข้อมูลภาษาไทยจากคลัง) แสดงเฉพาะหมวดที่มีของ */
   const SUBS = [['สายฝน', /สายฝน/], ['น้ำไหล', /น้ำไหล/], ['รวมดาว', /รวมดาว/], ['2 ตะกอ', /(2|สอง)\s*ตะกอ/], ['3 ตะกอ', /(3|สาม)\s*ตะกอ/], ['ผ้าหน้านาง', /หน้านาง/]];
   const subHit = (p, k) => { const s = SUBS.find(x => x[0] === k); return !!s && s[1].test(p._k || [p.patName, p.material, p.subtype, p.name].join(' ')); };
@@ -1336,11 +1345,15 @@
   $('#catChips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; fCat = b.dataset.c; fSub = 'all'; $('#catChips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); buildSubs(); render(); });
   $('#subChips').addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (!b) return; fSub = b.dataset.sub; $('#subChips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
   $('#sort').onchange = e => { sort = e.target.value; render(); };
+  /* ช่วงราคา: กรอกต่ำสุด/สูงสุดอย่างใดอย่างหนึ่งก็ได้ ใช้ราคาที่ลูกค้าจ่ายจริง (ราคาโปรถ้ามี) */
+  { let t; const upd = () => { let a = Math.max(0, Math.round(+$('#pMin').value || 0)), b = Math.max(0, Math.round(+$('#pMax').value || 0)); if (a && b && a > b) [a, b] = [b, a]; pMin = a; pMax = b; $('#pClr').hidden = !(a || b); render(); };
+    for (const id of ['#pMin', '#pMax']) $(id).addEventListener('input', () => { clearTimeout(t); t = setTimeout(upd, 250); });
+    $('#pClr').onclick = () => { $('#pMin').value = ''; $('#pMax').value = ''; upd(); }; }
 
   function list(){
     const qk = t => String(t || '').toLowerCase().replace(/\s+/g, '').replace(/[่้๊๋็์]/g, '');
     const toks = allOn ? fQ.trim().split(/\s+/).map(qk).filter(Boolean) : [];
-    let l = ALL.filter(p => (fStatus === 'all' || p.status === fStatus) && (fCat === 'all' || (fCat === 'sale' ? offPct(p) > 0 : catOf(p) === fCat)) && (fCat !== 'ผ้าไหม' || fSub === 'all' || subHit(p, fSub)) && (!toks.length || (h => toks.every(t => h.includes(t) || h.includes(t.replace(/^(ลาย|สี)/, ''))))(qk([p.id, p.name, p.patName, p.color, catOf(p), p.material, p.short].join(' ')))));
+    let l = ALL.filter(p => (fStatus === 'all' || p.status === fStatus) && (fCat === 'all' || (fCat === 'sale' ? offPct(p) > 0 : catOf(p) === fCat)) && (fCat !== 'ผ้าไหม' || fSub === 'all' || subHit(p, fSub)) && (!pMin || (p.price || 0) >= pMin) && (!pMax || (p.price || 0) <= pMax) && (!toks.length || (h => toks.every(t => h.includes(t) || h.includes(t.replace(/^(ลาย|สี)/, ''))))(qk([p.id, p.name, p.patName, p.color, catOf(p), p.material, p.short].join(' ')))));
     if (sort === 'low') l = [...l].sort((a,b) => (a.price||1e9) - (b.price||1e9));
     if (sort === 'high') l = [...l].sort((a,b) => (b.price||0) - (a.price||0));
     if (fStatus === 'all') l = [...l].sort((a,b) => (a.status==='sold') - (b.status==='sold'));
@@ -1349,7 +1362,7 @@
 
   function render(){
     let l = list(); const grid = $('#grid');
-    if (!l.length){ grid.innerHTML = `<div class="empty" style="grid-column:1/-1">ยังไม่มีสินค้าในหมวดนี้ กรุณาเลือกหมวดอื่นหรือติดต่อร้าน</div>`; return; }
+    if (!l.length){ grid.innerHTML = `<div class="empty" style="grid-column:1/-1">${pMin || pMax ? 'ไม่มีสินค้าในช่วงราคานี้ ลองขยายช่วงราคา' : 'ยังไม่มีสินค้าในหมวดนี้ กรุณาเลือกหมวดอื่นหรือติดต่อร้าน'}</div>`; return; }
     const total = l.length; if (!allOn) l = l.slice(0, HOME_N);
     const ab = $('#allBtn'); if (ab) ab.textContent = `ดูสินค้าทั้งหมด (${ALL.filter(p => p.status !== 'sold').length})`;
     grid.innerHTML = l.map(p => {
