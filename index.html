@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script src="i18n.js?v=6"></script>
+<script src="i18n.js?v=7"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
@@ -1605,7 +1605,7 @@
 </script>
 
 <script>window.SILK_MODEL_BASE='/silk-stock/';</script>
-<script src="/silk-stock/pattern.js?v=20261208a"></script>
+<script src="/silk-stock/pattern.js?v=20261208b"></script>
 <script>
 (function(){
   const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1675,7 +1675,7 @@
         const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img),rgb=lab.rgb;window.__fdImg=img;
         const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&(p.images||[]).length),vecs=[];
         for(const p of items.slice(0,120)){const v=await itemVec(p);if(!v)continue;let cs=0;for(let i=0;i<v.emb.length;i++)cs+=v.emb[i]*r.emb[i];vecs.push({p,v,cs})}
-        /* ดูทีละส่วนด้วย: ผ้าที่ผสม 2–3 ลาย หรือคิดลายใหม่ จะสรุปเป็น "ลายประยุกต์" แล้วบอกว่าส่วนไหนคล้ายลายอะไร */
+        /* ดูทีละส่วนด้วย: ผ้าที่ผสม 2–3 ลาย หรือคิดลายใหม่ จะสรุปเป็น "ลายหมี่ประยุกต์" แล้วบอกว่าส่วนไหนคล้ายลายอะไร */
         let reg=null;if(SP.regions){try{reg=await SP.regions(img,{onStep:(k,n)=>say(`ขั้นที่ 2/2 · กำลังดูทีละส่วน ${k}/${n}…`)})}catch(_){reg=null}}
         window.__fdReg=reg;const j=SP.judge?SP.judge(r,reg):null;
         render(r,q,rgb,vecs,sc,j,reg);
@@ -1721,10 +1721,10 @@
       const t0=r.model[0],app=!!(j&&j.applied),t=j&&!app?{pattern:j.pattern,p:j.p}:t0,sure=app||t.p>=0.45;
       const nm=x=>/^ลาย/.test(x)?x:'ลาย'+x,bare=x=>String(x||'').replace(/^ลาย/,'');
       const lv=t.p>=.7?['สูง','hi']:t.p>=.45?['ปานกลาง','mid']:['ต่ำ','lo'];
-      const AP='ลายประยุกต์',title=app?AP:t.pattern;
+      const AP='ลายหมี่ประยุกต์',title=app?AP:t.pattern;
       const same=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&bare(p.patName)===bare(title));
       const parts=app&&reg&&reg.parts.length?reg.parts.slice(0,3):null;
-      const whyTxt=app?({mixed:'เห็นหลายลายอยู่ในผืนเดียว',new:'ลายนี้ยังไม่มีในระบบ',close:'ก้ำกึ่งระหว่างหลายลาย',mem:'ร้านจัดผืนแบบนี้เป็นลายประยุกต์'}[j.why]||''):'';
+      const whyTxt=app?({mixed:'เห็นหลายลายอยู่ในผืนเดียว',new:'ลายนี้ยังไม่มีในระบบ',close:'ก้ำกึ่งระหว่างหลายลาย',mem:'ร้านจัดผืนแบบนี้เป็นลายหมี่ประยุกต์'}[j.why]||''):'';
       const pr=same.map(p=>+p.price).filter(Boolean),rng=pr.length?(Math.min(...pr)===Math.max(...pr)?fmt(pr[0]):fmt(Math.min(...pr))+' – '+fmt(Math.max(...pr))):'';
       const [cr,cg,cb]=rgb||[180,160,170];
       let html=`<div class="fd-card">
@@ -1736,7 +1736,7 @@
           <div><small>ในร้านตอนนี้</small><b>${same.length?same.length+' ผืน':'ยังไม่มี'}</b>${rng?`<span>${rng}</span>`:''}</div>
           <div><small>โทนสีในรูป</small><b><i class="fd-sw" style="background:rgb(${cr},${cg},${cb})"></i></b><span>ใช้หาผืนสีใกล้กัน</span></div>
         </div>
-        ${app?`<p class="fd-warn">${parts?'ลายประยุกต์ทายชื่อเป๊ะไม่ได้ ดูในรูปว่าส่วนไหนคล้ายลายอะไร':'ยังไม่เห็นลายที่ระบบรู้จักชัดๆ'} สอบถามร้านเพื่อยืนยันชื่อลายได้</p>`:''}${sure?'':'<p class="fd-warn">ยังไม่แน่ใจนัก ลายนี้อาจยังไม่มีในระบบ ลองถ่ายใหม่ให้เห็นลายเต็มกรอบ</p>'}
+        ${app?`<p class="fd-warn">${parts?'ลายหมี่ประยุกต์ทายชื่อเป๊ะไม่ได้ ดูในรูปว่าส่วนไหนคล้ายลายอะไร':'ยังไม่เห็นลายที่ระบบรู้จักชัดๆ'} สอบถามร้านเพื่อยืนยันชื่อลายได้</p>`:''}${sure?'':'<p class="fd-warn">ยังไม่แน่ใจนัก ลายนี้อาจยังไม่มีในระบบ ลองถ่ายใหม่ให้เห็นลายเต็มกรอบ</p>'}
         <a class="pill fd-go" href="#fdRes">ดูผืนที่คล้ายกัน</a>
         <button type="button" class="pill ghost fd-mapbtn">ดูว่าตรงไหนเป็นลายอะไร</button>
         <div class="fd-legend" hidden></div>

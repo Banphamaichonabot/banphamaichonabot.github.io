@@ -17,7 +17,7 @@
   /* ---------- ทับศัพท์ ---------- */
   // หน่วยคำในชื่อลาย/สถานที่ เรียงยาวก่อนสั้น ตัดคำแบบยาวสุดก่อน
   const W = {
-    'มัดหมี่ประยุกต์': 'Contemporary Mudmee', 'มัดหมี่': 'Mudmee', 'ประยุกต์': 'Contemporary', 'โบราณ': 'Classic', 'ผสม': '&',
+    'มัดหมี่ประยุกต์': 'Contemporary Mudmee', 'ลายหมี่ประยุกต์': 'Contemporary Mudmee', 'หมี่ประยุกต์': 'Contemporary Mudmee', 'มัดหมี่': 'Mudmee', 'ประยุกต์': 'Contemporary', 'โบราณ': 'Classic', 'ผสม': '&',
     'จี่เพชร': 'Chi Phet', 'พวงดอกไม้': 'Phuang Dok Mai', 'นพเก้า': 'Nopphakao', 'กงสาย': 'Kong Sai', 'ไข่เขรม': 'Khai Khem',
     'นาคเชิงเทียน': 'Nak Choeng Thian', 'เชิงเทียน': 'Choeng Thian', 'นาค': 'Nak', 'ขุมทรัพย์': 'Khum Sap', 'ขอเจ้าฟ้า': 'Kho Chao Fa',
     'จั๋ว': 'Chua', 'จั่ว': 'Chua', 'ลำน้ำพอง': 'Lam Nam Phong', 'หมีบักบก': 'Mi Bak Bok', 'หมี่บักบก': 'Mi Bak Bok', 'ปีกหงส์': 'Pik Hong',
@@ -282,8 +282,8 @@
     'ดูว่าตรงไหนเป็นลายอะไร': 'Show which area is which pattern', 'ซ่อนช่องลาย': 'Hide pattern map', 'ไม่แน่ใจ': 'Unsure',
     'แบ่งรูปเป็นช่องแล้วให้ AI ดูทีละช่อง ตัวเลขคือความมั่นใจของช่องนั้น ใช้ดูประกอบ ไม่ได้แม่นทุกจุด': 'The photo is split into tiles and the AI reads each one. Numbers show its confidence per tile. A guide only, not exact everywhere.',
     'ลายที่คิดขึ้นใหม่หรือผสมหลายลาย': 'A new design or a blend of patterns', 'ส่วนในผืนที่คล้ายลาย': 'Parts that resemble', 'เห็นหลายลายอยู่ในผืนเดียว': 'Several patterns in one piece',
-    'ลายนี้ยังไม่มีในระบบ': 'Not in our pattern library yet', 'ก้ำกึ่งระหว่างหลายลาย': 'Between several patterns', 'ร้านจัดผืนแบบนี้เป็นลายประยุกต์': 'We list pieces like this as contemporary',
-    'ลายประยุกต์ทายชื่อเป๊ะไม่ได้ ดูในรูปว่าส่วนไหนคล้ายลายอะไร สอบถามร้านเพื่อยืนยันชื่อลายได้': "Contemporary designs can't be named exactly. The map shows which part resembles which pattern. Ask us to confirm.",
+    'ลายนี้ยังไม่มีในระบบ': 'Not in our pattern library yet', 'ก้ำกึ่งระหว่างหลายลาย': 'Between several patterns', 'ร้านจัดผืนแบบนี้เป็นลายหมี่ประยุกต์': 'We list pieces like this as Contemporary Mudmee',
+    'ลายหมี่ประยุกต์ทายชื่อเป๊ะไม่ได้ ดูในรูปว่าส่วนไหนคล้ายลายอะไร สอบถามร้านเพื่อยืนยันชื่อลายได้': "Contemporary Mudmee designs can't be named exactly. The map shows which part resembles which pattern. Ask us to confirm.",
     'ยังไม่เห็นลายที่ระบบรู้จักชัดๆ สอบถามร้านเพื่อยืนยันชื่อลายได้': "No pattern we know is clearly visible. Ask us to confirm.",
     'ความมั่นใจสูง': 'High confidence', 'ความมั่นใจปานกลาง': 'Medium confidence', 'ความมั่นใจต่ำ': 'Low confidence', 'รูปผ้าที่เลือก': 'Selected photo',
     // สั่งซื้อในเว็บ
