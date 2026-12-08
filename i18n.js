@@ -286,6 +286,7 @@
     'ลายนี้ยังไม่มีในระบบ': 'Not in our pattern library yet', 'ไม่ใกล้ลายไหนในระบบเลย': 'Not close to any pattern we know', 'ก้ำกึ่งระหว่างหลายลาย': 'Between several patterns', 'ร้านจัดผืนแบบนี้เป็นลายหมี่ประยุกต์': 'We list pieces like this as Contemporary Mudmee',
     'ลายหมี่ประยุกต์ทายชื่อเป๊ะไม่ได้ ดูในรูปว่าส่วนไหนคล้ายลายอะไร สอบถามร้านเพื่อยืนยันชื่อลายได้': "Contemporary Mudmee designs can't be named exactly. The map shows which part resembles which pattern. Ask us to confirm.",
     'ยังไม่เห็นลายที่ระบบรู้จักชัดๆ สอบถามร้านเพื่อยืนยันชื่อลายได้': "No pattern we know is clearly visible. Ask us to confirm.",
+    'เช่น 160 หมู่ 3 ถ.ประจันตะเสน': 'e.g. 160 Moo 3, Prachantasen Rd.',
     'ความมั่นใจสูง': 'High confidence', 'ความมั่นใจปานกลาง': 'Medium confidence', 'ความมั่นใจต่ำ': 'Low confidence', 'รูปผ้าที่เลือก': 'Selected photo',
     // สั่งซื้อในเว็บ
     'ชื่อ-นามสกุล': 'Full name', 'ชื่อผู้รับ': 'Recipient name', 'เบอร์มือถือ': 'Mobile number', 'ที่อยู่': 'Address', 'รหัสไปรษณีย์': 'Postcode', 'ตำบล / อำเภอ': 'Subdistrict / district', 'แขวง / เขต': 'Subdistrict / district',
