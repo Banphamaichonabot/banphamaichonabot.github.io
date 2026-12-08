@@ -281,6 +281,10 @@
     'ขั้นที่ 2/2 · กำลังดูลายผ้า…': 'Step 2/2 · Reading the pattern…', 'กำลังดูลายผ้า… ครั้งแรกอาจใช้เวลาสักครู่': 'Reading the pattern… the first run may take a moment.',
     'ดูว่าตรงไหนเป็นลายอะไร': 'Show which area is which pattern', 'ซ่อนช่องลาย': 'Hide pattern map', 'ไม่แน่ใจ': 'Unsure',
     'แบ่งรูปเป็นช่องแล้วให้ AI ดูทีละช่อง ตัวเลขคือความมั่นใจของช่องนั้น ใช้ดูประกอบ ไม่ได้แม่นทุกจุด': 'The photo is split into tiles and the AI reads each one. Numbers show its confidence per tile. A guide only, not exact everywhere.',
+    'ลายที่คิดขึ้นใหม่หรือผสมหลายลาย': 'A new design or a blend of patterns', 'ส่วนในผืนที่คล้ายลาย': 'Parts that resemble', 'เห็นหลายลายอยู่ในผืนเดียว': 'Several patterns in one piece',
+    'ลายนี้ยังไม่มีในระบบ': 'Not in our pattern library yet', 'ก้ำกึ่งระหว่างหลายลาย': 'Between several patterns', 'ร้านจัดผืนแบบนี้เป็นลายประยุกต์': 'We list pieces like this as contemporary',
+    'ลายประยุกต์ทายชื่อเป๊ะไม่ได้ ดูในรูปว่าส่วนไหนคล้ายลายอะไร สอบถามร้านเพื่อยืนยันชื่อลายได้': "Contemporary designs can't be named exactly. The map shows which part resembles which pattern. Ask us to confirm.",
+    'ยังไม่เห็นลายที่ระบบรู้จักชัดๆ สอบถามร้านเพื่อยืนยันชื่อลายได้': "No pattern we know is clearly visible. Ask us to confirm.",
     'ความมั่นใจสูง': 'High confidence', 'ความมั่นใจปานกลาง': 'Medium confidence', 'ความมั่นใจต่ำ': 'Low confidence', 'รูปผ้าที่เลือก': 'Selected photo',
     // สั่งซื้อในเว็บ
     'ชื่อ-นามสกุล': 'Full name', 'ชื่อผู้รับ': 'Recipient name', 'เบอร์มือถือ': 'Mobile number', 'ที่อยู่': 'Address', 'รหัสไปรษณีย์': 'Postcode', 'ตำบล / อำเภอ': 'Subdistrict / district', 'แขวง / เขต': 'Subdistrict / district',
@@ -288,6 +292,7 @@
     'แนบสลิป': 'Attach slip', 'ชำระเงินแล้ว': 'Paid', 'ขอบคุณที่สั่งซื้อ': 'Thank you for your order', 'คัดลอกลิงก์ติดตาม': 'Copy tracking link', 'ติดตามออเดอร์': 'Track order', 'กลับไปหน้าร้าน': 'Back to shop',
   };
   const P = [
+    [/^ขั้นที่ 2\/2 · กำลังดูทีละส่วน (\d+)\/(\d+)…$/, (m, k, n) => `Step 2/2 · Reading part ${k} of ${n}…`],
     [/^ใส่ตะกร้าแล้ว · มี (\d+) รายการ$/, (m, n) => `Added to cart · ${n} item${n > 1 ? 's' : ''}`],
     [/^ใส่ตะกร้าแล้ว ตอนนี้มี (\d+) รายการ$/, (m, n) => `Added to cart · ${n} item${n > 1 ? 's' : ''}`],
     [/^ในตะกร้า (\d+) ชิ้น$/, (m, n) => `${n} in cart`], [/^รอชำระเงิน · รวม (฿[\d,]+)$/, (m, a) => `Awaiting payment · ${a}`],

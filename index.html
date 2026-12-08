@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script src="i18n.js?v=5"></script>
+<script src="i18n.js?v=6"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
@@ -1605,7 +1605,7 @@
 </script>
 
 <script>window.SILK_MODEL_BASE='/silk-stock/';</script>
-<script src="/silk-stock/pattern.js?v=20261207d"></script>
+<script src="/silk-stock/pattern.js?v=20261208a"></script>
 <script>
 (function(){
   const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1675,7 +1675,10 @@
         const img=await SP.toImage(file),r=await SP.predict(img),q=lab(img),rgb=lab.rgb;window.__fdImg=img;
         const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&(p.images||[]).length),vecs=[];
         for(const p of items.slice(0,120)){const v=await itemVec(p);if(!v)continue;let cs=0;for(let i=0;i<v.emb.length;i++)cs+=v.emb[i]*r.emb[i];vecs.push({p,v,cs})}
-        render(r,q,rgb,vecs,sc);
+        /* ดูทีละส่วนด้วย: ผ้าที่ผสม 2–3 ลาย หรือคิดลายใหม่ จะสรุปเป็น "ลายประยุกต์" แล้วบอกว่าส่วนไหนคล้ายลายอะไร */
+        let reg=null;if(SP.regions){try{reg=await SP.regions(img,{onStep:(k,n)=>say(`ขั้นที่ 2/2 · กำลังดูทีละส่วน ${k}/${n}…`)})}catch(_){reg=null}}
+        window.__fdReg=reg;const j=SP.judge?SP.judge(r,reg):null;
+        render(r,q,rgb,vecs,sc,j,reg);
       };
       if(sc!=null&&sc<GATE_TH){
         side.innerHTML=`<div class="fd-card fd-nf"><small class="fd-k">ขั้นที่ 1 · ตรวจรูป</small><h3>รูปนี้ไม่น่าใช่ผ้าไหม</h3>
@@ -1694,49 +1697,55 @@
   const MAPC=['#b3243a','#2f6fdb','#1f9d6b','#d98c1f','#7b4bd1','#cf3f8f','#2aa1b5','#8a6d3b'];
   async function fdMap(btn,leg,nm,top){const ph=$('#fdPh'),img=window.__fdImg;if(!img||!window.SilkPattern)return;
     const old=ph.querySelector('.fd-map');if(old){old.remove();leg.hidden=true;btn.textContent='ดูว่าตรงไหนเป็นลายอะไร';return}
-    const SP=window.SilkPattern,W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,cell=Math.min(W,H)/3,cols=Math.max(1,Math.round(W/cell)),rows=Math.max(1,Math.round(H/cell)),cw=W/cols,ch=H/rows;
+    const SP=window.SilkPattern,W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,cell=Math.min(W,H)/2,cols=Math.max(1,Math.round(W/cell)),rows=Math.max(1,Math.round(H/cell)),cw=W/cols,ch=H/rows;
     btn.disabled=true;const lab0=btn.textContent;const cells=[];const c=document.createElement('canvas'),S=256;c.width=S;c.height=Math.round(S*ch/cw);const g=c.getContext('2d');
-    try{for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){btn.textContent=`กำลังดูทีละช่อง ${cells.length+1}/${rows*cols}`;
+    const rg=window.__fdReg;
+    if(rg&&rg.cells&&rg.cols===cols&&rg.rows===rows){for(const k of rg.cells)cells.push({x:k.x,y:k.y,pat:k.pattern,p:k.p})}
+    else try{for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){btn.textContent=`กำลังดูทีละช่อง ${cells.length+1}/${rows*cols}`;
         g.drawImage(img,x*cw,y*ch,cw,ch,0,0,c.width,c.height);const a=await SP.analyse(c),labels=SP.meta.labels;let bi=0;a.probs.forEach((v,i)=>{if(v>a.probs[bi])bi=i});
         cells.push({x,y,pat:labels[bi],p:a.probs[bi]})}
     }catch(e){btn.disabled=false;btn.textContent=lab0;return}
     // สีตามลาย: ลายหลักของผลได้สีแดงก่อน ที่เหลือเรียงตามจำนวนช่อง
-    const cnt={};cells.filter(k=>k.p>=.35).forEach(k=>cnt[k.pat]=(cnt[k.pat]||0)+1);
+    const cnt={};cells.filter(k=>k.p>=.6).forEach(k=>cnt[k.pat]=(cnt[k.pat]||0)+1);
     const order=Object.keys(cnt).sort((a,b)=>(b===top)-(a===top)||cnt[b]-cnt[a]),col={};order.forEach((k,i)=>col[k]=MAPC[i%MAPC.length]);
     const cv=document.createElement('canvas');cv.className='fd-map';ph.appendChild(cv);
     const draw=()=>{const R=ph.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=R.width*dpr;cv.height=R.height*dpr;const k=Math.min(R.width/W,R.height/H),dw=W*k,dh=H*k,ox=(R.width-dw)/2,oy=(R.height-dh)/2,x2=cv.getContext('2d');x2.setTransform(dpr,0,0,dpr,0,0);x2.clearRect(0,0,R.width,R.height);
-      for(const q of cells){const X=ox+q.x*cw*k,Y=oy+q.y*ch*k,w=cw*k,h=ch*k,cc=q.p>=.35?col[q.pat]:'#777';x2.fillStyle=cc+(q.p>=.35?'66':'33');x2.fillRect(X+1,Y+1,w-2,h-2);x2.strokeStyle=cc;x2.lineWidth=2;x2.strokeRect(X+1,Y+1,w-2,h-2);
-        if(q.p>=.35){x2.fillStyle='#fff';x2.font='600 12px '+getComputedStyle(document.body).fontFamily;x2.shadowColor='rgba(0,0,0,.6)';x2.shadowBlur=4;x2.fillText(Math.round(q.p*100)+'%',X+8,Y+18);x2.shadowBlur=0}}};
+      for(const q of cells){const X=ox+q.x*cw*k,Y=oy+q.y*ch*k,w=cw*k,h=ch*k,cc=q.p>=.6?col[q.pat]:'#777';x2.fillStyle=cc+(q.p>=.6?'66':'33');x2.fillRect(X+1,Y+1,w-2,h-2);x2.strokeStyle=cc;x2.lineWidth=2;x2.strokeRect(X+1,Y+1,w-2,h-2);
+        if(q.p>=.6){x2.fillStyle='#fff';x2.font='600 12px '+getComputedStyle(document.body).fontFamily;x2.shadowColor='rgba(0,0,0,.6)';x2.shadowBlur=4;x2.fillText(Math.round(q.p*100)+'%',X+8,Y+18);x2.shadowBlur=0}}};
     draw();cv._draw=draw;
-    leg.innerHTML=order.map(k=>`<span><i style="background:${col[k]}"></i>${esc(nm(k))} <b>${cnt[k]} ช่อง</b></span>`).join('')+(cells.some(k=>k.p<.35)?'<span><i style="background:#777"></i>ไม่แน่ใจ</span>':'')+'<small>แบ่งรูปเป็นช่องแล้วให้ AI ดูทีละช่อง ตัวเลขคือความมั่นใจของช่องนั้น ใช้ดูประกอบ ไม่ได้แม่นทุกจุด</small>';
+    leg.innerHTML=order.map(k=>`<span><i style="background:${col[k]}"></i>${esc(nm(k))} <b>${cnt[k]} ช่อง</b></span>`).join('')+(cells.some(k=>k.p<.6)?'<span><i style="background:#777"></i>ไม่แน่ใจ</span>':'')+'<small>แบ่งรูปเป็นช่องแล้วให้ AI ดูทีละช่อง ตัวเลขคือความมั่นใจของช่องนั้น ใช้ดูประกอบ ไม่ได้แม่นทุกจุด</small>';
     leg.hidden=false;btn.disabled=false;btn.textContent='ซ่อนช่องลาย'}
   addEventListener('resize',()=>{const m=document.querySelector('#fdPh .fd-map');if(m&&m._draw)m._draw()});
-  function render(r,q,rgb,vecs,sc){
+  function render(r,q,rgb,vecs,sc,j,reg){
       const res=$('#fdRes'),side=$('#fdSide'),main=$('#fdMain');
-      const t=r.model[0],sure=t.p>=0.45;
+      const t0=r.model[0],app=!!(j&&j.applied),t=j&&!app?{pattern:j.pattern,p:j.p}:t0,sure=app||t.p>=0.45;
       const nm=x=>/^ลาย/.test(x)?x:'ลาย'+x,bare=x=>String(x||'').replace(/^ลาย/,'');
       const lv=t.p>=.7?['สูง','hi']:t.p>=.45?['ปานกลาง','mid']:['ต่ำ','lo'];
-      const same=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&bare(p.patName)===bare(t.pattern));
+      const AP='ลายประยุกต์',title=app?AP:t.pattern;
+      const same=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&bare(p.patName)===bare(title));
+      const parts=app&&reg&&reg.parts.length?reg.parts.slice(0,3):null;
+      const whyTxt=app?({mixed:'เห็นหลายลายอยู่ในผืนเดียว',new:'ลายนี้ยังไม่มีในระบบ',close:'ก้ำกึ่งระหว่างหลายลาย',mem:'ร้านจัดผืนแบบนี้เป็นลายประยุกต์'}[j.why]||''):'';
       const pr=same.map(p=>+p.price).filter(Boolean),rng=pr.length?(Math.min(...pr)===Math.max(...pr)?fmt(pr[0]):fmt(Math.min(...pr))+' – '+fmt(Math.max(...pr))):'';
       const [cr,cg,cb]=rgb||[180,160,170];
       let html=`<div class="fd-card">
-        <small class="fd-k">${sc!=null&&sc>=GATE_TH?'<span class="fd-ok">✓ เป็นผ้า</span> · ':''}${sure?'น่าจะเป็น':'ใกล้เคียงที่สุด'}</small>
-        <h3>${esc(nm(t.pattern))}</h3>
-        <div class="fd-conf ${lv[1]}"><span>ความมั่นใจ${lv[0]}</span><b>${pct(t.p)}</b></div>
-        <div class="fd-bars">${r.model.slice(0,3).filter((x,i)=>!i||x.p>=.03).map((x,i)=>`<div class="fd-row${i?'':' top'}"><span>${esc(nm(x.pattern))}</span><i><em data-w="${Math.round(x.p*100)}"></em></i><b>${pct(x.p)}</b></div>`).join('')}</div>
+        <small class="fd-k">${sc!=null&&sc>=GATE_TH?'<span class="fd-ok">✓ เป็นผ้า</span> · ':''}${app?'ลายที่คิดขึ้นใหม่หรือผสมหลายลาย':sure?'น่าจะเป็น':'ใกล้เคียงที่สุด'}</small>
+        <h3>${esc(nm(title))}</h3>
+        ${app?`<div class="fd-conf mid"><span>${esc(whyTxt)}</span></div>`:`<div class="fd-conf ${lv[1]}"><span>ความมั่นใจ${lv[0]}</span><b>${pct(t.p)}</b></div>`}
+        ${parts?`<small class="fd-k" style="display:block;margin-top:12px">ส่วนในผืนที่คล้ายลาย</small><div class="fd-bars">${parts.map((x,i)=>`<div class="fd-row${i?'':' top'}"><span>${esc(nm(x.pattern))}</span><i><em data-w="${Math.round(x.share*100)}"></em></i><b>${Math.round(x.share*100)}%</b></div>`).join('')}</div>`:app?'':`<div class="fd-bars">${r.model.slice(0,3).filter((x,i)=>!i||x.p>=.03).map((x,i)=>`<div class="fd-row${i?'':' top'}"><span>${esc(nm(x.pattern))}</span><i><em data-w="${Math.round(x.p*100)}"></em></i><b>${pct(x.p)}</b></div>`).join('')}</div>`}
         <div class="fd-facts">
           <div><small>ในร้านตอนนี้</small><b>${same.length?same.length+' ผืน':'ยังไม่มี'}</b>${rng?`<span>${rng}</span>`:''}</div>
           <div><small>โทนสีในรูป</small><b><i class="fd-sw" style="background:rgb(${cr},${cg},${cb})"></i></b><span>ใช้หาผืนสีใกล้กัน</span></div>
         </div>
-        ${sure?'':'<p class="fd-warn">ยังไม่แน่ใจนัก ลายนี้อาจยังไม่มีในระบบ ลองถ่ายใหม่ให้เห็นลายเต็มกรอบ</p>'}
+        ${app?`<p class="fd-warn">${parts?'ลายประยุกต์ทายชื่อเป๊ะไม่ได้ ดูในรูปว่าส่วนไหนคล้ายลายอะไร':'ยังไม่เห็นลายที่ระบบรู้จักชัดๆ'} สอบถามร้านเพื่อยืนยันชื่อลายได้</p>`:''}${sure?'':'<p class="fd-warn">ยังไม่แน่ใจนัก ลายนี้อาจยังไม่มีในระบบ ลองถ่ายใหม่ให้เห็นลายเต็มกรอบ</p>'}
         <a class="pill fd-go" href="#fdRes">ดูผืนที่คล้ายกัน</a>
         <button type="button" class="pill ghost fd-mapbtn">ดูว่าตรงไหนเป็นลายอะไร</button>
         <div class="fd-legend" hidden></div>
       </div>`;
-      side.innerHTML=html+'<p class="fd-note">ผลนี้เป็นการประเมินเบื้องต้น สอบถามร้านเพื่อยืนยันได้</p>';fdFlip(main,true);fdReveal();setTimeout(()=>side.querySelectorAll('.fd-row em').forEach((e,i)=>setTimeout(()=>e.style.width=e.dataset.w+'%',i*120)),350);side.querySelector('.fd-go').onclick=e=>{e.preventDefault();$('#fdRes').scrollIntoView({behavior:'smooth',block:'start'})};side.querySelector('.fd-mapbtn').onclick=e=>fdMap(e.currentTarget,side.querySelector('.fd-legend'),nm,t.pattern);
+      side.innerHTML=html+'<p class="fd-note">ผลนี้เป็นการประเมินเบื้องต้น สอบถามร้านเพื่อยืนยันได้</p>';fdFlip(main,true);fdReveal();setTimeout(()=>side.querySelectorAll('.fd-row em').forEach((e,i)=>setTimeout(()=>e.style.width=e.dataset.w+'%',i*120)),350);side.querySelector('.fd-go').onclick=e=>{e.preventDefault();$('#fdRes').scrollIntoView({behavior:'smooth',block:'start'})};side.querySelector('.fd-mapbtn').onclick=e=>fdMap(e.currentTarget,side.querySelector('.fd-legend'),nm,parts?parts[0].pattern:t.pattern);
+      if(parts)setTimeout(()=>{const b=side.querySelector('.fd-mapbtn');if(b&&!$('#fdPh .fd-map'))b.click()},700);
       res.innerHTML='<h4>ผืนในร้านที่คล้ายกัน</h4><div id="fdSim"><p class="fd-msg">กำลังหาผืนที่คล้ายกัน…</p></div>';
       if(!vecs.length){$('#fdSim').innerHTML='<p class="fd-msg">ขณะนี้ยังไม่มีสินค้าให้เทียบ ติดต่อร้านได้เลย</p>';return}
-      const top=t.pattern,out=[];
+      const top=title,out=[];
       for(const {p,v,cs} of vecs){const dE=Math.hypot(v.lab[0]-q[0],v.lab[1]-q[1],v.lab[2]-q[2]),col=Math.exp(-dE/35);
         out.push({p,score:.62*cs+.30*col+(p.patName&&p.patName===top?.08:0),cs,col})}
       out.sort((a,b)=>b.score-a.score);
