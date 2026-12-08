@@ -161,7 +161,7 @@
     const det = terms(p.details); p.details = det.split('\n').filter(l => l && !hasThai(l)).map(cap).join('\n');
     p.short = (q > 1 ? `${baht(i.price || p.was || p.price)} per piece, ${q} pieces — buy one or the set. ` : '') + (p.material || (fab ? 'Handwoven Thai silk' : 'Genuine silk'));
     p.unit_en = UNIT[p.unit] || 'piece';
-    p.color_en = col; p.subtype = hasThai(p.subtype) ? '' : p.subtype; p.detail = hasThai(p.detail) ? '' : p.detail; p.size = String(p.size || '').replace(/ซม\.?/g, 'cm').replace(/ม\./g, 'm');
+    p.color_en = col; p.subtype = hasThai(p.subtype) ? '' : p.subtype; p.detail = hasThai(p.detail) ? '' : p.detail; p.size = trSize(p.size);
     if (p.saleName && hasThai(p.saleName)) p.saleName = 'Sale';
     return p;
   };
@@ -304,7 +304,7 @@
     [/^ลด (\d+)%$/, (m, n) => `${n}% off`], [/^จองสินค้าไว้ให้อีก (.+) นาที$/, (m, t) => `Items held for ${t} min`], [/^ออเดอร์ (\S+)$/, (m, id) => `Order ${id}`],
     [/^รหัส (\S+)$/, (m, c) => `Code ${c}`], [/^ใส่ตะกร้า (\S+)$/, (m, c) => `Add ${c} to cart`], [/^รายละเอียด (\S+)$/, (m, c) => `Details ${c}`],
     [/^(\d) ดาว$/, (m, n) => `${n} star${n > 1 ? 's' : ''}`], [/^ราคาผืนละ (฿[\d,]+)$/, (m, a) => `${a} per piece`],
-    [/^สีหน้าเว็บ: (.+)$/, (m, s) => 'Theme: ' + s.replace('ตามเครื่อง', 'system').replace('สว่าง', 'light').replace('มืด', 'dark').replace(/\(ตอนนี้/, '(now').replace('แตะเพื่อเปลี่ยน', 'tap to change')],
+    [/^สีหน้าเว็บ: (.+)$/, (m, s) => 'Theme: ' + s.replace(/โหมด/g, '').replace('ตามเครื่อง', 'system').replace('สว่าง', 'light').replace('มืด', 'dark').replace(/\(ตอนนี้/, '(now').replace('แตะเพื่อเปลี่ยน', 'tap to change')],
     [/^(.*\S)\s*\/\s*ผืน$/, (m, a) => `${a} / piece`], [/^ดูสินค้าทั้งหมด \((\d+)\)$/, (m, n) => `See all products (${n})`],
     [/^([\d.–× ]+)\s*ม\.$/, (m, a) => `${a.trim()} m`], [/^([\d.–× ]+)\s*ซม\.$/, (m, a) => `${a.trim()} cm`],
     [/(หมู่|ตำบล|อำเภอ|จังหวัด|ถนน)/, (m) => addr(m)],
@@ -334,6 +334,12 @@
     return r + ', Thailand'; }
   window.__trAddr = addr;
   const norm = s => s.replace(/\s+/g, ' ').trim();
+  /* ขนาด: กว้าง 1 ม. ยาว 2 ม. → W 1 m × L 2 m, 44 นิ้ว → 44 in */
+  const SZ = [[/รอบอก/g, 'Chest'], [/รอบเอว|เอว/g, 'Waist'], [/สะโพก/g, 'Hip'], [/ไหล่/g, 'Shoulder'], [/แขนยาว/g, 'Sleeve'], [/ความยาว|ยาว/g, 'L'], [/ความกว้าง|กว้าง/g, 'W'], [/สูง/g, 'H'],
+    [/เซนติเมตร|เซน\.?|ซม\.?/g, 'cm'], [/เมตร|ม\./g, 'm'], [/นิ้ว/g, 'in'], [/หลา/g, 'yd'], [/ฟรีไซส์|ฟรีไซซ์/g, 'Free size'], [/ประมาณ|ราว/g, 'approx.'], [/ถึง/g, '–'], [/และ|กับ/g, '&']];
+  function trSize(v) { let t = String(v || ''); if (!hasThai(t)) return t; for (const [re, r] of SZ) t = t.replace(re, ' ' + r + ' ');
+    t = t.replace(/\s+/g, ' ').replace(/ ([,.)])/g, '$1').trim(); if (/^W .+ L /.test(t)) t = t.replace(/ L /, ' × L '); else t = t.replace(/(\S) L (?=\d)/, '$1 · Length ').replace(/^L (?=\d)/, 'Length '); return hasThai(t) ? (tr(String(v)) || t) : t; }
+  window.__trSize = trSize;
   function tr(s) {
     const k = norm(s); if (!k || !hasThai(k)) return null;
     if (T[k] != null) return T[k];
@@ -364,7 +370,7 @@
     const bt = document.querySelector('.nav .brand .bt'); if (bt) { bt.innerHTML = 'Baan Pha Mai<span class="bt2"> Chonnabot</span>'; bt.setAttribute('data-noi18n', ''); }
     document.querySelectorAll('.facts .num').forEach(e => { if (/^25\d\d$/.test(e.textContent.trim())) e.textContent = String(+e.textContent.trim() - 543); });
     document.querySelectorAll('.yr').forEach(e => e.childNodes.forEach(n => { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/\b(25\d\d)\b/g, (m, y) => String(y - 543)); }));
-    document.querySelectorAll('[data-y]').forEach(e => e.setAttribute('data-y', e.getAttribute('data-y').replace(/พ\.ศ\.\s*(25\d\d)/, (m, y) => String(y - 543))));
+    document.querySelectorAll('[data-y]').forEach(e => { const v = e.getAttribute('data-y').replace(/พ\.ศ\.\s*(25\d\d)/, (m, y) => String(y - 543)); e.setAttribute('data-y', tr(v) || v); });
     walk(document.body);
     new MutationObserver(ms => { for (const m of ms) {
       if (m.type === 'characterData') { if (!SKIP.test(m.target.parentNode && m.target.parentNode.nodeName)) doText(m.target); }
