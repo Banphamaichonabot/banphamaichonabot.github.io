@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script src="i18n.js?v=7"></script>
+<script src="i18n.js?v=8"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
@@ -1605,7 +1605,7 @@
 </script>
 
 <script>window.SILK_MODEL_BASE='/silk-stock/';</script>
-<script src="/silk-stock/pattern.js?v=20261208b"></script>
+<script src="/silk-stock/pattern.js?v=20261208c"></script>
 <script>
 (function(){
   const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1676,7 +1676,7 @@
         const items=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&(p.images||[]).length),vecs=[];
         for(const p of items.slice(0,120)){const v=await itemVec(p);if(!v)continue;let cs=0;for(let i=0;i<v.emb.length;i++)cs+=v.emb[i]*r.emb[i];vecs.push({p,v,cs})}
         /* ดูทีละส่วนด้วย: ผ้าที่ผสม 2–3 ลาย หรือคิดลายใหม่ จะสรุปเป็น "ลายหมี่ประยุกต์" แล้วบอกว่าส่วนไหนคล้ายลายอะไร */
-        let reg=null;if(SP.regions){try{reg=await SP.regions(img,{onStep:(k,n)=>say(`ขั้นที่ 2/2 · กำลังดูทีละส่วน ${k}/${n}…`)})}catch(_){reg=null}}
+        let reg=null;if(SP.regions&&(!SP.judge||SP.judge(r).applied)){try{reg=await SP.regions(img,{onStep:(k,n)=>say(`ขั้นที่ 2/2 · กำลังดูทีละส่วน ${k}/${n}…`)})}catch(_){reg=null}}
         window.__fdReg=reg;const j=SP.judge?SP.judge(r,reg):null;
         render(r,q,rgb,vecs,sc,j,reg);
       };
@@ -1724,7 +1724,7 @@
       const AP='ลายหมี่ประยุกต์',title=app?AP:t.pattern;
       const same=(window.__SILK_ALL||[]).filter(p=>p._stock&&p.status!=='sold'&&bare(p.patName)===bare(title));
       const parts=app&&reg&&reg.parts.length?reg.parts.slice(0,3):null;
-      const whyTxt=app?({mixed:'เห็นหลายลายอยู่ในผืนเดียว',new:'ลายนี้ยังไม่มีในระบบ',close:'ก้ำกึ่งระหว่างหลายลาย',mem:'ร้านจัดผืนแบบนี้เป็นลายหมี่ประยุกต์'}[j.why]||''):'';
+      const whyTxt=app?({mixed:'เห็นหลายลายอยู่ในผืนเดียว',new:'ไม่ใกล้ลายไหนในระบบเลย',close:'ก้ำกึ่งระหว่างหลายลาย',mem:'ร้านจัดผืนแบบนี้เป็นลายหมี่ประยุกต์'}[j.why]||''):'';
       const pr=same.map(p=>+p.price).filter(Boolean),rng=pr.length?(Math.min(...pr)===Math.max(...pr)?fmt(pr[0]):fmt(Math.min(...pr))+' – '+fmt(Math.max(...pr))):'';
       const [cr,cg,cb]=rgb||[180,160,170];
       let html=`<div class="fd-card">
