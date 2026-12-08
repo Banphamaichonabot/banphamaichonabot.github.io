@@ -279,6 +279,8 @@
     'ขณะนี้ยังไม่มีสินค้าให้เทียบ ติดต่อร้านได้เลย': 'No products to compare right now. Contact us.', 'ยังไม่พบผืนที่คล้ายกัน ติดต่อร้านเพื่อสอบถามได้': 'No similar pieces found. Contact us to ask.',
     'ดูลายจากรูปนี้ไม่ได้ ลองเลือกรูปใหม่อีกครั้ง': "Couldn't read this photo. Please try another.", 'ขั้นที่ 1/2 · กำลังดูว่าในรูปเป็นผ้าไหมหรือไม่… ครั้งแรกต้องโหลดโมเดลสักครู่': 'Step 1/2 · Checking the photo shows silk… the first run downloads a model.',
     'ขั้นที่ 2/2 · กำลังดูลายผ้า…': 'Step 2/2 · Reading the pattern…', 'กำลังดูลายผ้า… ครั้งแรกอาจใช้เวลาสักครู่': 'Reading the pattern… the first run may take a moment.',
+    'ดูว่าตรงไหนเป็นลายอะไร': 'Show which area is which pattern', 'ซ่อนช่องลาย': 'Hide pattern map', 'ไม่แน่ใจ': 'Unsure',
+    'แบ่งรูปเป็นช่องแล้วให้ AI ดูทีละช่อง ตัวเลขคือความมั่นใจของช่องนั้น ใช้ดูประกอบ ไม่ได้แม่นทุกจุด': 'The photo is split into tiles and the AI reads each one. Numbers show its confidence per tile. A guide only, not exact everywhere.',
     'ความมั่นใจสูง': 'High confidence', 'ความมั่นใจปานกลาง': 'Medium confidence', 'ความมั่นใจต่ำ': 'Low confidence', 'รูปผ้าที่เลือก': 'Selected photo',
     // สั่งซื้อในเว็บ
     'ชื่อ-นามสกุล': 'Full name', 'ชื่อผู้รับ': 'Recipient name', 'เบอร์มือถือ': 'Mobile number', 'ที่อยู่': 'Address', 'รหัสไปรษณีย์': 'Postcode', 'ตำบล / อำเภอ': 'Subdistrict / district', 'แขวง / เขต': 'Subdistrict / district',
@@ -304,6 +306,7 @@
     [/^เบอร์ต้องมี 10 หลัก \(ตอนนี้ (\d+) หลัก\)$/, (m, n) => `Mobile number needs 10 digits (now ${n})`], [/^รับ (\d+) ผืน ราคา (.+)$/, (m, n, a) => `Take ${n} piece${n > 1 ? 's' : ''}: ${a}`],
     [/^(.+) ลด (\d+)% จากปกติ (.+)$/, (m, a, n, b) => `${a}, ${n}% off the usual ${b}`], [/^ถึง (.+)$/, (m, d) => `until ${d}`],
     [/^· (.+)$/, (m, x) => { const y = tr(x); return y ? '· ' + y : null; }],
+    [/^กำลังดูทีละช่อง (\d+)\/(\d+)$/, (m, a, b) => `Reading tile ${a} of ${b}`], [/^(\d+) ช่อง$/, (m, n) => `${n} tile${n > 1 ? 's' : ''}`],
     [/^ดูรายละเอียด (.+)$/, (m, x) => `View details: ${x}`], [/^ผืนที่ (\d+)$/, (m, n) => `Item ${n}`],
     [/^ไม่พบสินค้าที่ตรงกับ "(.*)".*$/, (m, q) => `Nothing matches "${q}". Try another word or ask us on Messenger.`],
     [/^(.+) · (.+)$/, (m, a, b) => { const x = tr(a) || a, y = tr(b) || b; return hasThai(x + y) ? null : x + ' · ' + y; }],
