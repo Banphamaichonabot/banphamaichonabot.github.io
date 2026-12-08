@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script src="i18n.js?v=12"></script>
+<script src="i18n.js?v=13"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
@@ -671,6 +671,12 @@
   .salebadge{position:absolute;left:10px;top:10px;z-index:2;background:#d70015;color:#fff;font-weight:700;font-size:13px;border-radius:980px;padding:3px 9px}
   .salebar{display:block;margin-top:6px;font-size:14px;font-weight:500;color:#d70015}
   #catChips button[data-c="sale"]{color:#d70015}
+  .subcats[hidden]{display:none}.subcats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-6px 0 18px;padding:2px}
+  .subcats::-webkit-scrollbar{display:none}
+  .subcats button{flex:none;border:1px solid var(--rule);background:var(--card,#fff);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;transition:transform .15s}
+  .subcats button:hover{transform:scale(1.04)}
+  .subcats button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .subcats button .n{margin-left:5px;opacity:.6;font-size:12px}
   /* รีวิว */
   .rv{padding-top:56px;padding-bottom:20px}
   .rv-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.rv-head h2{margin:0;flex:1 1 auto}
@@ -804,6 +810,7 @@
       <div class="head"><h2><span class="allonly" style="color:inherit">สินค้าทั้งหมด</span><span class="homeonly" style="color:inherit">สินค้าในร้าน</span> <span>ผ้าทอมือส่วนใหญ่มีเพียงผืนเดียว สอบถามหรือสั่งซื้อได้ผ่าน Messenger</span></h2></div>
       <div class="allsearch allonly"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="allQ" type="search" placeholder="ค้นหาสินค้า ชื่อลาย สี หรือรหัส" autocomplete="off" enterkeyhint="search"></div>
       <div class="cats allonly" id="catChips" role="group" aria-label="หมวดสินค้า"></div>
+      <div class="subcats allonly" id="subChips" hidden role="group" aria-label="ประเภทผ้าไหม"></div>
       <div class="seg allonly" role="group" aria-label="กรองสินค้า">
         <div id="chips" style="display:contents"></div>
         <span class="spacer"></span>
@@ -1297,21 +1304,21 @@
   });
 
   // ตัวกรอง
-  let fStatus = 'all', fCat = 'all', sort = 'new', fQ = '', allOn = false;
+  let fStatus = 'all', fCat = 'all', fSub = 'all', sort = 'new', fQ = '', allOn = false;
+  /* หมวดย่อยของผ้าไหม: ดูจากชื่อลาย ประเภทผ้า เทคนิค (ข้อมูลภาษาไทยจากคลัง) แสดงเฉพาะหมวดที่มีของ */
+  const SUBS = [['สายฝน', /สายฝน/], ['น้ำไหล', /น้ำไหล/], ['รวมดาว', /รวมดาว/], ['2 ตะกอ', /(2|สอง)\s*ตะกอ/], ['3 ตะกอ', /(3|สาม)\s*ตะกอ/], ['ผ้าหน้านาง', /หน้านาง/]];
+  const subHit = (p, k) => { const s = SUBS.find(x => x[0] === k); return !!s && s[1].test(p._k || [p.patName, p.material, p.subtype, p.name].join(' ')); };
   const catOf = p => catName(p.category);
   const HOME_N = 6;
   const statuses = [['all','ทั้งหมด'],['available','พร้อมส่ง'],['reserve','เปิดจอง'],['sold','ขายแล้ว']];
   function buildFilters(){
-  $('#chips').innerHTML = statuses.map(([k,l]) => {
-    const n = k === 'all' ? ALL.length : ALL.filter(p => p.status === k).length;
-    return n || k === 'all' ? `<button class="chip" type="button" data-s="${k}" aria-pressed="${k===fStatus}">${l}<span class="n">${n}</span></button>` : '';
-  }).join('');
+  $('#chips').innerHTML = ''; fStatus = 'all'; /* ไม่แสดงตัวกรองพร้อมส่ง/ขายแล้ว */
   const cats = [...new Set(ALL.map(p => p.category).filter(Boolean))];
   $('#cat').innerHTML = `<option value="all">ทุกหมวด</option>` + cats.map(c => `<option>${esc(c)}</option>`).join('');
   const ORDER = ['ผ้าไหม','เสื้อผ้า','กระเป๋า','ของที่ระลึก'];
   const cn = c => ALL.filter(p => catOf(p) === c).length;
   const nSale = ALL.filter(p => offPct(p) && p.status !== 'sold').length;
-  $('#catChips').innerHTML = [['all','ทั้งหมด'], ...(nSale ? [['sale','ลดราคา']] : []), ...ORDER.map(c => [c, c])].map(([k, l]) => { const n = k === 'all' ? ALL.length : k === 'sale' ? nSale : cn(k); return `<button type="button" data-c="${esc(k)}" aria-pressed="${k === fCat}" class="${n ? '' : 'zero'}">${esc(l)}<span class="n">${n}</span></button>`; }).join('');
+  $('#catChips').innerHTML = [['all','ทั้งหมด'], ...(nSale ? [['sale','ลดราคา']] : []), ...ORDER.map(c => [c, c])].map(([k, l]) => { const n = k === 'all' ? ALL.length : k === 'sale' ? nSale : cn(k); if (!n && k !== 'all') return ''; return `<button type="button" data-c="${esc(k)}" aria-pressed="${k === fCat}" class="${n ? '' : 'zero'}">${esc(l)}<span class="n">${n}</span></button>`; }).join(''); buildSubs();
   }
   buildFilters();
   $('#chips').addEventListener('click', e => {
@@ -1321,13 +1328,19 @@
     render();
   });
   $('#cat').onchange = e => { fCat = e.target.value; render(); };
-  $('#catChips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; fCat = b.dataset.c; $('#catChips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+  function buildSubs(){ const box = $('#subChips'), silk = ALL.filter(p => catOf(p) === 'ผ้าไหม' && p.status !== 'sold');
+    const subs = SUBS.map(([k]) => [k, silk.filter(p => subHit(p, k)).length]).filter(([, n]) => n);
+    if (fSub !== 'all' && !subs.some(([k]) => k === fSub)) fSub = 'all';
+    const on = fCat === 'ผ้าไหม' && subs.length > 0; box.hidden = !on; if (!on) { box.innerHTML = ''; return; }
+    box.innerHTML = [['all', 'ผ้าไหมทั้งหมด', silk.length], ...subs.map(([k, n]) => [k, k, n])].map(([k, l, n]) => `<button type="button" data-sub="${esc(k)}" aria-pressed="${k === fSub}">${esc(l)}<span class="n">${n}</span></button>`).join(''); }
+  $('#catChips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; fCat = b.dataset.c; fSub = 'all'; $('#catChips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); buildSubs(); render(); });
+  $('#subChips').addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (!b) return; fSub = b.dataset.sub; $('#subChips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
   $('#sort').onchange = e => { sort = e.target.value; render(); };
 
   function list(){
     const qk = t => String(t || '').toLowerCase().replace(/\s+/g, '').replace(/[่้๊๋็์]/g, '');
     const toks = allOn ? fQ.trim().split(/\s+/).map(qk).filter(Boolean) : [];
-    let l = ALL.filter(p => (fStatus === 'all' || p.status === fStatus) && (fCat === 'all' || (fCat === 'sale' ? offPct(p) > 0 : catOf(p) === fCat)) && (!toks.length || (h => toks.every(t => h.includes(t) || h.includes(t.replace(/^(ลาย|สี)/, ''))))(qk([p.id, p.name, p.patName, p.color, catOf(p), p.material, p.short].join(' ')))));
+    let l = ALL.filter(p => (fStatus === 'all' || p.status === fStatus) && (fCat === 'all' || (fCat === 'sale' ? offPct(p) > 0 : catOf(p) === fCat)) && (fCat !== 'ผ้าไหม' || fSub === 'all' || subHit(p, fSub)) && (!toks.length || (h => toks.every(t => h.includes(t) || h.includes(t.replace(/^(ลาย|สี)/, ''))))(qk([p.id, p.name, p.patName, p.color, catOf(p), p.material, p.short].join(' ')))));
     if (sort === 'low') l = [...l].sort((a,b) => (a.price||1e9) - (b.price||1e9));
     if (sort === 'high') l = [...l].sort((a,b) => (b.price||0) - (a.price||0));
     if (fStatus === 'all') l = [...l].sort((a,b) => (a.status==='sold') - (b.status==='sold'));
@@ -1585,7 +1598,7 @@
       qty: Number(i.qty) || 1, short: (Number(i.qty) > 1 ? `ราคา${unit}ละ ${S.price(i.price)} มี ${i.qty} ${unit} ซื้อ${unit}เดียวหรือทั้งชุดก็ได้ ` : '') + (post.split('\n')[0] || [i.tech, i.silk].filter(x => x && x !== 'ไม่ระบุ').join(' ')),
       details: post || [i.tech, i.dye].filter(x => x && x !== 'ไม่ระบุ').concat([ (i.suits || []).length ? 'เหมาะสำหรับ ' + i.suits.join(' ') : '']).filter(Boolean).join('\n'),
       material: fabric ? [i.silk, i.tech, i.dye].filter(x => x && x !== 'ไม่ระบุ').join(' ') : 'ไหมแท้', subtype: i.subtype || '', detail: i.detail || '', size: i.size || '', color: i.color_main || '', weaver: '',
-      pattern: mudmee ? 'mudmee' : 'gold', patName: i.pattern || '', created: i.created_at || '', images: [i.img_path, ...(i.extra_paths || [])].filter(Boolean).map(STOCK_IMG), tiktok: '', _stock: true
+      pattern: mudmee ? 'mudmee' : 'gold', patName: i.pattern || '', created: i.created_at || '', images: [i.img_path, ...(i.extra_paths || [])].filter(Boolean).map(STOCK_IMG), tiktok: '', _stock: true, _k: [i.pattern, i.subtype, i.tech, i.detail].join(' ')
     };
   }
   async function loadStock(){
