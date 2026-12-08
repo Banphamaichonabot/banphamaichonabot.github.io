@@ -292,6 +292,7 @@
     'แนบสลิป': 'Attach slip', 'ชำระเงินแล้ว': 'Paid', 'ขอบคุณที่สั่งซื้อ': 'Thank you for your order', 'คัดลอกลิงก์ติดตาม': 'Copy tracking link', 'ติดตามออเดอร์': 'Track order', 'กลับไปหน้าร้าน': 'Back to shop',
   };
   const P = [
+    [/^ทั้งชุด (\d+) ผืน$/, (m, n) => `Set of ${n} pieces`], [/^(\d+) ผืน$/, (m, n) => `${n} piece${n > 1 ? 's' : ''}`],
     [/^ขั้นที่ 2\/2 · กำลังดูทีละส่วน (\d+)\/(\d+)…$/, (m, k, n) => `Step 2/2 · Reading part ${k} of ${n}…`],
     [/^ใส่ตะกร้าแล้ว · มี (\d+) รายการ$/, (m, n) => `Added to cart · ${n} item${n > 1 ? 's' : ''}`],
     [/^ใส่ตะกร้าแล้ว ตอนนี้มี (\d+) รายการ$/, (m, n) => `Added to cart · ${n} item${n > 1 ? 's' : ''}`],
@@ -336,7 +337,7 @@
   const norm = s => s.replace(/\s+/g, ' ').trim();
   /* ขนาด: กว้าง 1 ม. ยาว 2 ม. → W 1 m × L 2 m, 44 นิ้ว → 44 in */
   const SZ = [[/รอบอก/g, 'Chest'], [/รอบเอว|เอว/g, 'Waist'], [/สะโพก/g, 'Hip'], [/ไหล่/g, 'Shoulder'], [/แขนยาว/g, 'Sleeve'], [/ความยาว|ยาว/g, 'L'], [/ความกว้าง|กว้าง/g, 'W'], [/สูง/g, 'H'],
-    [/เซนติเมตร|เซน\.?|ซม\.?/g, 'cm'], [/เมตร|ม\./g, 'm'], [/นิ้ว/g, 'in'], [/หลา/g, 'yd'], [/ฟรีไซส์|ฟรีไซซ์/g, 'Free size'], [/ประมาณ|ราว/g, 'approx.'], [/ถึง/g, '–'], [/และ|กับ/g, '&']];
+    [/เซนติเมตร|เซน\.?|ซม\.?/g, 'cm'], [/เมตร|ม\.|ม(?![\u0E00-\u0E7F])/g, 'm'], [/นิ้ว/g, 'in'], [/หลา/g, 'yd'], [/ฟรีไซส์|ฟรีไซซ์/g, 'Free size'], [/ประมาณ|ราว/g, 'approx.'], [/ถึง/g, '–'], [/และ|กับ/g, '&']];
   function trSize(v) { let t = String(v || ''); if (!hasThai(t)) return t; for (const [re, r] of SZ) t = t.replace(re, ' ' + r + ' ');
     t = t.replace(/\s+/g, ' ').replace(/ ([,.)])/g, '$1').trim(); if (/^W .+ L /.test(t)) t = t.replace(/ L /, ' × L '); else t = t.replace(/(\S) L (?=\d)/, '$1 · Length ').replace(/^L (?=\d)/, 'Length '); return hasThai(t) ? (tr(String(v)) || t) : t; }
   window.__trSize = trSize;
