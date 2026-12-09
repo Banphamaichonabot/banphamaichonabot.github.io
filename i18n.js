@@ -221,7 +221,7 @@
     'ชำระเงิน': 'Payment', 'ออเดอร์ W2612070A1': 'Order W2612070A1', 'จองสินค้าไว้ให้อีก 14:52 นาที': 'Items held for 14:52 min', 'แนบสลิปโอนเงิน': 'Attach transfer slip', 'สแกนจ่ายได้ทันที ยอดเงินตรงกับออเดอร์': 'Scan to pay instantly, amount matches the order',
     'แวะมาดูผ้า': 'Come see the silk', 'ที่บ้าน': ' at our home', 'หมู่': 'Moo', 'ถนนประจันตะเสน': 'Prachantasen Rd.', 'ตำบลศรีบุญเรือง': 'Si Bun Rueang', 'อำเภอชนบท': 'Chonnabot', 'จังหวัดขอนแก่น': 'Khon Kaen',
     'ร้านเปิดทุกวัน': 'Open every day.', 'ชมการทอผ้า': 'Watch the weaving', 'และเลือกผ้าจริงได้ที่ร้าน': ' and choose real pieces in person.', 'แนะนำให้นัดล่วงหน้า': 'Please book ahead', 'ทาง Messenger': ' on Messenger.',
-    'นำทางด้วย Google Maps': 'Directions in Google Maps', 'นัดหมายเข้าชม': 'Book a visit', 'รีวิวจากลูกค้า': 'Customer reviews', 'เขียนรีวิว': 'Write a review',
+    'นำทางด้วย Google Maps': 'Directions in Google Maps', 'นัดหมายเข้าชม': 'Book a visit', 'ผลงานจากร้าน': 'Our work', 'ชุดที่ร้านตัดเย็บจากผ้าไหมทอมือชนบท สั่งตัดตามแบบได้': 'Outfits we tailor from Chonnabot handwoven silk. Custom orders welcome.', 'รีวิวจากลูกค้า': 'Customer reviews', 'เขียนรีวิว': 'Write a review',
     'ยังไม่มีรีวิวบนเว็บ ซื้อผ้าจากร้านแล้วเป็นยังไง เล่าให้คนอื่นฟังได้เลย': 'No reviews on the site yet. Bought from us? Tell others how it went.',
     'ชื่อที่แสดง': 'Display name', 'เล่าให้ฟังหน่อย': 'Your review', 'รหัสสินค้าที่ซื้อ (ถ้าจำได้)': 'Product code (if you remember)', 'ส่งรีวิว': 'Submit review', 'รีวิวจะขึ้นหน้าเว็บหลังร้านตรวจแล้ว': 'Reviews appear after we check them.',
     'คำถามที่พบบ่อย': 'Frequently asked questions', 'สั่งซื้อยังไง ค่าส่งเท่าไหร่': 'How do I order? How much is shipping?',

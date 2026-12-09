@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script src="i18n.js?v=15"></script>
+<script src="i18n.js?v=16"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บ้านผ้าไหมชนบท ผ้าไหมทอมือจากอำเภอชนบท จังหวัดขอนแก่น</title>
@@ -693,6 +693,24 @@
   .subcats button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .subcats button .n{margin-left:5px;opacity:.6;font-size:12px}
   /* รีวิว */
+  /* ผลงานจากร้าน: เรียงแบบก่อนอิฐ รูปสูงต่ำไม่เท่ากันก็เรียงสวย จองที่ตามสัดส่วนจริงไว้ก่อน รูปโหลดแล้วไม่กระโดด */
+  .wks{padding-top:72px}
+  .wks-head{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin-bottom:22px}.wks-head h2{margin:0}.wks-head p{margin:0;color:var(--ink-2);font-size:16px}
+  .wks-grid{display:flex;gap:14px;align-items:flex-start}.wks-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .wk-it{position:relative;margin:0;border-radius:16px;overflow:hidden;background:var(--bg-2);cursor:zoom-in;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .wk-it img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+  .wk-it:hover img{transform:scale(1.03)}
+  .wk-it figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;font-size:14px;line-height:1.35;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .wk-it:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .wks-more{display:flex;justify-content:center;margin-top:22px}
+  .wks-dlg{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:hidden}
+  .wks-dlg::backdrop{background:rgba(10,10,12,.88)}
+  .wks-dlg figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 64px 24px}
+  .wks-dlg img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:10px}
+  .wks-dlg figcaption{color:#fff;font-size:15px;text-align:center;min-height:1.4em}
+  .wks-dlg .round{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+  .wks-x{top:14px;right:14px}.wks-nav{top:50%;transform:translateY(-50%)}.wks-prev{left:12px}.wks-next{right:12px}
+  @media (max-width:600px){.wks-grid,.wks-col{gap:10px}.wk-it{border-radius:12px}.wks-dlg figure{padding:56px 8px 24px}.wks-nav{top:auto;bottom:16px;transform:none}}
   .rv{padding-top:56px;padding-bottom:20px}
   .rv-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.rv-head h2{margin:0;flex:1 1 auto}
   .rv-score{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink-2)}.rv-score b{font-size:22px;color:var(--ink)}
@@ -1015,6 +1033,20 @@
       <div class="map" data-reveal id="mapBox"></div>
     </div>
   </section>
+
+  <section id="works" class="wks" aria-label="ผลงานจากร้าน" hidden>
+    <div class="wrap">
+      <div class="wks-head"><h2>ผลงานจากร้าน</h2><p>ชุดที่ร้านตัดเย็บจากผ้าไหมทอมือชนบท สั่งตัดตามแบบได้</p></div>
+      <div class="wks-grid" id="wksGrid"></div>
+      <div class="wks-more"><button type="button" class="pill ghost" id="wksMore" hidden></button></div>
+    </div>
+  </section>
+  <dialog class="wks-dlg" id="wksDlg" aria-label="ดูรูปผลงาน">
+    <button type="button" class="round wks-x" id="wksX" aria-label="ปิด">✕</button>
+    <button type="button" class="round wks-nav wks-prev" id="wksPrev" aria-label="รูปก่อนหน้า">‹</button>
+    <figure><img id="wksImg" alt=""><figcaption id="wksCap"></figcaption></figure>
+    <button type="button" class="round wks-nav wks-next" id="wksNext" aria-label="รูปถัดไป">›</button>
+  </dialog>
 
   <section id="reviews" class="rv">
     <div class="wrap">
@@ -2076,5 +2108,28 @@
   new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:['class']});setTimeout(upd,300);})();
 </script>
 <script>document.querySelectorAll('.lang [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==(window.SILK_LANG||'th'))window.__setLang(b.dataset.lang)}));</script>
+<script>
+/* ผลงานจากร้าน: อ่าน works/index.json จาก storage (ร้านอัปจากหน้าคลัง) */
+(()=>{const BASE='https://hokoxlnjplkaxufsutsl.supabase.co/storage/v1/object/public/silk/',sec=document.getElementById('works');if(!sec)return;
+  const $=id=>document.getElementById(id),esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const EN=()=>window.SILK_LANG==='en';let W=[],shown=8,cur=0,cols=0;
+  const nCols=()=>{const w=sec.querySelector('.wrap').clientWidth;return w<560?2:w<900?3:4};
+  function render(){const list=W.slice(0,shown),n=nCols();cols=n;const H=Array(n).fill(0),C=Array.from({length:n},()=>[]);
+    list.forEach((w,i)=>{let k=0;for(let j=1;j<n;j++)if(H[j]<H[k]-.01)k=j;C[k].push([w,i]);H[k]+=w.h/w.w});
+    $('wksGrid').innerHTML=C.map(c=>`<div class="wks-col">${c.map(([w,i])=>`<figure class="wk-it" tabindex="0" role="button" data-i="${i}" style="aspect-ratio:${w.w}/${w.h}" aria-label="${esc(w.cap||(EN()?'Our work':'ผลงานร้าน'))} ${EN()?'view larger':'ดูรูปใหญ่'}"><img loading="lazy" decoding="async" src="${BASE+esc(w.th)}" alt="${esc(w.cap||(EN()?'Silk outfit made by our shop':'ชุดผ้าไหมที่ร้านตัด'))}">${w.cap?`<figcaption>${esc(w.cap)}</figcaption>`:''}</figure>`).join('')}</div>`).join('');
+    const m=$('wksMore'),left=W.length-shown;m.hidden=left<=0;m.textContent=EN()?`See all work (${W.length})`:`ดูผลงานทั้งหมด (${W.length})`}
+  function open(i){cur=(i+W.length)%W.length;const w=W[cur];$('wksImg').src=BASE+w.img;$('wksImg').alt=w.cap||'';$('wksCap').textContent=w.cap||'';const d=$('wksDlg');if(!d.open)d.showModal()}
+  $('wksGrid').addEventListener('click',e=>{const f=e.target.closest('[data-i]');if(f)open(+f.dataset.i)});
+  $('wksGrid').addEventListener('keydown',e=>{const f=e.target.closest('[data-i]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+f.dataset.i)}});
+  $('wksMore').onclick=()=>{shown=W.length;render()};
+  $('wksPrev').onclick=()=>open(cur-1);$('wksNext').onclick=()=>open(cur+1);$('wksX').onclick=()=>$('wksDlg').close();
+  $('wksDlg').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.tagName==='FIGURE')$('wksDlg').close()});
+  $('wksDlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+  {let x0=null;$('wksDlg').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('wksDlg').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)open(cur+(dx<0?1:-1));x0=null})}
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(W.length&&nCols()!==cols)render()},150)});
+  document.addEventListener('silk:lang',()=>{if(W.length)render()});
+  fetch(BASE+'works/index.json?t='+Math.floor(Date.now()/60000)).then(r=>r.ok?r.json():null).then(j=>{W=(j&&Array.isArray(j.works)?j.works:[]).filter(w=>w&&w.th&&w.img&&w.w>0&&w.h>0);if(!W.length)return;shown=nCols()===2?6:8;sec.hidden=false;render()}).catch(()=>{});
+})();
+</script>
 </body>
 </html>
