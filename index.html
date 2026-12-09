@@ -2109,7 +2109,7 @@
 </script>
 <script>document.querySelectorAll('.lang [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==(window.SILK_LANG||'th'))window.__setLang(b.dataset.lang)}));</script>
 <script>
-/* ผลงานจากร้าน: อ่าน works/index.json จาก storage (ร้านอัปจากหน้าคลัง) */
+/* ผลงานจากร้าน: อ่านรายการผ่าน silk-log works_pub (ร้านอัปจากหน้าคลัง) รูปอยู่ใน storage silk/works/ */
 (()=>{const BASE='https://hokoxlnjplkaxufsutsl.supabase.co/storage/v1/object/public/silk/',sec=document.getElementById('works');if(!sec)return;
   const $=id=>document.getElementById(id),esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const EN=()=>window.SILK_LANG==='en';let W=[],shown=8,cur=0,cols=0;
@@ -2128,7 +2128,7 @@
   {let x0=null;$('wksDlg').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('wksDlg').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)open(cur+(dx<0?1:-1));x0=null})}
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(W.length&&nCols()!==cols)render()},150)});
   document.addEventListener('silk:lang',()=>{if(W.length)render()});
-  fetch(BASE+'works/index.json?t='+Math.floor(Date.now()/60000)).then(r=>r.ok?r.json():null).then(j=>{W=(j&&Array.isArray(j.works)?j.works:[]).filter(w=>w&&w.th&&w.img&&w.w>0&&w.h>0);if(!W.length)return;shown=nCols()===2?6:8;sec.hidden=false;render()}).catch(()=>{});
+  fetch('https://hokoxlnjplkaxufsutsl.supabase.co/functions/v1/silk-log',{method:'POST',headers:{'content-type':'application/json',apikey:'sb_publishable_QpJ4XNEF2CZii9cbcTShdg_ZQiMosLl'},body:'{"action":"works_pub"}'}).then(r=>r.ok?r.json():null).then(j=>{W=(j&&Array.isArray(j.works)?j.works:[]).filter(w=>w&&w.th&&w.img&&w.w>0&&w.h>0);if(!W.length)return;shown=nCols()===2?6:8;sec.hidden=false;render()}).catch(()=>{});
 })();
 </script>
 </body>
