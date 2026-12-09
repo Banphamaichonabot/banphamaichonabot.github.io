@@ -711,6 +711,7 @@
   .wks-dlg .round{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
   .wks-x{top:14px;right:14px}.wks-nav{top:50%;transform:translateY(-50%)}.wks-prev{left:12px}.wks-next{right:12px}
   @media (max-width:600px){.wks-grid,.wks-col{gap:10px}.wk-it{border-radius:12px}.wks-dlg figure{padding:56px 8px 24px}.wks-nav{top:auto;bottom:16px;transform:none}}
+  @media (max-width:1440px){html[lang=en] nav a.nrv{display:none}} /* เมนูภาษาอังกฤษยาวกว่า ซ่อนรีวิวไว้ (ยังเข้าจากท้ายเว็บได้) */
   .rv{padding-top:56px;padding-bottom:20px}
   .rv-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.rv-head h2{margin:0;flex:1 1 auto}
   .rv-score{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink-2)}.rv-score b{font-size:22px;color:var(--ink)}
@@ -797,7 +798,7 @@
       <a href="#history">ประวัติผ้าไหม</a>
       <a href="#how">วิธีซื้อ</a>
       <a href="#visit">ที่ตั้งร้าน</a>
-      <a href="#reviews">รีวิว</a>
+      <a href="#reviews" class="nrv">รีวิว</a>
       <a href="#finder" id="navAi">ค้นหาลายผ้า<b class="nbadge" id="aiBadge" hidden>ใหม่</b></a>
       <a href="#faq">คำถาม</a>
     </nav>
