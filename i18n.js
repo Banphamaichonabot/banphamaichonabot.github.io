@@ -117,7 +117,7 @@
     'เขียวตอง': 'leaf green', 'เขียวมะกอก': 'olive green', 'เขียวขี้ม้า': 'army green', 'เขียวเข้ม': 'dark green', 'เขียวอ่อน': 'light green', 'เขียว': 'green',
     'ทองอ่อน': 'light gold', 'ทอง': 'gold', 'เทาอ่อน': 'light grey', 'เทาเข้ม': 'charcoal', 'เทา': 'grey', 'กรม': 'navy', 'กรมท่า': 'navy',
     'ดำ': 'black', 'ชา': 'tea brown', 'ฟ้า': 'sky blue', 'ฟ้าอ่อน': 'pale blue', 'น้ำเงิน': 'blue', 'แดงเลือดหมู': 'maroon', 'เลือดหมู': 'maroon', 'แดงเข้ม': 'dark red', 'แดง': 'red',
-    'ชมพูอ่อน': 'light pink', 'ชมพู': 'pink', 'บานเย็น': 'fuchsia', 'ส้ม': 'orange', 'เหลือง': 'yellow', 'ขาว': 'white', 'ครีม': 'cream',
+    'น้ำทะเล': 'sea blue', 'ฟ้าน้ำทะเล': 'sea blue', 'เขียวมรกต': 'emerald green', 'เขียวมิ้นท์': 'mint green', 'เขียวหัวเป็ด': 'duck green', 'แดงครั่ง': 'lac red', 'ครั่ง': 'lac red', 'ม่วงแดง': 'plum red', 'ชมพูเข้ม': 'magenta', 'โอล์ดโรสอ่อน': 'light old rose', 'เหลืองอ่อน': 'pale yellow', 'ส้มอ่อน': 'light orange', 'เม็ดมะขาม': 'tamarind red', 'ชมพูอ่อน': 'light pink', 'ชมพู': 'pink', 'บานเย็น': 'magenta', 'ส้ม': 'orange', 'เหลือง': 'yellow', 'ขาว': 'white', 'ครีม': 'cream',
     'น้ำตาลเข้ม': 'dark brown', 'น้ำตาล': 'brown', 'เงิน': 'silver', 'ทองเหลือง': 'brass', 'โอรส': 'salmon pink', 'มะปราง': 'peach', 'เหลืองทอง': 'golden yellow',
     'โอล์ดโรส': 'old rose', 'โอลด์โรส': 'old rose', 'เบจ': 'beige', 'เบจ์': 'beige', 'นู้ด': 'nude', 'พีช': 'peach', 'มิ้นท์': 'mint', 'มิ้น': 'mint', 'ลาเวนเดอร์': 'lavender', 'ไวน์': 'wine', 'มัสตาร์ด': 'mustard', 'เทอร์ควอยซ์': 'turquoise', 'ม่วงลาเวนเดอร์': 'lavender', 'กากี': 'khaki', 'คาราเมล': 'caramel', 'ช็อกโกแลต': 'chocolate', 'ทับทิม': 'ruby red', 'ชมพูกะปิ': 'dusty pink', 'แสด': 'vermilion', 'ครามเข้ม': 'dark indigo', 'คราม': 'indigo',
   };
