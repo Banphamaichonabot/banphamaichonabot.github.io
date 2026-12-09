@@ -22,7 +22,7 @@
 <script>
 (function(){var k='silkTheme',m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');
   function pick(){var v='auto';try{v=localStorage.getItem(k)||'auto'}catch(e){}return v==='auto'?(m&&m.matches?'dark':'light'):v}
-  function apply(){document.documentElement.setAttribute('data-theme',pick());var mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=pick()==='dark'?'#121214':'#ffffff'}
+  function apply(){document.documentElement.setAttribute('data-theme',pick());var mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=pick()==='dark'?'#150b0d':'#ffffff'}
   apply();if(m&&m.addEventListener)m.addEventListener('change',apply);
   window.silkTheme={get:function(){try{return localStorage.getItem(k)||'auto'}catch(e){return 'auto'}},set:function(v){try{v==='auto'?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}apply()},now:pick};
   // เปิดลิงก์จากแชทแล้วหน้าเว็บต้องเริ่มที่บนสุดเสมอ
@@ -45,11 +45,21 @@
   :root{color-scheme:light;--accent-ink:var(--brand);--photo:#efece7;--note-bg:#fff4d6;--note-ink:#7a5200}
   /* โหมดมืด: ตามเครื่องอัตโนมัติ หรือเลือกเองจากปุ่มบนแถบเมนู */
   html[data-theme="dark"]{color-scheme:dark;
-    --bg:#121214; --bg-2:#1c1c1f; --card:#232327; --ink:#f2f2f4; --ink-2:#a9a9b0; --rule:#3a3a40;
-    --brand:#a8383c; --brand-hover:#bd4448; --link:#ee9a9d; --gold:#e0b23a;
-    --photo:#2a2a2e; --note-bg:#3a3018; --note-ink:#f1d488; --accent-ink:#e8858a}
+    /* สีจากโลโก้: พื้นแดงไวน์เข้ม ตัวหนังสือขาวนวล เน้นด้วยทอง ปุ่มแดง */
+    --bg:#150b0d; --bg-2:#1f1114; --card:#2a161a; --ink:#f8f1e7; --ink-2:#c9b8ad; --rule:#4a2a30;
+    --brand:#93292d; --brand-hover:#a8353a; --link:#f0c35a; --gold:#f0c35a;
+    --photo:#2e191d; --note-bg:#3b2a12; --note-ink:#f5d78e; --accent-ink:#f0c35a}
+  html[data-theme="dark"] body{background:radial-gradient(120% 60% at 50% -10%,#3a1218 0%,transparent 60%) no-repeat,var(--bg)}
   html[data-theme="dark"] img.logo-big,html[data-theme="dark"] .brand img{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
   html[data-theme="dark"] .mm-steps svg{background:#f6f3ec}
+  /* โหมดมืด: ตัวหนังสือ/ลิงก์ที่เคยเป็นสีแดง ใช้ทองแทน (แดงเข้มบนพื้นมืดอ่านยาก) ปุ่มทึบยังเป็นแดงโลโก้ */
+  html[data-theme="dark"] :is(.faq summary:hover,.faq details p a,.faq-more a,.rv-card .who a,.co .pol a,.co label.pill.ghost,.srch .res em i,.buy.has-now #dBuy){color:var(--gold)}
+  html[data-theme="dark"] :is(.rv-err,.co .err,.co .fe,.fd-conf.lo span){color:#ff8a8f}
+  html[data-theme="dark"] .pill.ghost,html[data-theme="dark"] a.pill.ghost{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+  html[data-theme="dark"] .flow .dot{background:color-mix(in srgb,var(--brand) 38%,var(--card));color:#fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--brand) 60%,transparent)}
+  html[data-theme="dark"] .flow li.s .dot{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--gold);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
+  html[data-theme="dark"] .who .w{color:#f19aa0}html[data-theme="dark"] .who .s,html[data-theme="dark"] .flow li.s .n::after{color:var(--gold)}
+  html[data-theme="dark"] .flow li::before{background:color-mix(in srgb,var(--brand) 55%,transparent)}html[data-theme="dark"] .flow li.s::before{background:color-mix(in srgb,var(--gold) 60%,transparent)}
   .theme-btn{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;flex:none}
   .theme-btn:hover{background:var(--bg-2);color:var(--ink)}
   .theme-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
