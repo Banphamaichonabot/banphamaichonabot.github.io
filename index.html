@@ -1723,15 +1723,24 @@
       pattern: mudmee ? 'mudmee' : 'gold', patName: i.pattern || '', created: i.created_at || '', images: [i.img_path, ...(i.extra_paths || [])].filter(Boolean).map(STOCK_IMG), tiktok: '', _stock: true, _k: [i.pattern, i.subtype, i.tech, i.detail].join(' ')
     };
   }
+  /* โหลดเร็ว: ใช้ silk-log (ตอบ ~0.2 วิ) ถ้าใช้ไม่ได้ค่อยถอยไป silk-api
+     + โชว์ของที่โหลดไว้ครั้งก่อนทันที (ไม่เกิน 1 วัน) แล้วค่อยอัปเดตเมื่อข้อมูลใหม่มาถึง */
+  const SHOP_FAST = 'https://hokoxlnjplkaxufsutsl.supabase.co/functions/v1/silk-log', SHOP_CACHE = 'silkShop1';
+  function applyStock(j){
+    window.__SILK_I18N = j.i18n || {}; if (window.__i18nAsk) __i18nAsk(j.items); const live = (j.items || []).map(i => { const p = fromStock(i); return window.__i18nP ? __i18nP(p, i) : p; }), ids = new Set(live.map(p => p.id));
+    ALL = [...live, ...STATIC.filter(p => !ids.has(p.id))]; window.__SILK_ALL = ALL; window.__SILK_CO = j.checkout || null; if (window.__coReady) window.__coReady();
+    buildTiles(); buildFilters(); render(); observe(); route(); if (window.__fdStats) window.__fdStats(); if (window.__cartReady) window.__cartReady();
+  }
+  async function getShop(url){ const r = await fetch(url, {method:'POST', headers:{'content-type':'application/json', apikey: STOCK_KEY}, body: JSON.stringify({action:'shop'})}); if (!r.ok) throw 0; const j = await r.json(); if (!Array.isArray(j.items)) throw 0; return j; }
+  let shownSig = '', hooked = false; // hooked: ตอนโชว์จากที่จำไว้ ระบบตะกร้า/ชำระเงินพร้อมแล้วหรือยัง (ยังไม่พร้อม = ต้องเรียกซ้ำตอนข้อมูลใหม่มา)
   async function loadStock(){
     try {
-      const r = await fetch(STOCK_API, {method:'POST', headers:{'content-type':'application/json', apikey: STOCK_KEY}, body: JSON.stringify({action:'shop'})});
-      if (!r.ok) return;
-      const j = await r.json(); window.__SILK_I18N = j.i18n || {}; if (window.__i18nAsk) __i18nAsk(j.items); const live = (j.items || []).map(i => { const p = fromStock(i); return window.__i18nP ? __i18nP(p, i) : p; }), ids = new Set(live.map(p => p.id));
-      ALL = [...live, ...STATIC.filter(p => !ids.has(p.id))]; window.__SILK_ALL = ALL; window.__SILK_CO = j.checkout || null; if (window.__coReady) window.__coReady();
-      buildTiles(); buildFilters(); render(); observe(); route(); if (window.__fdStats) window.__fdStats(); if (window.__cartReady) window.__cartReady();
-    } catch (e) { /* ใช้สินค้าจาก products.js ต่อไป */ }
+      let j; try { j = await getShop(SHOP_FAST); } catch (_) { j = await getShop(STOCK_API); }
+      const sig = JSON.stringify(j); if (sig === shownSig && hooked) return; shownSig = sig; hooked = true;
+      applyStock(j); try { localStorage.setItem(SHOP_CACHE, JSON.stringify({t: Date.now(), j})); } catch (_) {}
+    } catch (e) { /* ใช้สินค้าจากที่จำไว้ / products.js ต่อไป */ }
   }
+  try { const c = JSON.parse(localStorage.getItem(SHOP_CACHE) || 'null'); if (c && c.j && Date.now() - c.t < 864e5) { shownSig = JSON.stringify(c.j); hooked = !!(window.__coReady && window.__cartReady); applyStock(c.j); } } catch (_) {}
   loadStock();
   // กลับมาที่แท็บหลังทิ้งไว้นาน ดึงสต็อกล่าสุดอีกรอบ
   let lastLoad = Date.now();
