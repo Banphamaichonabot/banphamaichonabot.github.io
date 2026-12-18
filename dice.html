@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทอยลูกเต๋า | บ้านผ้าไหมชนบท</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--felt:#7a1424;--felt2:#4a0c15;--gold:#e8b23a;--rim:#2a1810}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#120a0b;color:#f4e9d8;font:16px/1.5 Kanit,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 16px}
+h1{margin:0;font-size:clamp(32px,8vw,48px);font-weight:800;line-height:1}
+.table{width:min(92vw,440px);aspect-ratio:1;background:radial-gradient(ellipse at 50% 40%,var(--felt),var(--felt2));border:14px solid var(--rim);border-radius:28px;display:grid;place-items:center;box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
+#die{width:52%;height:52%;background:#fbf6ea;border:0;border-radius:20%;padding:0;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),0 14px 24px rgba(0,0,0,.45);cursor:pointer}
+#die svg{display:block;width:100%;height:100%}
+#die.roll{animation:tumble .6s cubic-bezier(.3,.7,.4,1)}
+@keyframes tumble{0%{transform:translateY(-50px) rotate(0) scale(.8)}50%{transform:translateY(8px) rotate(300deg) scale(1.05)}100%{transform:none}}
+#roll{width:min(92vw,440px);height:68px;border:0;border-radius:18px;background:var(--gold);color:#22110f;font:800 26px Kanit,sans-serif;box-shadow:0 6px 0 #a87a1c;cursor:pointer}
+#roll:active{transform:translateY(4px);box-shadow:0 2px 0 #a87a1c}
+#roll:disabled{opacity:.8}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>ทอยลูกเต๋า</h1>
+<div class="table"><button id="die" aria-label="ลูกเต๋า"></button></div>
+<button id="roll">ทอย!</button>
+<script>
+{
+const P={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const rnd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%6+1};
+const die=document.getElementById('die'),btn=document.getElementById('roll');
+function draw(v){
+  die.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${P[v].map(k=>`<circle cx="${25+k%3*25}" cy="${25+Math.floor(k/3)*25}" r="${v===1?13:9}" fill="${v===1?'#b3172b':'#1d1412'}"/>`).join('')}</svg>`;
+  die.setAttribute('aria-label','ลูกเต๋าได้ '+v);
+}
+function roll(){
+  btn.disabled=true;let t=0;
+  const spin=setInterval(()=>{draw(rnd());if(++t>5){clearInterval(spin);
+    draw(rnd());die.classList.remove('roll');void die.offsetWidth;die.classList.add('roll');btn.disabled=false;
+    try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}},60);
+}
+btn.addEventListener('click',roll);
+die.addEventListener('click',roll);
+draw(rnd());
+}
+</script>
+</body>
+</html>
